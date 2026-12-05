@@ -265,3 +265,8 @@ html {
     transition: none;
   }
 }
+
+/* All destinations remain visible, including on narrow phones. */
+.cnd-nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.3rem clamp(.6rem,1.8vw,1.25rem); }
+.cnd-nav .cnd-link { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; }
+@media(max-width:700px){.cnd-bar{flex-wrap:wrap;gap:0;padding-block:.55rem}.cnd-nav{justify-content:flex-start;width:100%}.cnd-nav .cnd-link{min-height:40px}.cnd-header{position:static}html{scroll-padding-top:1rem}}
