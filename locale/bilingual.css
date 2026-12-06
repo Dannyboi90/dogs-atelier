@@ -1,0 +1,30 @@
+@font-face{font-family:Dog Arabic;src:url(body.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Dog Arabic;src:url(body-bold.woff) format("woff");font-weight:700 900;font-display:swap}
+@font-face{font-family:Dog Naskh;src:url(display.woff) format("woff");font-weight:700;font-display:swap}
+html .cnd-lang{display:inline-flex;align-items:center;gap:.125rem;border:1px solid var(--cnd-line);border-radius:999px;padding:.125rem;white-space:nowrap;justify-self:end;direction:ltr}
+html .cnd-lang a{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;padding-inline:.65rem;border-radius:999px;color:var(--cnd-blue-dark);font-size:.85rem;font-weight:700;text-decoration:none}
+html .cnd-lang a[lang=ar-SA]{font-family:Dog Arabic,Tahoma,sans-serif}
+html .cnd-lang a[aria-current=page]{background:var(--cnd-wash);color:var(--cnd-ink)}
+html .cnd-lang a:hover{text-decoration:underline}
+html .cnd-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem 1rem}
+html .cnd-nav{min-width:0}
+html[dir=rtl]{--cnd-font:"Dog Arabic","Geeza Pro",Tahoma,Arial,sans-serif}
+html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:var(--cnd-font)}
+html[dir=rtl] .cnd-bar,html[dir=rtl] .cnd-footer-inner{letter-spacing:normal}
+html[dir=rtl] .cnd-wordmark{direction:ltr;unicode-bidi:isolate;font-family:Inter,system-ui,sans-serif}
+html[dir=rtl] .cnd-skip{left:auto;inset-inline-start:.75rem}
+html[dir=rtl] .hero-portrait figcaption{right:auto;inset-inline-end:1.3rem}
+html[dir=rtl] :is(h1,h2,.eyebrow){letter-spacing:normal}
+html[dir=rtl] :is(h1,h2){font-family:"Dog Naskh","Geeza Pro",Tahoma,serif;font-weight:700;line-height:1.2}
+html[dir=rtl] .hero h1{font-size:clamp(3rem,9vw,7rem)}
+html[dir=rtl] .eyebrow{font-size:.9rem}
+html[dir=rtl] .hero-copy .eyebrow::before{content:"✦";display:inline-block;margin-inline-end:.45em;color:var(--cnd-blue-dark)}
+@media(max-width:960px){html .cnd-bar{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:.5rem}
+html .cnd-lang{grid-column:2;grid-row:1}
+html .cnd-nav{grid-column:1/-1;justify-content:flex-start;width:100%}
+html .cnd-header{position:static}html{scroll-padding-top:1rem}}
+@media(max-width:760px){html[dir=rtl] .cnd-footer-inner p{text-align:start}}
+@media(max-width:360px){html .cnd-lang a{padding-inline:.48rem}}
+
+/* Keep the existing homepage usable within a narrow viewport and its scrollbar. */
+html,html body{min-inline-size:0;min-width:0}

@@ -1,0 +1,271 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 1536
+  },
+  "base": "/images/atelier/dog-base.webp",
+  "categories": [
+    {
+      "id": "eyes",
+      "label": "ظلّ العيون",
+      "items": [
+        {
+          "id": "none",
+          "name": "بلا ظلّ",
+          "file": null
+        },
+        {
+          "id": "blue",
+          "name": "غمامة ياقوت",
+          "file": "/images/atelier/eyeshadow-blue.webp",
+          "color": "#7f98bd"
+        },
+        {
+          "id": "lilac",
+          "name": "وشاح الليلك",
+          "file": "/images/atelier/eyeshadow-lilac.webp",
+          "color": "#b4a0bc"
+        },
+        {
+          "id": "disco",
+          "name": "نجم الديسكو",
+          "file": "/images/atelier/eyeshadow-disco.webp",
+          "color": "#d92a91",
+          "translateY": -125,
+          "opacity": 0.9
+        },
+        {
+          "id": "gold",
+          "name": "شمس من ذهب",
+          "file": "/images/atelier/eyeshadow-gold.webp",
+          "color": "#b18b36",
+          "translateY": -45,
+          "opacity": 0.92
+        },
+        {
+          "id": "pink",
+          "name": "وردٍ يبرق",
+          "file": "/images/atelier/eyeshadow-pink.webp",
+          "color": "#db64b6"
+        },
+        {
+          "id": "copper",
+          "name": "فتنة النحاس",
+          "file": "/images/atelier/eyeshadow-copper.webp",
+          "color": "#c28a54"
+        },
+        {
+          "id": "ice",
+          "name": "ندى الفضّة",
+          "file": "/images/atelier/eyeshadow-ice.webp",
+          "color": "#c1c8d5"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "label": "آخر لمسة",
+      "items": [
+        {
+          "id": "none",
+          "name": "على طبيعتها",
+          "file": null
+        },
+        {
+          "id": "rose",
+          "name": "نور الورد",
+          "file": "/images/atelier/blush-rose.webp",
+          "color": "#d2ada6"
+        }
+      ]
+    },
+    {
+      "id": "shawl",
+      "label": "الشال",
+      "items": [
+        {
+          "id": "none",
+          "name": "بلا شال",
+          "file": null
+        },
+        {
+          "id": "sapphire",
+          "name": "ساتان ياقوتي",
+          "file": "/images/atelier/shawl-sapphire.webp",
+          "color": "#24427f"
+        },
+        {
+          "id": "plum",
+          "name": "مخمل برقوقي",
+          "file": "/images/atelier/shawl-plum.webp",
+          "color": "#6d355a"
+        },
+        {
+          "id": "rose",
+          "name": "مخمل فوشي",
+          "file": "/images/atelier/shawl-fuchsia.webp",
+          "color": "#b92882"
+        },
+        {
+          "id": "ruby",
+          "name": "مخمل أحمر ياقوتي",
+          "file": "/images/atelier/shawl-ruby.webp",
+          "color": "#a72743"
+        },
+        {
+          "id": "amber",
+          "name": "مخمل عنبري",
+          "file": "/images/atelier/shawl-amber.webp",
+          "color": "#ae7d25"
+        },
+        {
+          "id": "silver",
+          "name": "مخمل فضّي",
+          "file": "/images/atelier/shawl-silver.webp",
+          "color": "#a9acb7"
+        }
+      ]
+    },
+    {
+      "id": "jewelry",
+      "label": "الحُليّ",
+      "items": [
+        {
+          "id": "none",
+          "name": "بلا حُليّ",
+          "file": null
+        },
+        {
+          "id": "sapphire",
+          "name": "ياقوتٍ من حُليّ الأوّلين",
+          "file": "/images/atelier/jewelry-sapphire.webp",
+          "color": "#294d91"
+        },
+        {
+          "id": "pearl",
+          "name": "لؤلؤ وجمشت",
+          "file": "/images/atelier/jewelry-pearl.webp",
+          "color": "#dbcfbc"
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "eyes": {
+      "mask": "protect-eyes",
+      "opacity": 0.9,
+      "translateY": -25
+    },
+    "finish": {
+      "mask": "protect-eyes",
+      "translateY": -110,
+      "opacity": 0.3
+    },
+    "shawl": {},
+    "jewelry": {
+      "translateY": -140
+    }
+  },
+  "eyeProtection": [
+    {
+      "cx": 410,
+      "cy": 485,
+      "rx": 58,
+      "ry": 48
+    },
+    {
+      "cx": 620,
+      "cy": 485,
+      "rx": 58,
+      "ry": 48
+    }
+  ],
+  "presets": [
+    {
+      "id": "sapphire",
+      "name": "ليلة الياقوت",
+      "caption": "شويّ حرير، وطلّةٍ لها هيبة الأمير.",
+      "choices": {
+        "eyes": "blue",
+        "finish": "none",
+        "shawl": "sapphire",
+        "jewelry": "sapphire"
+      }
+    },
+    {
+      "id": "lilac",
+      "name": "حلمٍ بلون الليلك",
+      "caption": "لمعةٍ على هونها، وحبّات لؤلؤ، ولا ورانا شي.",
+      "choices": {
+        "eyes": "lilac",
+        "finish": "rose",
+        "shawl": "plum",
+        "jewelry": "pearl"
+      }
+    },
+    {
+      "id": "occasion",
+      "name": "من غير مناسبة، أبد",
+      "caption": "ما عندها أيّ مشوار. وهذا، على ما يبدو، يستاهل كلّ هالكشخة.",
+      "choices": {
+        "eyes": "lilac",
+        "finish": "rose",
+        "shawl": "sapphire",
+        "jewelry": "pearl"
+      }
+    },
+    {
+      "id": "disco",
+      "name": "نجم الديسكو",
+      "caption": "الهدوء طلع من الباب وسكّره وراه.",
+      "choices": {
+        "eyes": "disco",
+        "finish": "rose",
+        "shawl": "rose",
+        "jewelry": "sapphire"
+      }
+    },
+    {
+      "id": "sun",
+      "name": "نجمة ساعة الذهب",
+      "caption": "شمس صغيرة، وطلّةٍ تنوّر الديرة.",
+      "choices": {
+        "eyes": "gold",
+        "finish": "rose",
+        "shawl": "amber",
+        "jewelry": "pearl"
+      }
+    },
+    {
+      "id": "ice",
+      "name": "ملكة الثلج",
+      "caption": "ألوان باردة، وتصفيقٍ يدفّي القاعة.",
+      "choices": {
+        "eyes": "ice",
+        "finish": "none",
+        "shawl": "silver",
+        "jewelry": "sapphire"
+      }
+    }
+  ],
+  "perfumes": [
+    {
+      "id": "rose",
+      "name": "سحابة ورد",
+      "description": "نفحة ورد ومخمل، من صنع الخيال.",
+      "color": "#e9a8cb"
+    },
+    {
+      "id": "moon",
+      "name": "نجمة نصّ الليل",
+      "description": "نفحة بنفسج وفيها لمعة نجمة، كلّها من الخيال.",
+      "color": "#b8a4ec"
+    },
+    {
+      "id": "gold",
+      "name": "خرخرة من ذهب",
+      "description": "نفحة عنبر ودِفَا شمس، ما تحسّ بها إلّا بالخيال.",
+      "color": "#e8c789"
+    }
+  ]
+}

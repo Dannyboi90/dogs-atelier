@@ -1,0 +1,32 @@
+:root[dir="rtl"] {
+  --cnd-font: "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --atelier-arabic-title: "Geeza Pro", "Noto Naskh Arabic", "Traditional Arabic", Tahoma, Arial, serif;
+}
+[dir="rtl"] :is(h1, h2, legend, .closing > p:not(.closing-note), .reset-row > span) {
+  font-family: var(--atelier-arabic-title);
+  letter-spacing: normal;
+}
+[dir="rtl"] :is(.eyebrow, .edition, .disco-track-title) { letter-spacing: normal; }
+[dir="rtl"] :is(h1, .dressing h2, .booth-heading h2) { line-height: 1.21; }
+[dir="rtl"] h1 em { font-style: normal; }
+[dir="rtl"] .eyebrow { font-size: .85rem; }
+[dir="rtl"] .portrait-panel .edition {
+  left: auto;
+  inset-inline-start: clamp(10px, 2vw, 26px);
+}
+[dir="rtl"] .cnd-skip { left: auto; inset-inline-start: .75rem; }
+[dir="rtl"] .cnd-wordmark { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .options button { text-align: start; }
+[dir="rtl"] .options b { margin-left: 0; margin-inline-start: auto; }
+[dir="rtl"] legend { padding-right: 0; padding-inline-end: 16px; }
+[dir="rtl"] legend span { padding-right: 0; padding-inline-end: 12px; }
+[dir="rtl"] .reset-row button span { margin-left: 0; margin-inline-start: 12px; }
+[dir="rtl"] #booth-placeholder { direction: rtl; }
+[dir="rtl"] .disco-lyrics { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+[dir="rtl"] .disco-lyrics [lang="en"] { direction: ltr; unicode-bidi: isolate; }
+@media (min-width: 761px) {
+  [dir="rtl"] .look-meta p { text-align: end; }
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .cnd-footer-inner p { text-align: start; }
+}
