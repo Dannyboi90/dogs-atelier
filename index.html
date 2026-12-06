@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="site-chrome/site-chrome.css">
     <link rel="stylesheet" href="atelier.css">
     <link rel="stylesheet" href="disco.css">
+    <link rel="stylesheet" href="photo-booth.css">
   </head>
   <body>
     <a class="cnd-skip" href="#main">Skip to the atelier</a>
@@ -74,6 +75,7 @@
             <h2 id="look-title">Simply Dog.</h2>
             <p id="look-caption">The muse, before the dressing table.</p>
           </div>
+          <button id="booth-open" type="button" hidden>Take a photo with Dog <span aria-hidden="true">✦</span></button>
           <p class="fiction">Digital styling fiction. No cosmetics or costumes applied to Dog.</p>
         </section>
 
@@ -225,7 +227,40 @@
         <span>Made by Daniel, for Dog.</span>
       </div>
     </footer>
+    <dialog id="dog-booth" aria-labelledby="booth-title">
+      <div class="booth-heading">
+        <div><p class="eyebrow">Dog’s Couture Atelier · The photo booth</p><h2 id="booth-title">A moment with the diva.</h2></div>
+        <button id="booth-close" type="button" aria-label="Close photo booth" autofocus>✕</button>
+      </div>
+      <p id="booth-privacy">Take a selfie or choose a photo. It stays on this device and is never uploaded.</p>
+      <div class="booth-actions" aria-describedby="booth-privacy">
+        <button id="booth-camera" type="button">Open selfie camera</button>
+        <button id="booth-native" type="button" hidden>Use phone camera</button>
+        <button id="booth-upload" type="button">Choose a photo</button>
+        <input id="booth-file" type="file" accept="image/*" hidden>
+        <input id="booth-capture" type="file" accept="image/*" capture="user" hidden>
+      </div>
+      <div class="booth-frame" id="booth-frame" data-mode="empty">
+        <video id="booth-video" autoplay muted playsinline aria-label="Selfie camera preview" hidden></video>
+        <img id="booth-overlay" alt="" hidden>
+        <canvas id="booth-canvas" width="1200" height="1500" aria-label="Your photo with Dog in the selected outfit and an autograph stamp" role="img" hidden></canvas>
+        <p id="booth-placeholder">Dog is ready for her close-up.</p>
+      </div>
+      <div id="booth-position" class="booth-position" hidden>
+        <fieldset><legend>Where should Dog pose?</legend>
+          <label><input type="radio" name="booth-side" value="left"> Left</label>
+          <label><input type="radio" name="booth-side" value="right" checked> Right</label>
+        </fieldset>
+        <label class="booth-size">Dog’s size <input id="booth-size" type="range" min="32" max="66" value="48"></label>
+      </div>
+      <div class="booth-actions">
+        <button id="booth-snap" type="button" hidden>Take photo</button>
+        <button id="booth-save" type="button" hidden>Download JPEG</button>
+      </div>
+      <p id="booth-status" class="helper" role="status" aria-live="polite"></p>
+    </dialog>
     <script type="module" src="atelier.js"></script>
+    <script type="module" src="photo-booth.js"></script>
     <script type="module" src="disco.js"></script>
   </body>
 </html>
