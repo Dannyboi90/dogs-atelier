@@ -1,6 +1,6 @@
 'use strict';
 Object.assign(ar,{tag:'أتيليه دوغ للأزياء',intro:'حيّاكم. كشّخوا دوغ أو جيبوا أليفكم، وبعدين ادخلوا الكادر سوا.',dog:'كشّخ دوغ',guest:'كشّخ أليفك',both:'ركن التصوير',live:'المعاينة',framed:'مع خلفية سادة جرّب القص السريع، أو امسح ورجّع بيدك. وتقدر تخلّي الصورة على حالها.',autoCut:'قصّ سريع',eraseCut:'امسح',restoreCut:'رجّع',undoCut:'تراجع',brush:'حجم الفرشاة',doneCut:'تمّ القص',rack:'خزانة الأزياء',newrack:'مجلس نصّ الليل · ٤٠ قطعة',classicrack:'الأتيليه الأول · دوغ من قدّام',surprise:'فاجئني',look:'الطلّات الأولى',perfume:'عطر من الخيال',includeGuest:'خلّ أليفي معنا بالصورة',camera:'افتح الكاميرا',takePhoto:'التقط الصورة',closeCamera:'سكّر الكاميرا',pose:'رتّب الصورة',target:'حرّك',dogName:'دوغ',petSubject:'أليفكم',selfSubject:'صورتك',sampleSelf:'جرّب سيلفي جاهز',notice:'الصور والأسامي تبقى بهالمتصفّح. ما نرفع منها شي.',sound:'موسيقى الأتيليه',song:'اسمها دوغ (The Main Event)',lyrics:'اقرأ كلمات الأغنية',studies:'من كواليس الخزانة: تصوّرات Adobe Firefly'});
-let classic=false,currentPerfume='',classicChoice={},includeGuest=false,crop=null,originalPet=null,undo=[],down=null,stream=null,ctoken=0;
+let classic=false,currentPerfume='',classicChoice={},includeGuest=false,boothStarted=false,crop=null,originalPet=null,undo=[],down=null,stream=null,ctoken=0;
 const pose={dog:{x:76,y:69,s:100,r:0},guest:{x:28,y:70,s:100,r:0},self:{x:50,y:48,s:100,r:0}};
 const legacy=new Map(),legacyPromise=new Map();
 const dictEn=originalEnglish;
@@ -72,12 +72,13 @@ refresh=function(){
  g.restore();g.strokeStyle='#bd975a';g.lineWidth=3;g.strokeRect(24,24,1152,1452);
  lettering(t('DOG’S COUTURE ATELIER / MIDNIGHT MAJLIS','أتيليه دوغ للأزياء / مجلس نصّ الليل'),600,72,'28px Georgia','#eec98c',1050);
  const a=$('name').value.trim()||t('You','أنت'),b=$('petName').value.trim()||t('Your pet','أليفك');
- lettering([a,...(includeGuest?[b]:[]),'Dog'].join('  ·  '),68,1395,'italic 39px Georgia','#ffedcd',780,'left');
+ const isolateName=value=>'\u2068'+value.replace(/[\u202a-\u202e\u2066-\u2069]/g,'')+'\u2069';
+ lettering([a,...(includeGuest?[b]:[]),'Dog'].map(isolateName).join('  ·  '),68,1395,'italic 39px Georgia','#ffedcd',780,'left');
  lettering('© CATNAMED.DOG / ATELIER',68,1434,'18px system-ui','#d2b581',550,'left');stamp();
  $('download').disabled=!assets.catalog||!assets.dog||!self||(includeGuest&&!subjects());
 };
 function showMode(n){
- if(n==='both'&&mode!=='both'){includeGuest=mode==='guest';pose.dog.x=includeGuest?76:58;}
+ if(n==='both'&&!boothStarted){boothStarted=true;includeGuest=mode==='guest';pose.dog.x=includeGuest?76:58;}
  if(n!=='both')endCamera();
  mode=n;pinMode=false;setCut(null);panels();controls();defaultPose();refresh();
 }
@@ -85,6 +86,7 @@ for(const n of ['dog','guest','both'])$(n).onclick=()=>showMode(n);
 function endCamera(){ctoken++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cameraView').srcObject=null;$('cameraView').hidden=true;$('takeCamera').hidden=true;$('closeCamera').hidden=true;$('openCamera').disabled=false;}
 $('openCamera').onclick=async()=>{
  const tk=++ctoken;$('openCamera').disabled=true;
+ if(window.self!==window.top||!window.isSecureContext){endCamera();tell('Camera unavailable here. Try the selfie picker.','الكاميرا ما اشتغلت هنا. جرّب تختار سيلفي من الصور.');return;}
  try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(tk!==ctoken){media.getTracks().forEach(t=>t.stop());return;}stream=media;const v=$('cameraView');v.srcObject=media;v.hidden=false;$('takeCamera').hidden=false;$('closeCamera').hidden=false;await v.play();}
  catch{if(tk===ctoken){endCamera();tell('Camera unavailable here. Try the selfie picker.','الكاميرا ما اشتغلت هنا. جرّب تختار سيلفي من الصور.');}}
 };
@@ -97,7 +99,7 @@ function cutTools(){for(const id of ['autoCut','eraseCut','restoreCut'])$(id).di
 function setCut(v){crop=v;down=null;$('cutbar').hidden=!v;if(v){pinMode=false;$('pin').setAttribute('aria-pressed','false')}art.dataset.pin=String(!!v||pinMode);$('eraseCut').setAttribute('aria-pressed',String(v==='erase'));$('restoreCut').setAttribute('aria-pressed',String(v==='restore'));cutTools();}
 const oldChoose=choose;
 choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}oldChoose(k);cutTools();};
-$('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d').drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Try a JPEG, PNG or WebP under 32 MB.','جرّب JPEG أو PNG أو WebP أقل من ٣٢ ميغابايت.');}finally{e.target.value=''}};
+$('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d').drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.');}finally{e.target.value=''}};
 function cutBox(){return frame(pet,42,100,1116,1300)}
 function renderCut(){
  if(!pet)return;g.fillStyle='#e7ddcb';g.fillRect(0,0,W,H);g.fillStyle='#d1c3af';for(let y=0;y<H;y+=50)for(let x=0;x<W;x+=50)if((x/50+y/50)%2===0)g.fillRect(x,y,50,50);

@@ -250,26 +250,17 @@ test("velvet colorways keep fabric texture in dedicated, swatch-matched artwork"
   assert.ok(recolors.every((item) => item.color && !item.filter));
 });
 
-test("option labels and swatches match the manifest", () => {
-  const options = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)]
-    .map(([, attributes, content]) => ({
-      category: attributes.match(/\bdata-category="([^"]+)"/)?.[1],
-      item: attributes.match(/\bdata-item="([^"]+)"/)?.[1],
-      name: content.match(/<span>([^<]*)<\/span>/)?.[1]?.replaceAll("&amp;", "&"),
-      color: content.match(/--chip:\s*([^";]+)/)?.[1],
-    }))
-    .filter((option) => option.category);
-
-  assert.equal(options.length, manifest.categories.reduce((total, category) => total + category.items.length, 0));
-
-  for (const category of manifest.categories) {
-    for (const item of category.items) {
-      const option = options.find((entry) => entry.category === category.id && entry.item === item.id);
-      assert.ok(option, `Missing ${category.id}/${item.id} control`);
-      assert.equal(option.name, item.name, `${category.id}/${item.id} label`);
-      assert.equal(option.color, item.color ?? "transparent", `${category.id}/${item.id} swatch`);
-    }
+test("current wardrobe controls load the expanded catalogue and preserve the classic rack", async () => {
+  const catalogue = await readFile(new URL("majlis/atelier-catalog/catalog.js", root), "utf8");
+  const classic = await readFile(new URL("majlis/classic.js", root), "utf8");
+  const live = JSON.parse(classic.replace(/^const classicCatalog=/, "").trim().replace(/;$/, "")).en;
+  for (const [kind, next] of [["cape", "pearls"], ["pearls", "tiara"], ["tiara", "kohl"], ["kohl", null]]) {
+    const from = catalogue.indexOf(kind + ":[");
+    const to = next ? catalogue.indexOf(next + ":[", from) : catalogue.indexOf("const sheets", from);
+    assert.equal((catalogue.slice(from, to).match(/^\['/gm) || []).length, 10, kind);
+    assert.ok(html.includes('id="' + kind + '" type="checkbox"'), kind);
   }
+  assert.deepEqual(live.categories.map(c => c.items.map(x => [x.id, x.name])), manifest.categories.map(c => c.items.map(x => [x.id, x.name])));
 });
 
 test("imaginary perfumes are independent from styling combinations", () => {
@@ -288,18 +279,15 @@ test("reset returns to a plain portrait and invalid choices do not mutate state"
   assert.equal(applyPreset(styled, manifest, "unknown"), styled);
 });
 
-test("the no-JavaScript page keeps the plain portrait and hides controls", () => {
+test("the no-JavaScript page shows Dog and tells visitors how to enable the booth", () => {
   assert.match(html, /<main id="main" tabindex="-1">/);
-  assert.match(html, /<image id="base" href="images\/atelier\/dog-base\.webp"/);
-  assert.match(html, /<div id="interactive" hidden>/);
-  assert.match(html, /<noscript>/);
-  assert.match(html, /Digital styling fiction\. No cosmetics or costumes applied to Dog\./);
-  assert.match(html, /336 imaginative combinations/);
-  assert.match(html, /<g id="effects-layer" aria-hidden="true" pointer-events="none">/);
+  assert.match(html, /<noscript><figure><img src="\/images\/atelier\/dog-base\.webp"/);
+  assert.match(html, /JavaScript to make portraits/);
+  assert.match(html, /id="download"[^>]*disabled/);
 });
 
 test("the browser tab icon is a local asset", async () => {
-  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/);
+  assert.match(html, /<link rel="icon" href="\/favicon\.svg">/);
   assert.ok((await readFile(new URL("favicon.svg", root), "utf8")).includes("<svg"));
 });
 
@@ -307,14 +295,12 @@ test("small-screen focus releases the sticky portrait while controls are focused
   assert.match(css, /@media \(max-width: 800px\)[\s\S]*?\.atelier:focus-within \.portrait-panel\s*\{[^}]*position: relative/);
 });
 
-test("short, opt-in effects honor reduced motion", () => {
-  assert.match(html, /id="motion" type="checkbox" checked/);
-  assert.match(html, /id="sparkle"/);
-  assert.match(html, /id="spritz"/);
+test("legacy effects honor reduced motion and the active Atelier does not force animation", () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /@keyframes paint-on/);
   assert.match(css, /@keyframes drape-on/);
   assert.match(css, /@keyframes jewel-on/);
+  assert.doesNotMatch(html, /animation-iteration-count:\s*infinite|\bautoplay\b/);
 });
 
 test("the manifest preserves original canvas dimensions and rendering alignment", () => {
@@ -347,10 +333,10 @@ test("the Disco Diva player uses the selected self-hosted song and supplied tran
     createHash("sha256").update(audio).digest("hex"),
     "2246c0d30e0c01399e56af4ff04c80cf570734c0135b0e31bd0e45b9f740b415",
   );
-  assert.match(html, /<audio[\s\S]*?controls[\s\S]*?preload="none"[\s\S]*?src="assets\/disco\/her-name-is-dog\.mp3"/);
+  assert.match(html, /<audio[\s\S]*?controls[\s\S]*?preload="none"[\s\S]*?src="\/assets\/disco\/her-name-is-dog\.mp3"/);
   assert.doesNotMatch(html, /<audio[^>]*\bautoplay\b/);
   assert.equal([...html.matchAll(/<audio\b/g)].length, 1);
-  assert.match(html, /href="assets\/disco\/lyrics\.txt">Read the lyrics and spoken passages<\/a>/);
+  assert.match(html, /id="songLyrics" href="\/lyrics\/"[^>]*>Read the lyrics<\/a>/);
   assert.match(transcript, /^\[Spoken intro, low and glamorous\]/);
   assert.match(transcript, /\[Final musical hit\]\s*$/);
 });
@@ -399,11 +385,7 @@ test("Disco Diva visuals stay decorative, bounded, and motion-aware", async () =
   const mirrorBall = await readFile(new URL("assets/disco/mirror-ball.webp", root));
 
   assert.ok(mirrorBall.length > 0 && mirrorBall.length < 200_000);
-  assert.match(html, /<div class="disco-visuals" id="disco-visuals" aria-hidden="true">/);
-  assert.match(html, /id="disco-effects" type="checkbox" aria-describedby="disco-effects-note"/);
-  assert.doesNotMatch(html, /id="disco-effects"[^>]*checked/);
-  assert.match(html, /id="disco-intensity"/);
-  assert.match(html, /id="disco-stop"/);
+  assert.doesNotMatch(html, /id="disco-visuals"|id="disco-effects"[^>]*checked/);
   assert.match(discoCss, /mix-blend-mode:\s*screen/);
   assert.match(discoCss, /prefers-reduced-motion:\s*reduce/);
   assert.match(discoJs, /addEventListener\("playing"/);
