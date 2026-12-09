@@ -1,0 +1,33 @@
+/* A native, keyboard-operable language disclosure. Local fonts only. */
+html .cnd-language-picker {
+  display:block;position:relative;inline-size:max-content;max-inline-size:100%;
+  padding:0;white-space:normal;direction:ltr;background:var(--cnd-page);
+}
+.cnd-language-picker summary {
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  padding-inline:.7rem;min-block-size:44px;cursor:pointer;color:var(--cnd-blue-dark);
+  border-radius:inherit;font:700 .85rem/1.2 var(--cnd-font);
+}
+.cnd-language-picker summary::-webkit-details-marker{display:none}
+.cnd-language-picker summary:focus-visible{outline:2px solid var(--cnd-focus);outline-offset:3px}
+.cnd-language-picker ul {
+  position:absolute;inset-block-start:calc(100% + .3rem);inset-inline-end:0;z-index:30;
+  inline-size:min(12rem,calc(100vw - 2rem));max-block-size:min(72vh,28rem);overflow:auto;
+  list-style:none;margin:0;padding:.3rem;border:1px solid var(--cnd-line);
+  border-radius:.75rem;background:var(--cnd-page);box-shadow:0 .6rem 1.5rem #0003;
+}
+html .cnd-language-picker a{display:flex;justify-content:flex-start;border-radius:.45rem;padding-inline:.7rem}
+.cnd-language-picker [lang="hi-IN"]{font-family:"Noto Sans Devanagari","Mangal","Kohinoor Devanagari",system-ui,sans-serif}
+.cnd-language-picker [lang="ur-PK"]{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
+html[lang="hi-IN"]{--cnd-font:"Noto Sans Devanagari","Mangal","Kohinoor Devanagari",system-ui,sans-serif}
+html[lang="hi-IN"] :is(body,h1,h2,h3,button,input,select){font-family:var(--cnd-font);letter-spacing:normal}
+html[lang="hi-IN"] :is(h1,h2,h3){line-height:1.25}
+html[lang="ur-PK"]{--cnd-font:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
+html[lang="ur-PK"] :is(body,h1,h2,h3,button,input,select){font-family:var(--cnd-font);letter-spacing:normal}
+html[lang="ur-PK"] :is(h1,h2,h3){line-height:1.4}
+html[lang="ur-PK"] .parents-grid .ancestor-group{grid-column:2}
+html[lang="ur-PK"] .parents-grid [data-key="charlie"]{grid-area:2/1}
+html[lang="ur-PK"] .parents-grid [data-key="koala-junior"]{grid-area:2/2}
+.cnd-lang[dir="rtl"] summary{direction:rtl}
+html[lang="ur-PK"] .cnd-language-picker,html[lang="ar-SA"] .cnd-language-picker{direction:rtl}
+@media(max-width:360px){.cnd-language-picker summary{padding-inline:.55rem}}
