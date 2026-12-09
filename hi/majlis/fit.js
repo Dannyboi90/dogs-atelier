@@ -1,0 +1,127 @@
+'use strict';
+const $=s=>document.getElementById(s), art=$('art'),g=art.getContext('2d'),W=art.width,H=art.height;
+const ar={tag:'بروفة خاصة · المجموعة الرابعة',mid:'مجلس',maj:'نصّ الليل',intro:'مخمل نيلي، وخيط ذهب، ولمعة ياقوت تكفي حقّ دخلة تليق بالنجمة.',dog:'كشّخ دوغ',guest:'كشّخ أليفك',both:'صورة مع دوغ',spaniel:'جرّب الكلب الإسباني',cat:'جرّب بسّة طويلة الشعر',upload:'جرّب صورة أليفك',framed:'الصورة العادية تبقى بإطارها. إذا عندك صورة PNG بخلفية شفّافة، يطلع الفرو طبيعي على الخلفية. صورك تبقى بجهازك.',pieces:'القطع الأربع',cape:'رداء المخمل النيلي',pearls:'طوق لولو وذهب',tiara:'تاج الياقوت الأزرق',kohl:'لمسة كحل خفيفة',angle:'زاوية الرداء',front:'من قدّام',left:'وجهه يسار',right:'وجهه يمين',adjust:'اضبط اللبس على المقاس',item:'القطعة',x:'يمين ويسار',y:'فوق وتحت',w:'الحجم',r:'الميلان',reset:'رجّع المقاس الأول',name:'اسمك',petName:'اسم أليفك',selfie:'صوّر أو اختر سيلفي',sampleSelf:'جرّب سيلفي تجريبي',download:'نزّل الصورة الموقّعة JPEG',notice:'هذي بروفة، مب إصدار. الأتيليه العام ما تغيّر.',studies:'دراسات الطلّة من Adobe Firefly',studyNote:'هذي تصوّرات للخامة والإضاءة والقصّة. البروفة تستخدم صورة دوغ الأصلية من قدّام وقطع من Magnific وAdobe. زاوية اليمين للصور التجريبية نسخة معكوسة.',studyDog:'من قدّام · ثنيات المخمل ولمعة الذهب على الطرف',studyGuest:'من الجنب · التطريز يمشي مع الكتف',footer:'دوغ وافقت على المخمل. الفاتورة للحين.'};
+Object.assign(ar,{pieces:'خزانة الأزياء الموسّعة',angle:'زاوية الصورة',clothesCat:'الملابس',jewelCat:'الحلي',accessCat:'الإكسسوارات',makeupCat:'المكياج',showHide:'المربعات تشغّل أو تطفّي القطعة اللي اخترتها.',pin:'حدّد مكانها بالصورة',fitHint:'اختر قطعة، واضغط على مكانها بالصورة. وللضبط الأخير استخدم المؤشرات.',reset:'رجّع مكان القطعة'});
+const cats={cape:['Clothes','الملابس'],pearls:['Jewelry','الحلي'],tiara:['Accessories','الإكسسوارات'],kohl:['Makeup','المكياج']};
+const nodes=[...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]);let arab=false;
+const t=(e,a)=>Object.hasOwn(localeStrings,e)?localeStrings[e]:e;
+const types=['cape','pearls','tiara','kohl'];
+const presets={cat:{angle:'front',cape:[50,77,103,0],pearls:[50,53,46,0],tiara:[50,16.5,32,0],kohl:[50,31,46,0]},spaniel:{angle:'left',cape:[56,76,88,-7],pearls:[50,59,43,15],tiara:[50,17.5,31,4],kohl:[41,25.8,25,2]},upload:{angle:'front',cape:[50,72,77,0],pearls:[50,58,50,0],tiara:[50,24,34,0],kohl:[50,42,38,0]}};
+presets.catSide={angle:'left',cape:[53,76,100,-7],pearls:[48,52,44,11],tiara:[49,19,29,7],kohl:[37,31,23,4]};
+presets.spanielFront={angle:'front',cape:[50,79,95,0],pearls:[50,56,48,0],tiara:[50,19,32,0],kohl:[50,30,43,0]};
+function make(p){return {angle:p.angle,selected:Object.fromEntries(types.map(k=>[k,0])),fit:Object.fromEntries(types.map(k=>[k,[...p[k]]])),on:Object.fromEntries(types.map(k=>[k,true]))}}
+const fitDog=make(presets.cat);let fitGuest=make(presets.spaniel),guestKind='spaniel',mode='dog',pet=null,self=null,uploadMode=0,selfMode=0;
+const assets={};let anchorTarget=null,pinMode=false;
+function blank(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function load(path){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error(path));im.src=path.startsWith('/')||path.startsWith('blob:')?path:'/majlis/'+path})}
+function photo(f){return new Promise((ok,no)=>{if(!f||f.size>32*1024*1024){no(Error('file'));return}const url=URL.createObjectURL(f);load(url).then(im=>{const s=Math.min(1,1600/Math.max(im.width,im.height));const c=blank(Math.max(1,Math.round(im.width*s)),Math.max(1,Math.round(im.height*s)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c)},no).finally(()=>URL.revokeObjectURL(url));})}
+const dividers={front:[.499,.441],side:[.446,.46],jewel2:[.511,.505],acc2:[.626,.548],beauty2:[.497,.508]};
+function isolate(sheet,col,row,cols=2,rows=2,name=''){const manual=dividers[name],edge=.012;
+ const ax=manual?[0,manual[0],1]:Array.from({length:cols+1},(_,i)=>i/cols);
+ const ay=manual?[0,manual[1],1]:Array.from({length:rows+1},(_,i)=>i/rows);
+ const pad=manual?edge:0, x1p=Math.ceil((ax[col]+pad)*sheet.width),y1p=Math.ceil((ay[row]+pad)*sheet.height);
+ const w=Math.floor((ax[col+1]-pad)*sheet.width)-x1p,h=Math.floor((ay[row+1]-pad)*sheet.height)-y1p,c=blank(w,h),cg=c.getContext('2d');cg.drawImage(sheet,x1p,y1p,w,h,0,0,w,h);
+ const im=cg.getImageData(0,0,w,h),b=im.data;let x0=w,y0=h,x1=-1,y1=-1;
+ for(let i=0;i<w*h;i++){const j=i*4, red=b[j],gr=b[j+1],blue=b[j+2];if(manual&&gr>88&&gr-red>23&&gr-blue>25){const excess=gr-Math.max(red,blue);b[j+3]=Math.round(b[j+3]*Math.max(0,1-excess/34));b[j+1]=Math.min(gr,Math.max(red,blue)+6);}if(b[j+3]>22){const x=i%w,y=Math.floor(i/w);x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)}}
+ if(x1<x0||y1<y0)throw Error('empty piece '+name+':'+col+':'+row);cg.putImageData(im,0,0);const item=blank(x1-x0+1,y1-y0+1);item.getContext('2d').drawImage(c,x0,y0,item.width,item.height,0,0,item.width,item.height);return item;
+}
+function frontCollar(im){const c=blank(im.width,im.height),k=c.getContext('2d');k.drawImage(im,0,0);k.globalCompositeOperation='destination-in';const mask=k.createLinearGradient(0,im.height*.22,0,im.height*.46);mask.addColorStop(0,'#0000');mask.addColorStop(1,'#000');k.fillStyle=mask;k.fillRect(0,0,c.width,c.height);return c;}
+function frame(im,x,y,w,h,cover=false){const scale=Math[cover?'max':'min'](w/im.width,h/im.height),wi=im.width*scale,he=im.height*scale;return[x+(w-wi)/2,y+(h-he)/2,wi,he]}
+function rounded(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
+function item(im,box,pose,mirror=false,heightScale=1){if(!im)return;const [x,y,w,h]=box,[px,py,s,r]=pose,wi=w*s/100,he=wi*im.height/im.width*heightScale;
+ g.save();g.translate(x+w*px/100,y+h*py/100);g.rotate(r*Math.PI/180);if(mirror)g.scale(-1,1);g.shadowColor='#140e27a8';g.shadowBlur=8;g.shadowOffsetY=4;g.drawImage(im,-wi/2,-he/2,wi,he);g.restore();
+}
+function kohl(box,pose,profile){const [x,y,w,h]=box,[px,py,s,r]=pose,span=w*s/100;g.save();g.translate(x+w*px/100,y+h*py/100);g.rotate(r*Math.PI/180);
+ for(const spot of profile?[0]:[-.32,.32]){g.save();g.translate(spot*span,0);g.scale(1,.32);const r1=span*(profile?.35:.19);const a=g.createRadialGradient(0,0,r1*.08,0,0,r1);a.addColorStop(0,'#0c071b00');a.addColorStop(.55,'#3c284443');a.addColorStop(1,'#18102b00');g.fillStyle=a;g.fillRect(-r1,-r1,r1*2,r1*2);g.restore()}g.restore()}
+function piece(k,f){const [,,,i]=catalog[k][f.selected[k]], file=catalog[k][f.selected[k]][2];if(k==='cape'&&f.angle!=='front')return assets.catalog[file==='cloth'?'profile':'side'][i];return assets.catalog[file][i]}
+function horizontalFlip(im){if(!im)return null;const c=blank(im.width,im.height),k=c.getContext('2d');k.translate(c.width,0);k.scale(-1,1);k.drawImage(im,0,0);return c}
+function half(im){const c=blank(Math.floor(im.width/2),im.height);c.getContext('2d').drawImage(im,0,0,c.width,c.height,0,0,c.width,c.height);return c}
+function softChin(im,b,target,span,orientation){const [x,y,w,h]=b,ox=x+w*target[0]/100,oy=y+h*target[1]/100;
+ const c=blank(Math.max(2,Math.round(w*.52)),Math.max(2,Math.round(h*.22))),k=c.getContext('2d'),cx=c.width/2,cy=c.height/2;
+ k.drawImage(im,x-ox+cx,y-oy+cy,w,h);k.globalCompositeOperation='destination-in';k.translate(cx,cy);k.scale(1,.74);
+ const r=Math.min(c.width*.48,c.height*.61),m=k.createRadialGradient(0,0,r*.49,0,0,r);m.addColorStop(0,'#fff');m.addColorStop(1,'#fff0');k.fillStyle=m;k.fillRect(-c.width,-c.height,c.width*2,c.height*2);
+ g.drawImage(c,ox-cx,oy-cy);
+}
+function base(im,fit,x,y,w,h,cover=false,pinnable=false,known=true){
+ if(!im)return;
+ const b=frame(im,x,y,w,h,cover);g.drawImage(im,...b);if(pinnable)anchorTarget=b;if(!assets.catalog)return;
+ const side=fit.angle!=='front',flip=fit.angle==='right',p=fit.fit;
+ if(fit.on.cape){item(piece('cape',fit),b,p.cape,flip);if(known){const anchor=side?[p.pearls[0]+(flip?-4:4),p.pearls[1]-4]:[p.pearls[0],p.pearls[1]-4];softChin(im,b,anchor,.35,fit.angle)}}
+ if(fit.on.pearls)item(piece('pearls',fit),b,p.pearls,flip,side?.65:1);
+ if(fit.on.tiara)item(piece('tiara',fit),b,p.tiara,flip,side?.91:1);
+ if(fit.on.kohl){
+ kohl(b,p.kohl,side);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=.28;
+ if(side)item(single?pm:half(pm),b,[p.kohl[0],p.kohl[1]-1.1,p.kohl[2]*.52,p.kohl[3]],flip,.85);
+ else if(single){const [u,v,s,r]=p.kohl;item(pm,b,[u-s*.22,v-1,s*.40,r],false,.85);item(pm,b,[u+s*.22,v-1,s*.40,r],true,.85)}
+ else item(pm,b,[p.kohl[0],p.kohl[1]-1,p.kohl[2],p.kohl[3]],false,.90);
+ g.restore();}
+}
+function lettering(s,x,y,font,c,max,align='center'){g.save();g.textAlign=align;g.direction=/[\u0600-\u06ff]/.test(s)?'rtl':'ltr';g.font=font;g.fillStyle=c;g.fillText(s,x,y,max);g.restore()}
+function paw(x,y){g.save();g.translate(x,y);g.rotate(-.18);g.fillStyle='#f5cf8d';for(const [x,y,rx,ry] of [[0,10,19,13],[-22,-13,6,8],[-8,-19,6,8],[8,-19,6,8],[22,-13,6,8]]){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}g.restore()}
+function stamp(){lettering('Dog',1026,1395,'italic 82px cursive, Georgia, serif','#f5ce91',172);g.save();g.strokeStyle='#f5ce91';g.lineWidth=3;g.beginPath();g.moveTo(956,1401);g.bezierCurveTo(1004,1436,1113,1381,1093,1406);g.bezierCurveTo(1076,1427,1021,1423,1030,1411);g.stroke();g.restore();paw(1119,1361)}
+function selfieSample(){const c=blank(700,900),k=c.getContext('2d');k.fillStyle='#453153';k.fillRect(0,0,700,900);k.fillStyle='#b5928055';for(let i=0;i<12;i++)k.fillRect(i*64,0,1,900);for(const [x,y,a,b] of [[350,295,105,137],[350,600,216,216]]){k.fillStyle='#252641';k.beginPath();k.ellipse(x,y,a,b,0,0,7);k.fill()}k.fillStyle='#ddc18e';k.textAlign='center';k.font='20px Georgia';k.fillText("नमूना",350,590);return c}
+function catImage(a,cut=false){return a==='left'?assets.dogSide||assets.dog:a==='right'?assets.dogRight||assets.dog:cut?assets.dogCut||assets.dog:assets.dog}
+function subjects(cut=false){const a=fitGuest.angle;if(guestKind==='upload')return pet;if(guestKind==='cat')return catImage(a,cut);return a==='front'?assets.spanielFront||assets.spaniel:a==='right'?(cut?assets.spanielCutRight:assets.spanielRight)||assets.spaniel:(cut?assets.spanielCut:assets.spaniel)||assets.spaniel}
+function presetFor(f,kind){const a=f.angle,side=a!=='front';const b=kind==='upload'?presets.upload:kind==='cat'?(side?presets.catSide:presets.cat):side?presets.spaniel:presets.spanielFront;
+ const out=structuredClone(b);if(a==='right'){for(const k of types){out[k][0]=100-out[k][0];out[k][3]=-out[k][3]}}return out}
+function fitOne(f,k){const kind=mode==='dog'?'cat':guestKind,p=presetFor(f,kind), ix=f.selected[k], v=[...p[k]], entry=catalog[k][ix];v[2]=Math.round(v[2]*catalogSizes[k][ix]);if(k==='cape'&&assets.catalog){
+ const im=piece(k,f), base=p.cape[1]-(f.angle==='front'?22:19);
+ const projected=v[2]*im.height/im.width/1.5;
+ v[1]=Math.min(84,base+projected*.43);
+ if(f.angle!=='front'){
+  const neckOffsets=[13,9,7,10,7,8,2,5,0,5];
+  v[0]+=(f.angle==='left'?1:-1)*neckOffsets[ix]*(kind==='cat'?1:.67);
+  if(ix===0&&kind==='cat')v[2]=Math.round(v[2]*.94);
+ }
+ if(ix===7){v[1]=base+4;v[2]=Math.min(v[2],57)}
+ }
+ if(k==='tiara'&&entry[4]==='neck'){v[0]=p.pearls[0];v[1]=p.pearls[1]+6;v[2]=p.pearls[2]*.57;v[3]=p.pearls[3]*.60}
+ if(k==='tiara'&&[2,3,4,7,9].includes(ix)){v[0]+=f.angle==='left'?-3:f.angle==='right'?3:7;v[1]+=ix===9?-2:2;}
+ if(k==='kohl'&&kind==='upload'&&f.angle!=='front'){v[0]+=f.angle==='left'?-10:10}
+ f.fit[k]=v;
+}
+function renderChoices(){const root=$('swatches'),f=current();for(const k of types){
+ let block=root.querySelector('[data-row="'+k+'"]');if(!block){block=document.createElement('label');block.className='swatch';block.dataset.row=k;const title=document.createElement('span'),im=document.createElement('img'),select=document.createElement('select');im.alt='';im.width=140;im.height=42;select.id='choice-'+k;select.onchange=()=>{fittingChoice(k,+select.value)};block.append(title,im,select);root.append(block)}
+ block.querySelector('span').textContent=t(cats[k][0],cats[k][1]);
+ const toggler=$(k).closest('label')?.querySelector('span'); if(toggler)toggler.textContent=t('Show ','أظهر ')+t(cats[k][0],cats[k][1]);
+ const sl=block.querySelector('select');const value=f.selected[k];sl.replaceChildren(...catalog[k].map((piece,i)=>new Option(t(piece[0],piece[1]),String(i),i===value,i===value)));
+ const im=block.querySelector('img');if(assets.catalog){const p=piece(k,f),w=Math.min(220,p.width),h=Math.max(1,Math.round(p.height*w/p.width)),c=blank(w,h);c.getContext('2d').drawImage(p,0,0,w,h);im.src=c.toDataURL('image/webp',.72);im.hidden=false}else im.hidden=true;
+ }}
+function fittingChoice(k,ix){const f=current();f.selected[k]=ix;f.on[k]=true;fitOne(f,k);controls();refresh()}
+function refresh(){
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101527');bg.addColorStop(.53,'#27324a');bg.addColorStop(1,'#211933');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();rounded(32,104,1136,1192,18);
+ if(mode==='both'){
+   if(self){const b=frame(self,32,104,1136,1192,true);g.drawImage(self,...b);const fade=g.createLinearGradient(0,600,0,1296);fade.addColorStop(0,'#161a2c00');fade.addColorStop(1,'#101626ed');g.fillStyle=fade;g.fillRect(32,600,1136,700)}
+   else lettering(t('YOUR SELFIE GOES HERE','صورتك هنا'),600,421,'600 27px Georgia','#f3ddae',900);
+   base(subjects(true),fitGuest,90,595,540,701,false,true,guestKind!=='upload');
+   base(catImage(fitDog.angle,true),fitDog,609,580,512,722);
+ } else if(mode==='dog')base(catImage(fitDog.angle),fitDog,32,104,1136,1192,false,true);
+ else base(subjects(),fitGuest,32,104,1136,1192,false,true,guestKind!=='upload');
+ g.restore();g.strokeStyle='#bd975a';g.lineWidth=3;g.strokeRect(24,24,1152,1452);
+ lettering(t('MIDNIGHT MAJLIS / COLLECTION NO. 04','مجلس نصّ الليل / المجموعة الرابعة'),600,72,'28px Georgia','#eec98c',1050);
+ const guestName=$('name').value.trim()||t('You','أنت'),pn=$('petName').value.trim()||t('your pet','أليفك');
+ lettering(mode==='both'?guestName+'  ·  '+pn+'  ·  Dog':mode==='dog'?t('Dog / The house fitting','دوغ / بروفة الدار'):t('The guest fitting','بروفة الضيوف'),68,1395,'italic 39px Georgia','#ffedcd',780,'left');
+ lettering('CATNAMED.DOG / ATELIER',68,1434,'18px system-ui','#d2b581',550,'left');stamp();
+ $('download').disabled=!assets.catalog||!assets.dog||(mode!=='dog'&&!subjects())||(mode==='both'&&!self);
+}
+function current(){return mode==='dog'?fitDog:fitGuest}
+function controls(){const f=current();$('angle').value=f.angle;for(const k of types)$(k).checked=f.on[k];for(const [i,k] of ['x','y','w','r'].entries())$(k).value=f.fit[$('pick').value][i];renderChoices()}
+for(const n of ['dog','guest','both'])$(n).onclick=()=>{mode=n;for(const k of ['dog','guest','both'])$(k).setAttribute('aria-pressed',String(k===mode));$('guests').hidden=n==='dog';$('booth').hidden=n!=='both';controls();refresh()};
+for(const k of types)$(k).onchange=()=>{current().on[k]=$(k).checked;refresh()};
+$('angle').onchange=e=>{const f=current();f.angle=e.target.value;for(const k of types)fitOne(f,k);controls();refresh()};$('pick').onchange=controls;for(const [i,k] of ['x','y','w','r'].entries())$(k).oninput=e=>{current().fit[$('pick').value][i]=+e.target.value;refresh()};
+$('reset').onclick=()=>{fitOne(current(),$('pick').value);controls();refresh()};
+$('pin').onclick=()=>{pinMode=!pinMode;art.dataset.pin=String(pinMode);$('pin').setAttribute('aria-pressed',String(pinMode))};
+art.onclick=e=>{if(!pinMode||!anchorTarget)return;const b=art.getBoundingClientRect(),[x,y,w,h]=anchorTarget;const px=(W*(e.clientX-b.left)/b.width-x)*100/w,py=(H*(e.clientY-b.top)/b.height-y)*100/h;if(px<0||px>100||py<0||py>100)return;const p=current().fit[$('pick').value];p[0]=px;p[1]=py;pinMode=false;art.dataset.pin='false';$('pin').setAttribute('aria-pressed','false');controls();refresh()};
+function choose(kind){uploadMode++;guestKind=kind;fitGuest=make(presets[kind]);for(const k of types)fitOne(fitGuest,k);controls();refresh()}
+$('sampleDog').onclick=()=>choose('spaniel');$('sampleCat').onclick=()=>choose('cat');
+$('petfile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const token=++uploadMode;try{const im=await photo(file);if(token!==uploadMode)return;pet=im;choose('upload');$('message').textContent=t('Photo loaded. Fine-tune the fit if needed.','الصورة جاهزة. عدّل المقاس على كيفك.')}catch{if(token===uploadMode)$('message').textContent=t('Try a JPEG, PNG or WebP under 32 MB.','جرّب JPEG أو PNG أو WebP أقل من ٣٢ ميغابايت.')}finally{e.target.value=''}};
+$('selffile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const token=++selfMode;try{const im=await photo(file);if(token===selfMode){self=im;refresh()}}catch{if(token===selfMode)$('message').textContent=t('Try a JPEG, PNG or WebP under 32 MB.','جرّب JPEG أو PNG أو WebP أقل من ٣٢ ميغابايت.')}finally{e.target.value=''}};
+$('sampleSelf').onclick=()=>{selfMode++;self=selfieSample();refresh()};for(const k of ['name','petName'])$(k).oninput=refresh;
+$('download').onclick=()=>{if($('download').disabled)return;art.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='midnight-majlis-signed-by-dog.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);$('message').textContent=t('Signed by Dog. She was very particular about the ink.','توقيع دوغ. حتى الحبر نقّته بنفسها.');},'image/jpeg',.94)};
+const names=Object.keys(sheets);
+const artLoad=Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]}));
+Promise.all([load('dog.webp'),load('spaniel.webp'),load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad]).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
+ Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const k of types)fitOne(fitDog,k);controls();refresh();$('message').textContent=t('40 pieces ready. Choose a portrait angle, then try an item.','أربعين قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
+}).catch(e=>{$('message').textContent=t('The wardrobe assets did not load. Reload to try again.','ما تحمّلت قطع الأزياء. جرّب تحدّث الصفحة.');console.error(e)});
+controls();refresh();
