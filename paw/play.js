@@ -1,0 +1,412 @@
+(()=>{
+'use strict';
+const copy={
+ "en": [
+  "Hi, I’m Daniel!",
+  "Too many pets upset even the sweetest of cats.",
+  "How many is too many? Science and mathematics, even with AI, have yet to determine it. Dog refuses to help humanity find out… for now…",
+  "Apologize to Dog",
+  "Say hello",
+  "Pet Dog",
+  "Pause",
+  "Play",
+  "Sound",
+  "Hide",
+  "Show"
+ ],
+ "ar": [
+  "يا هلا، أنا دانيال!",
+  "حتى أحنّ قطوّة بالدنيا تزعل من كثر التمليس.",
+  "كم مرّة وتصير واجد؟ العلم والرياضيات، حتى بمساعدة الذكاء الاصطناعي، ما لقوا جواب. ودوغ رافضة تساعد البشريّة تكتشفه… إلى الحين…",
+  "اعتذر لدوغ",
+  "سلّم على دانيال",
+  "ملّس على دوغ",
+  "وقّف",
+  "شغّل",
+  "الصوت",
+  "إخفاء",
+  "إظهار"
+ ],
+ "es": [
+  "¡Hola, soy Daniel!",
+  "Hasta la gata más dulce se enfada con tantas caricias.",
+  "¿Cuántas son demasiadas? Ni la ciencia ni las matemáticas, incluso con IA, lo saben aún. Dog se niega a ayudar a la humanidad a averiguarlo… por ahora…",
+  "Pedir perdón a Dog",
+  "Saludar",
+  "Acariciar a Dog",
+  "Pausa",
+  "Reproducir",
+  "Sonido",
+  "Ocultar",
+  "Mostrar"
+ ],
+ "fr": [
+  "Bonjour, moi c’est Daniel !",
+  "Trop de caresses agacent même la plus douce des chattes.",
+  "Combien, c’est trop ? Les sciences et les maths, même avec l’IA, cherchent encore. Dog refuse d’aider l’humanité à le découvrir… pour le moment…",
+  "Présenter ses excuses à Dog",
+  "Dire bonjour",
+  "Caresser Dog",
+  "Pause",
+  "Lecture",
+  "Son",
+  "Masquer",
+  "Afficher"
+ ],
+ "it": [
+  "Ciao, sono Daniel!",
+  "Troppe carezze irritano anche la gatta più dolce.",
+  "Quante sono troppe? Scienza e matematica, anche con l’IA, non lo sanno ancora. Dog si rifiuta di aiutare l’umanità a scoprirlo… per ora…",
+  "Chiedi scusa a Dog",
+  "Saluta",
+  "Accarezza Dog",
+  "Pausa",
+  "Avvia",
+  "Audio",
+  "Nascondi",
+  "Mostra"
+ ],
+ "cs": [
+  "Ahoj, já jsem Daniel!",
+  "I ta nejmilejší kočka se po přílišném hlazení rozzlobí.",
+  "Kolik je příliš? Věda ani matematika to zatím nezjistily ani s pomocí AI. Dog odmítá lidstvu pomoci… prozatím…",
+  "Omluvit se Dog",
+  "Pozdravit",
+  "Pohladit Dog",
+  "Pauza",
+  "Spustit",
+  "Zvuk",
+  "Skrýt",
+  "Zobrazit"
+ ],
+ "hi": [
+  "नमस्ते, मैं डैनियल हूँ!",
+  "बहुत ज़्यादा सहलाने पर सबसे प्यारी बिल्ली भी नाराज़ हो जाती है।",
+  "कितना ज़्यादा है? विज्ञान और गणित भी एआई की मदद से अब तक पता नहीं लगा पाए हैं। डॉग ने मानवता की मदद से इनकार कर दिया है… फ़िलहाल…",
+  "डॉग से माफ़ी माँगें",
+  "नमस्ते कहें",
+  "डॉग को सहलाएँ",
+  "रोकें",
+  "चलाएँ",
+  "आवाज़",
+  "छिपाएँ",
+  "दिखाएँ"
+ ],
+ "ur": [
+  "آداب، میں ڈینیئل ہوں!",
+  "زیادہ سہلانے سے پیاری سے پیاری بلی بھی خفا ہو جاتی ہے۔",
+  "کتنا زیادہ ہے؟ سائنس اور ریاضی بھی مصنوعی ذہانت کی مدد سے اب تک معلوم نہ کر سکیں۔ ڈاگ انسانیت کی مدد سے انکاری ہے… فی الحال…",
+  "ڈاگ سے معافی مانگیں",
+  "سلام کہیں",
+  "ڈاگ کو سہلائیں",
+  "روکیں",
+  "چلائیں",
+  "آواز",
+  "چھپائیں",
+  "دکھائیں"
+ ],
+ "ru": [
+  "Привет, я Даниэль!",
+  "От избытка ласки сердится даже самая милая кошка.",
+  "Сколько это? Наука и математика даже с ИИ пока не выяснили. Дог отказывается помочь человечеству найти ответ… пока что…",
+  "Извиниться перед Дог",
+  "Поздороваться",
+  "Погладить Дог",
+  "Пауза",
+  "Пуск",
+  "Звук",
+  "Скрыть",
+  "Показать"
+ ],
+ "pt": [
+  "Oi, eu sou o Daniel!",
+  "Carinho demais irrita até a gata mais doce.",
+  "Quanto é demais? Nem a ciência nem a matemática descobriram, mesmo com IA. A Dog se recusa a ajudar a humanidade a descobrir… por enquanto…",
+  "Pedir desculpas à Dog",
+  "Cumprimentar",
+  "Acariciar a Dog",
+  "Pausar",
+  "Reproduzir",
+  "Som",
+  "Ocultar",
+  "Mostrar"
+ ]
+};
+// Native navigation works without scripting. Keep the disclosure on screen.
+const menus = [...document.querySelectorAll('details.paw-menu')];
+function place(m){
+ if(!m.open)return;
+ const box=m.querySelector('div');
+ box.style.left='0px';
+ const r=box.getBoundingClientRect();
+ box.style.left=Math.round(Math.max(6-r.left,Math.min(innerWidth-r.right-6,(m.offsetWidth-r.width)/2)))+'px';
+}
+menus.forEach(m=>m.addEventListener('toggle',()=>place(m)));
+addEventListener('resize',()=>menus.forEach(place));
+addEventListener('pointerdown',e=>menus.forEach(m=>{if(!m.contains(e.target))m.open=false}));
+addEventListener('keydown',e=>{if(e.key==='Escape')menus.filter(m=>m.open).forEach(m=>{m.open=false;m.querySelector('summary').focus()})});
+const lang=()=>document.documentElement.lang.split('-')[0], languages=Object.keys(copy);
+let w=copy[lang()]||copy.en, next=languages.indexOf(lang());
+const stage=document.createElement('div'), dialog=document.createElement('dialog');
+stage.id='paw-stage'; dialog.id='paw-error';
+stage.innerHTML='<canvas class="prop" width="50" height="45"></canvas><button class="actor" id="paw-dan"><canvas width="42" height="48"></canvas></button><button class="actor" id="paw-dog"><canvas width="40" height="32"></canvas></button><div class="talk" role="status" hidden></div><div class="gear"><div class="tools" hidden><button id="paw-pause"></button><button id="paw-sound">♫</button><button id="paw-hide"></button></div><button id="paw-menu" aria-expanded="false">•••</button></div>';
+dialog.innerHTML='<canvas aria-hidden="true"></canvas><section hidden class="screen"><strong dir="ltr">:3</strong><p id="paw-why"></p><p></p><small dir="ltr">DOG_OS · TOO_MANY_PETS</small><button></button></section>';
+dialog.setAttribute('aria-labelledby','paw-why');
+document.body.append(stage,dialog);
+const $=s=>stage.querySelector(s), dan=$('#paw-dan'), dog=$('#paw-dog'), talk=$('.talk'), prop=$('.prop'), tools=$('.tools'), toggle=$('#paw-menu'), pause=$('#paw-pause'), mute=$('#paw-sound'), hide=$('#paw-hide'), screen=dialog.querySelector('section'), ok=dialog.querySelector('button');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let stopped=reduced.matches, silent=false, hidden=false, tick=0, freeze=0, greet=0, dx=0,cx=0, scale=2, last=0;
+const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
+function controls(){
+ w=copy[lang()]||copy.en;
+ label(dan,w[4]);label(dog,w[5]);label(toggle,'Daniel + Dog');
+ label(pause,w[stopped?7:6]);pause.textContent=stopped?'▶':'Ⅱ';
+ label(hide,w[hidden?10:9]);hide.textContent=hidden?'+':'−';
+ label(mute,w[8]);mute.textContent=silent?'×♪':'♫';mute.setAttribute('aria-pressed',String(!silent));
+ dialog.querySelectorAll('p').forEach((p,i)=>p.textContent=w[i+1]);ok.textContent=w[3];
+}
+controls();
+new MutationObserver(()=>{next=languages.indexOf(lang());controls()}).observe(document.documentElement,{attributeFilter:['lang']});
+toggle.onclick=()=>{tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden))};
+document.addEventListener('pointerdown',e=>{if(!tools.hidden&&!$('.gear').contains(e.target))toggle.click()});
+stage.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle.click();toggle.focus()}});
+pause.onclick=()=>{stopped=!stopped;controls()};
+reduced.onchange=()=>{stopped=reduced.matches;controls()};
+hide.onclick=()=>{
+ hidden=!hidden;
+ for(const item of [dan,dog,prop])item.hidden=hidden;
+ talk.hidden=true;toggle.click();toggle.focus();controls();
+};
+mute.onclick=()=>{silent=!silent;if(silent&&audio)audio.suspend();controls()};
+let audio,previous;
+function voice(angry){
+ if(silent)return;
+ try{
+  audio ||= new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume().catch(()=>{});
+  const a=audio,t=a.currentTime, bus=a.createGain(), end=t+(angry?.82:1.15);
+  if(previous)previous.disconnect();previous=bus;
+  bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(angry?.095:.17,t+.06);
+  bus.gain.exponentialRampToValueAtTime(.001,end);
+  bus.connect(a.destination);
+  if(angry){
+   const tone=a.createOscillator(), filter=a.createBiquadFilter();
+   tone.type='sawtooth';filter.frequency.value=1650;filter.Q.value=2;
+   for(const [dt,f] of [[0,395],[.1,710],[.21,680],[.48,465],[.74,290]])tone.frequency.linearRampToValueAtTime(f,t+dt);
+   tone.connect(filter).connect(bus);tone.start(t);tone.stop(end);
+  }else{
+   const sr=a.sampleRate,b=a.createBuffer(1,Math.ceil(sr*1.16),sr),data=b.getChannelData(0);
+   let air=0;
+   for(let i=0;i<data.length;i++){
+    const u=i/sr,phase=2*Math.PI*(25*u+.13*Math.sin(7*u));
+    air=.91*air+.09*(Math.random()*2-1);
+    data[i]=(.26+.74*Math.pow(.5+.5*Math.sin(phase),3))*(air+.48*Math.sin(phase*4)+.26*Math.sin(phase*6));
+   }
+   const s=a.createBufferSource();s.buffer=b;s.connect(bus);s.start();
+  }
+ }catch{}
+}
+// Pixel brush. Shapes snap to the source grid even at fractional display scales.
+let ctx;
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function oval(x,y,a,b,color){
+ for(let i=-b;i<=b;i++){let r=Math.round(a*Math.sqrt(1-i*i/(b*b+.1)));rect(x-r,y+i,2*r+1,1,color)}
+}
+function line(x,y,X,Y,r,c){
+ let n=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)));
+ for(let i=0;i<=n;i++)rect(x+(X-x)*i/n-r,y+(Y-y)*i/n-r,2*r+1,2*r+1,c);
+}
+const ink='#211c31',hair='#342633',skin='#d18c66',light='#ffca93',fur='#ddad77',cream='#ffe3ac',seal='#654039',blue='#87d8ff',white='#fff7da',gold='#ffbc47';
+function head(x,y,angry,blink){
+ oval(x,y,12,10,seal);oval(x,y-1,11,9,fur);
+ for(const s of [-1,1]){
+  oval(x+s*7,y-8,3,2,hair);rect(x+s*7-2,y-9,4,1,seal);
+  line(x+s*7,y-5,x+s*12,y-3,0,cream);
+  line(x+s*7,y+2,x+s*12,y+6,1,cream);
+ }
+ oval(x,y,9,8,seal);oval(x,y+1,8,7,hair);oval(x,y+1,6,6,ink);
+ for(const s of [-1,1]){
+  const a=x+s*4;
+  if(blink&&!angry)line(a-2,y+1,a+2,y+1,0,cream);
+  else{
+   oval(a,y,2,2,blue);rect(a-1,y-2,3,4,'#14243f');rect(a-1,y-2,1,1,'white');
+   if(angry)line(a-2*s,y-1,a+2*s,y-3,0,fur);
+  }
+  for(let k=0;k<2;k++)line(x+s*5,y+4+k,x+s*12,y+3+k*4,0,'#fff2cd');
+ }
+ rect(x-1,y+3,3,1,'#ae7159');rect(x,y+4,1,1,seal);
+ if(angry)rect(x-1,y+5,3,2,'#f47c88');
+}
+function cat(t,walk,feed,pet){
+ const s=Math.sin(t*12),bob=walk?Math.abs(s)*2:0;
+ for(let i=0;i<12;i++)oval(12-i*.72,23-i*1.25+Math.sin(t*4+i*.22)*2,3,3,i>6?hair:seal);
+ for(let i=0;i<4;i++)oval(12+i*5+(walk?Math.sin(t*12+i*3)*3:0),29-(walk?Math.max(0,Math.sin(t*12+i*3))*3:0),2,1,hair);
+ oval(18,21-bob,13,7,seal);oval(18,20-bob,12,7,fur);
+ oval(23,20-bob,10,8,cream);
+ for(let j=0;j<4;j++)line(16+j*4,21-bob,18+j*4,27-bob,0,white);
+ head(25,(feed?19+Math.sin(t*7):12)-bob+(pet?1:0),false,pet||t%4<.14);
+}
+function human(t,walk,action,hello){
+ const stride=walk?Math.sin(t*11):0,kneel=action?9:0,b=kneel-Math.abs(stride)*2;
+ for(const s of [-1,1]){
+  const hip=19+s*4,shoe=hip+stride*s*6-(action?4:0);
+  line(hip,31+b,shoe,44,2,skin);
+  line(hip,29+b,hip+stride*s*3,36+b*.6,3,'#233561');
+  rect(shoe-3,43,8,4,ink);rect(shoe-3,46,9,1,white);rect(shoe,43,3,1,blue);
+ }
+ line(13,24+b,10-stride*4,32+b,2,skin);
+ rect(12,21+b,16,12,ink);rect(13,21+b,14,11,'#7988a0');
+ rect(16,20+b,10,11,'#b3becd');rect(11,22+b,5,5,'#98a9c0');
+ rect(22,24+b,3,2,'#334877');
+ const x=20+(action?2:0),y=11+b;
+ oval(x,y,9,10,ink);oval(x,y,8,9,skin);oval(x+1,y,7,8,light);
+ oval(x,y-6,9,5,ink);oval(x+3,y-7,6,4,hair);rect(x-8,y-7,2,8,hair);
+ rect(x-5,y-9,5,1,'#5e4948');rect(x+2,y-10,4,1,'#705355');
+ oval(x-8,y+1,1,2,skin);rect(x-3,y+6,9,2,'#a8674b');rect(x-1,y+7,6,2,'#885041');
+ for(let j of [-4,4]){
+  rect(x+j-2,y-2,7,6,ink);rect(x+j-1,y-1,5,4,'#fff0cc');
+  rect(x+j+1,y,2,3,hair);rect(x+j,y-1,1,1,white);rect(x+j-2,y-2,6,1,'#78849b');
+ }
+ rect(x,y,2,1,ink);rect(x+1,y+3,2,1,skin);rect(x,y+5,4,1,hello?white:hair);
+ const hand=hello?34+Math.sin(t*16)*3:action?37:28+stride*5;
+ const hy=hello?12:action?20+b+Math.sin(t*6)*2:32+b;
+ line(26,23+b,31,hello?22:28+b,2,skin);line(31,hello?22:28+b,hand,hy,2,light);
+ rect(29,hello?18:27+b,4,2,ink);rect(25,21+b,5,6,'#9cadbf');
+ if(action==='brush'){rect(hand-2,hy,7,3,'#e56550');rect(hand-1,hy+3,6,2,white)}
+ if(action==='treat')oval(hand+2,hy,2,1,gold);
+ if(action==='water'){rect(hand-4,hy-6,7,9,'#65b3db');rect(hand+2,hy,3,2,white)}
+ if(action==='dry'||action==='wet'){rect(hand-3,hy-5,7,7,action==='dry'?gold:'#e56c6a');rect(hand-2,hy-2,5,2,white)}
+}
+function setCanvas(el,x,face,jump=0){
+ const cv=el.querySelector('canvas')||el;
+ cv.style.width=cv.width*scale+'px';cv.style.height=cv.height*scale+'px';
+ el.style.transform='translate('+Math.round(x-cv.width*scale/2)+'px,'+Math.round(-jump)+'px)';
+ ctx=cv.getContext('2d');ctx.resetTransform();ctx.clearRect(0,0,cv.width,cv.height);
+ if(face<0){ctx.translate(cv.width,0);ctx.scale(-1,1)}
+}
+function supplies(action,t){
+ if(action==='play'){oval(25,39-15*Math.abs(Math.sin(t*4)),4,4,'#dd475c');return}
+ if(!['water','wet','dry','treat'].includes(action))return;
+ const water=action==='water',c=water?blue:action==='dry'?'#985024':action==='wet'?'#ef987e':gold;
+ if(action!=='treat'){
+  oval(25,40,10,4,water?'#439ac0':action==='dry'?'#d78734':'#cd5b47');
+  oval(25,38,10,2,white);oval(25,38,8,1,c);
+  if(water){rect(22,31,6,8,'#487fab');oval(25,31,7,2,white);line(25,29,25,26,1,blue);line(26,26,31,36,0,blue)}
+ }
+ if(t<2.4)for(let i=0;i<6;i++){
+  const v=(t*1.5+i/6)%1;
+  rect(13+v*10,24+v*v*12,2,water?4:2,c);
+ }
+}
+const scenes=['play','chase','return','treat','brush','bound','follow','water','wet','dry','cuddle'];
+const mix=(x,y,t)=>x+(y-x)*Math.min(1,Math.max(0,t));
+let petUntil=0;
+function draw(time){
+ scale=Math.min(2,Math.max(1.45,innerWidth/240));
+ const a=44,b=Math.max(164,innerWidth-90),mid=(a+b)/2;
+ const scene=scenes[Math.floor(tick/5)%scenes.length],u=tick%5;
+ const run=['chase','return','bound','follow'].includes(scene);
+ const gap=scale*48;
+ let x=mid-gap/2,y=mid+gap/2,df=1,cf=-1,jump=0;
+ if(run){
+  const out=scene==='chase'||scene==='bound',fast=scene==='bound',left=scene==='return';
+  const start=out?mix(mid-gap/2,a,u<1?u:1):b-gap, end=out?b-gap:mid-gap/2;
+  x=mix(start,end,(u-(out?.45:0))/3.9);y=mix(start+gap,end+gap,(u-(out?0:.45))/3.9);
+  if(left){x=mix(b-gap,a,u/2.5);y=mix(b,a+gap,(u-.35)/2.5);
+    if(u>2.5){x=mix(a,mid-gap/2,(u-2.8)/2.2);y=mix(a+gap,mid+gap/2,(u-2.5)/2.2)}}
+  df=cf=out||left&&u>2.5?1:-1;
+  jump=scale*(fast?13:4)*Math.abs(Math.sin(u*(fast?5:6)));
+ }else if(scene==='play'){
+  x-=Math.min(30,(x-a))*Math.sin(u*2)**2;
+  y+=Math.min(30,b-y)*Math.sin(u*2)**2;
+  jump=12*Math.max(0,Math.sin(u*5));
+ }else if(scene==='brush'||scene==='cuddle')y-=scale*11;
+ const acting=!run&&scene!=='play'&&u<3.2?scene:'';
+ dx=x;cx=y;
+ setCanvas(dan,x,df);human(tick,run,acting,time<greet);
+ setCanvas(dog,y,cf,jump);cat(tick,run,['water','wet','dry'].includes(scene)&&u>2.3,time<petUntil||scene==='cuddle');
+ setCanvas(prop,mid+scale*4,1);supplies(scene,u);
+}
+let drawn=false;
+addEventListener("resize",()=>drawn=false);
+function frame(now){
+ if(document.hidden||hidden||dialog.open){last=now;return}
+ if(!stopped&&now>freeze&&!stage.querySelector('.actor:focus-visible'))tick+=Math.min(.09,(now-last)/1000);
+ last=now;
+ if(!stopped||!drawn||now<Math.max(greet,petUntil)+130)draw(now);
+ drawn=true;
+}
+draw(0);
+setInterval(()=>frame(performance.now()),66);
+for(const el of [dog,dan]){
+ el.onpointerenter=()=>{freeze=performance.now()+950};
+ el.onpointerdown=()=>{freeze=performance.now()+1200};
+}
+let greetingTimer;
+dan.onclick=()=>{
+ const l=languages[next];next=(next+1)%languages.length;
+ greet=freeze=performance.now()+1800;
+ talk.lang=l;talk.dir='auto';talk.hidden=false;talk.textContent=copy[l][0];
+ talk.style.left=Math.max(6,Math.min(innerWidth-talk.offsetWidth-6,dx-talk.offsetWidth/2))+'px';
+ clearTimeout(greetingTimer);greetingTimer=setTimeout(()=>talk.hidden=true,2300);
+};
+const patience=()=>6+Math.floor(Math.random()*9);
+let left=patience(),lastPet=0,sequence=0;
+dog.onclick=()=>{
+ const now=performance.now();
+ if(now-lastPet>14000)left=patience();
+ lastPet=now;petUntil=freeze=now+1250;
+ if(--left===0){voice(true);swat();return}
+ voice(false);
+ for(let i=-1;i<=1;i++){
+  const h=document.createElement('span');h.className='hearts';h.setAttribute('aria-hidden','true');
+  h.textContent='♥';h.style.left=(cx+12*i-10)+'px';stage.append(h);
+  if(!reduced.matches)h.animate([{transform:'translateY(0)',opacity:1},{transform:'translate('+i*24+'px,-75px)',opacity:0}],{duration:850+i*90,fill:'forwards'});
+  setTimeout(()=>h.remove(),1000);
+ }
+};
+function swat(){
+ talk.hidden=true;const id=++sequence;
+ const cv=dialog.querySelector('canvas');
+ screen.hidden=true;dialog.showModal();
+ const start=performance.now();
+ const cracks=Array.from({length:15},(_,i)=>[Math.PI*2*(i+Math.random()*.55)/15,Math.random()]);
+ function attack(now){
+  if(sequence!==id||!dialog.open)return;
+  const t=reduced.matches?2:(now-start)/1000;
+  if(t>1.65){screen.hidden=false;ok.focus();return}
+  const W=cv.width=Math.round(innerWidth/2),H=cv.height=Math.round(innerHeight/2);
+  ctx=cv.getContext('2d');
+  const k=Math.min(1,t/.78)**2;
+  ctx.save();ctx.translate(mix(cx/2,W/2,k),mix(H-20,H*.51,k));
+  const z=mix(1,Math.max(W/21,H/18),k);
+  ctx.scale(z,z);head(0,0,true,false);ctx.restore();
+  if(t>.7){
+   const s=Math.min(1,(t-.7)/.36),r=Math.ceil(Math.min(W,H)*.2);
+   const x=W*(1.22-.74*s),y=H*(1-.55*s);
+   ctx.save();ctx.translate(x,y);ctx.scale(r/8,r/8);
+   line(16,18,0,0,6,seal);oval(0,0,8,8,hair);oval(0,2,5,3,'#b96673');
+   for(let i=-1;i<=1;i++){oval(i*5,-4,2,2,'#d28584');line(i*5-2,-9,i*5,-6,0,white)}
+   ctx.restore();
+  }
+  if(t>1.02){
+   const x=W*.49,y=H*.45;
+   for(const [angle,f] of cracks){
+    let a=x,b=y;
+    for(let i=1;i<11;i++){
+     const theta=angle+.1*Math.sin(i*8+f*30),d=Math.max(W,H)*i/10;
+     const X=x+Math.cos(theta)*d,Y=y+Math.sin(theta)*d;
+     line(a+1,b+1,X+1,Y+1,0,ink);line(a,b,X,Y,0,'#fff');
+     if(i<4)line(X,Y,X+Math.cos(theta+.8)*d*.45,Y+Math.sin(theta+.8)*d*.45,0,'#fff');
+     a=X;b=Y;
+    }
+   }
+  }
+  requestAnimationFrame(attack);
+ }
+ requestAnimationFrame(attack);
+}
+ok.onclick=()=>dialog.close();
+dialog.onclose=()=>{sequence++;left=patience();lastPet=0;screen.hidden=true;dog.focus({preventScroll:true});freeze=performance.now()+1200};
+
+})();
