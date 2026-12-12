@@ -3,7 +3,7 @@
 <h1>Midnight Majlis / Fitting proofs</h1><p><a href="/">English</a> · <a href="/ar/">العربية</a> · <a href="fit-study.jpg">Firefly concept only</a></p>
 <p>Look for lining at the throat, stray pixels, clipped hems and floating jewelry. Select a rack and angle to compare both models.</p>
 <select aria-label="Angle" id="view"><option>front</option><option>left</option><option>right</option></select>
-<button disabled data-kind="cape">10 garments</button><button disabled data-kind="tiara">25 additions</button>
+<button disabled data-kind="cape">35 garments</button><button disabled data-kind="tiara">35 accessories</button><button disabled data-kind="pearls">35 necklaces</button><button disabled data-kind="kohl">35 makeup looks</button>
 <p id="status">Loading the original portraits...</p><main></main><iframe title="Atelier renderer" tabindex="-1" aria-hidden="true" src="/"></iframe>
 <script>
 const frame=document.querySelector('iframe'),statusLine=document.querySelector('#status'),grid=document.querySelector('main');
@@ -12,13 +12,13 @@ function change(id,v){const node=$(id);node.value=v;node.dispatchEvent(new Event
 function render(kind){
  grid.replaceChildren();
  const angle=document.querySelector('#view').value;
- for(let i=kind==='cape'?0:10;i<(kind==='cape'?10:35);i++){
+ for(let i=0;i<35;i++){
    for(const model of ['dog','guest']){
     $(model).click();change('angle',angle);change('choice-'+kind,i);
-    if(kind==='tiara')change('choice-cape',0);
-    for(const id of ['pearls','tiara','kohl'])if($(id).checked!==(id===kind))$(id).click();
+    if(kind!=='cape')change('choice-cape',0);
+    for(const id of ['cape','pearls','tiara','kohl'])if($(id).checked!==(id===kind))$(id).click();
     const source=$('art'),card=document.createElement('figure'),c=document.createElement('canvas'),caption=document.createElement('figcaption');
-    c.width=480;c.height=Math.round(c.width*source.height/source.width);
+    c.width=360;c.height=Math.round(c.width*source.height/source.width);
     c.getContext('2d').drawImage(source,0,0,c.width,c.height);
     caption.textContent=(model==='dog'?'Dog':'Guest')+' / '+$('choice-'+kind).selectedOptions[0].text;
     card.append(c,caption);grid.append(card);

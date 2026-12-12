@@ -90,6 +90,74 @@ function salonPieces(sheet){
  }
  return out;
 }
+// Source coordinates measured on 800px transparent sheets.
+function seasonBounds(name,i){
+ const r=Math.floor(i/5),col=i%5;
+ const xs=name==='couture'?[
+  [0,173,328,484,640,800],[0,166,322,480,641,800],
+  [0,167,326,485,640,800],[0,166,328,484,640,800],
+  [0,160,326,484,644,800]][r]:[0,160,320,480,640,800];
+ const ys=name==='pendants'?[0,154,314,473,632,800]:[0,157,317,472,631,800];
+ return [xs[col],ys[r],xs[col+1]-xs[col],ys[r+1]-ys[r]];
+}
+const collarSlots=[
+ [82,32,33,8],[249,31,33,9],[405,33,34,9],[563,34,32,8],[725,34,31,8],
+ [80,200,34,10],[235,200,34,10],[396,198,34,10],[560,199,33,9],[717,199,32,10],
+ [72,351,33,9],[235,351,33,9],[398,347,27,8],[550,355,29,10],[717,348,28,8],
+ [75,502,29,8],[230,502,29,8],[391,501,30,8],[552,502,30,8],[714,503,29,8],
+ [75,665,32,9],[239,665,33,10],[395,665,33,9],[553,663,33,9],[713,666,31,9]
+];
+function seasonPieces(sheet,name){
+ return Array.from({length:25},(_,i)=>{
+  const [x,y,w,h]=seasonBounds(name,i),c=blank(w,h),q=c.getContext('2d');
+  q.drawImage(sheet,-x,-y,800,800);
+  const im=q.getImageData(0,0,w,h),d=im.data;
+  for(let j=3;j<d.length;j+=4)d[j]=(d[j]-50)*1.38;
+  q.putImageData(im,0,0);
+  if(name==='profile25'){
+   const [cx,cy,rx,ry]=collarSlots[i];
+   q.globalCompositeOperation='destination-out';q.beginPath();
+   q.ellipse(cx-x,cy-y,rx,ry,-.54,0,2*Math.PI);q.fill();
+  }
+  if(name!=='pendants'){
+   q.globalCompositeOperation='destination-in';
+   const fade=q.createLinearGradient(0,5,0,32);
+   fade.addColorStop(0,'#0000');fade.addColorStop(1,'#000');
+   q.fillStyle=fade;q.fillRect(0,0,w,h);
+  }
+  return isolate(c,0,0,1,1,name);
+ });
+}
+// A single left-eye accent. The renderer mirrors it for the other eye.
+function eyeAccent(i){
+ const c=blank(256,120),q=c.getContext('2d'),[,,dark,light]=pigments[i%5],style=Math.floor(i/5);
+ const wash=q.createLinearGradient(20,30,225,80);
+ wash.addColorStop(0,light);wash.addColorStop(.43,dark);wash.addColorStop(1,light);
+ q.lineCap='round';q.fillStyle=wash;q.strokeStyle=wash;
+ const trace=(path,w)=>{q.lineWidth=w;q.stroke(new Path2D(path))};
+ if(style===0)q.fill(new Path2D('M9 17 Q42 43 85 38 Q164 21 233 89 Q155 39 78 67 Q48 65 9 17Z'));
+ if(style===1){
+  q.save();q.translate(124,77);q.scale(1,.52);
+  const a=q.createRadialGradient(0,0,43,0,0,116);
+  a.addColorStop(0,dark+'00');a.addColorStop(.52,light);a.addColorStop(1,dark+'00');
+  q.fillStyle=a;q.fillRect(-123,-120,250,194);q.restore();
+ }
+ if(style===2){
+  for(let j=0;j<18;j++){
+   const x=13+j*12,y=50-22*Math.sin(j*.19)+12*Math.cos(j*4),r=j%4===0?11:4;
+   q.fillStyle=j%2?dark:light;q.beginPath();
+   for(let k=0;k<8;k++){const t=k*Math.PI/4,v=k%2?r*.34:r;q.lineTo(x+v*Math.cos(t),y+v*Math.sin(t))}
+   q.closePath();q.fill();
+  }
+ }
+ if(style===3){trace('M16 32 Q67 78 106 52 Q176 33 230 84',10);q.strokeStyle=light;trace('M37 15 Q69 52 105 35 Q157 18 187 42',6)}
+ if(style===4){
+  for(let j=0;j<6;j++){q.fillStyle=j%2?dark:light;q.beginPath();q.ellipse(29+29*j,56-24*Math.sin(.55*j),8,19,-1.1+j*.33,0,7);q.fill()}
+  trace('M14 75 Q106 38 222 70',5);
+ }
+ return c;
+}
+
 function frame(im,x,y,w,h,cover=false){const scale=Math[cover?'max':'min'](w/im.width,h/im.height),wi=im.width*scale,he=im.height*scale;return[x+(w-wi)/2,y+(h-he)/2,wi,he]}
 function rounded(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
 function item(im,box,pose,mirror=false,heightScale=1){if(!im)return;const [x,y,w,h]=box,[px,py,s,r]=pose,wi=w*s/100,he=wi*im.height/im.width*heightScale;
@@ -97,7 +165,7 @@ function item(im,box,pose,mirror=false,heightScale=1){if(!im)return;const [x,y,w
 }
 function kohl(box,pose,profile){const [x,y,w,h]=box,[px,py,s,r]=pose,span=w*s/100;g.save();g.translate(x+w*px/100,y+h*py/100);g.rotate(r*Math.PI/180);
  for(const spot of profile?[0]:[-.32,.32]){g.save();g.translate(spot*span,0);g.scale(1,.32);const r1=span*(profile?.35:.19);const a=g.createRadialGradient(0,0,r1*.08,0,0,r1);a.addColorStop(0,'#0c071b00');a.addColorStop(.55,'#3c284443');a.addColorStop(1,'#18102b00');g.fillStyle=a;g.fillRect(-r1,-r1,r1*2,r1*2);g.restore()}g.restore()}
-function piece(k,f){const [,,,i]=catalog[k][f.selected[k]], file=catalog[k][f.selected[k]][2];if(k==='cape'&&f.angle!=='front')return assets.catalog[file==='cloth'?'profile':'side'][i];return assets.catalog[file][i]}
+function piece(k,f){const [,,,i]=catalog[k][f.selected[k]], file=catalog[k][f.selected[k]][2];if(k==='cape'&&f.angle!=='front')return assets.catalog[file==='couture'?'profile25':file==='cloth'?'profile':'side'][i];return assets.catalog[file][i]}
 function horizontalFlip(im){if(!im)return null;const c=blank(im.width,im.height),k=c.getContext('2d');k.translate(c.width,0);k.scale(-1,1);k.drawImage(im,0,0);return c}
 function half(im){const c=blank(Math.floor(im.width/2),im.height);c.getContext('2d').drawImage(im,0,0,c.width,c.height,0,0,c.width,c.height);return c}
 function softChin(im,b,target,span,orientation){const [x,y,w,h]=b,ox=x+w*target[0]/100,oy=y+h*target[1]/100;
@@ -120,12 +188,12 @@ function base(im,fit,x,y,w,h,cover=false,pinnable=false,known=true){
    }
    g.restore();
  }
- if(fit.on.pearls)item(piece('pearls',fit),b,p.pearls,flip,side?.65:1);
+ if(fit.on.pearls)item(piece('pearls',fit),b,p.pearls,flip,fit.selected.pearls>=10?(side?.45:.58):(side?.65:1));
  if(fit.on.tiara)item(piece('tiara',fit),b,p.tiara,flip,side?.91:1);
  if(fit.on.kohl){
- kohl(b,p.kohl,side);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=.28;
+ const accent=fit.selected.kohl>=10;if(!accent)kohl(b,p.kohl,side);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=accent?.68:.28;
  if(side)item(single?pm:half(pm),b,[p.kohl[0],p.kohl[1]-1.1,p.kohl[2]*.52,p.kohl[3]],flip,.85);
- else if(single){const [u,v,s,r]=p.kohl;item(pm,b,[u-s*.22,v-1,s*.40,r],false,.85);item(pm,b,[u+s*.22,v-1,s*.40,r],true,.85)}
+ else if(single){const [u,v,s,r]=p.kohl;item(pm,b,[u-s*(accent?.32:.22),v-1,s*.40,r],false,.85);item(pm,b,[u+s*(accent?.32:.22),v-1,s*.40,r],true,.85)}
  else item(pm,b,[p.kohl[0],p.kohl[1]-1,p.kohl[2],p.kohl[3]],false,.90);
  g.restore();}
 }
@@ -143,7 +211,7 @@ function fitOne(f,k){const kind=f===fitDog?'cat':guestKind,p=presetFor(f,kind), 
  
  if(f.angle!=='front'){
   const neckOffsets=[13,9,7,10,7,8,2,5,0,5];
-  v[0]+=(f.angle==='left'?1:-1)*neckOffsets[ix]*(kind==='cat'?1:.67);
+  v[0]+=(f.angle==='left'?1:-1)*(neckOffsets[ix]??6)*(kind==='cat'?1:.67);
   if(ix===0&&kind==='cat')v[2]=Math.round(v[2]*.94);
  }
  if(ix===7)v[2]=Math.min(v[2],57);
@@ -207,15 +275,19 @@ $('sampleSelf').onclick=()=>{selfMode++;self=selfieSample();refresh()};for(const
 $('download').onclick=()=>{if($('download').disabled)return;art.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='midnight-majlis-signed-by-dog.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);$('message').textContent=t('Signed by Dog. She was very particular about the ink.','توقيع دوغ. حتى الحبر نقّته بنفسها.');},'image/jpeg',.94)};
 const names=Object.keys(sheets);
 const basicLoad=Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]}));
-const artLoad=Promise.all([basicLoad,load('atelier-catalog/salon.png')]).then(([all,sheet])=>{
+const artLoad=Promise.all([basicLoad,load('atelier-catalog/salon.png'),...['couture','profile25','pendants'].map(n=>load('atelier-catalog/'+n+'.png'))]).then(([all,sheet,front,profile,chains])=>{
  const atlas=Object.fromEntries(all);
  for(const [name,offset,side] of [['cloth',0,false],['front',6,false],['profile',0,true],['side',6,true]]){
    atlas[name]=atlas[name].map((im,i)=>tailor(im,i+offset,side));
  }
  atlas.salon=salonPieces(sheet);
+ atlas.couture=seasonPieces(front,'couture');
+ atlas.profile25=seasonPieces(profile,'profile25');
+ atlas.pendants=seasonPieces(chains,'pendants');
+ atlas.pigment=Array.from({length:25},(_,i)=>eyeAccent(i));
  return Object.entries(atlas);
 });
 Promise.all([load('dog.webp'),load('spaniel.webp'),load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad]).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
- Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const k of types){fitOne(fitDog,k);fitOne(fitGuest,k)}controls();refresh();$('message').textContent=t('65 pieces ready. Choose a portrait angle, then try an item.','٦٥ قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
+ Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const k of types){fitOne(fitDog,k);fitOne(fitGuest,k)}controls();refresh();$('message').textContent=t('140 pieces ready. Choose a portrait angle, then try an item.','١٤٠ قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
 }).catch(e=>{$('message').textContent=t('The wardrobe assets did not load. Reload to try again.','ما تحمّلت قطع الأزياء. جرّب تحدّث الصفحة.');console.error(e)});
 controls();refresh();

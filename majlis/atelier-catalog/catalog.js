@@ -75,3 +75,67 @@ catalog.tiara.push(...[["Diamond lattice","تاج الألماس","salon",0,"hea
 ["Golden quill","ريشة ذهبية","salon",23,"pin"],
 ["Enamel peacock","طاووس بالمينا","salon",24,"pin"]]);
 catalogSizes.tiara.push(...Array.from({length:25},(_,i)=>[1,.47,.39,.85,.41][Math.floor(i/5)]));
+
+// The second collection uses the same category indexes for both models.
+const silkWidths=[.94,.90,.94,.93,.92,.78,.76,.73,.78,.74,.87,.89,.84,.81,.87,.91,.91,.94,.89,.90,.83,.79,.85,.90,.82];
+const pigments=[["Honey","عسلي","#ae550f","#ffdf84"],["Mulberry","توتي","#811048","#ff9fc8"],["Lagoon","فيروزي","#005976","#66fff1"],["Iris","بنفسجي","#482585","#cbacff"],["Moonlit","فضي","#35496b","#effbff"]];
+const finishes=[["wing","جناح"],["halo","هالة"],["stardust","غبار نجوم"],["double liner","كحل مزدوج"],["petals","بتلات"]];
+const seasonNames=[["Ruby ermine","مخمل ملكي أحمر"],
+["First snow","أول ثلج"],
+["Night sky","سما الليل"],
+["Peacock velvet","مخمل الطاووس"],
+["Lilac garden","حديقة الليلك"],
+["Sailor collar","ياقة البحّار"],
+["Highland scarf","وشاح كاروهات أحمر"],
+["Saffron knit","حياكة زعفرانية"],
+["Blush lace","دانتيل وردي"],
+["Lagoon silk","حرير فيروزي"],
+["Parade red","سترة الاستعراض"],
+["The admiral","سترة الأميرال"],
+["Pastry chef","زيّ الحلواني"],
+["Olive tweed","صديري زيتوني"],
+["Black tie","سهرة بالأسود"],
+["Cherry blossom kimono","كيمونو زهر الكرز"],
+["Indigo wave kimono","كيمونو الموج النيلي"],
+["Ivory bisht","بشت عاجي"],
+["Scarlet dragons","تنانين قرمزية"],
+["Silver clouds","سحب فضية"],
+["Bronze scales","حراشف برونزية"],
+["Rainbow tulle","تول قوس قزح"],
+["Moon landing","بدلة فضاء"],
+["Countess at midnight","كونتيسة نصّ الليل"],
+["Honeybee knit","كنزة نحلة"],
+["Ruby heart drops","قطرات قلب الياقوت"],
+["Emerald pear","دمعة زمرد"],
+["Sapphire cascade","شلال ياقوت أزرق"],
+["Royal amethyst","جمشت ملكي"],
+["Canary diamond","ألماس أصفر"],
+["Butterfly flight","رفرفة فراشة"],
+["Pearl tide","محارة ولولو"],
+["Coral bloom","زهرة مرجانية"],
+["Peacock fan","ريش الطاووس"],
+["Oasis pendant","نخلة الواحة"],
+["Moon and star","هلال ونجمة"],
+["Morning rays","شعاع الصبح"],
+["North star","نجم الشمال"],
+["Onyx eclipse","كسوف العقيق الأسود"],
+["Turquoise orbit","مدار الفيروز"],
+["Blush ribbon","شريطة وردية"],
+["Pearl waterfall","شلال اللولو"],
+["Lavender cameo","نقش الخزامى"],
+["Tahitian drops","قطرات لولو أسود"],
+["Golden tassel","شرّابة ذهب"],
+["Damask rose","وردة جورية"],
+["Jade leaf","ورقة يشم"],
+["Winter crystal","كريستال الشتاء"],
+["Amber bee","نحلة كهرمان"],
+["Signed with a paw","بصمة كفّ دوغ"]];
+for(let n=0;n<25;n++){
+ catalog.cape.push([...seasonNames[n],'couture',n]);
+ catalogSizes.cape.push(silkWidths[n]);
+ catalog.pearls.push([...seasonNames[25+n],'pendants',n]);
+ catalogSizes.pearls.push([.89,.86,.92,.88,.85][n%5]);
+ const hue=pigments[n%5],finish=finishes[Math.floor(n/5)];
+ catalog.kohl.push([hue[0]+' '+finish[0],finish[1]+' · '+hue[1],'pigment',n]);
+ catalogSizes.kohl.push(1);
+}
