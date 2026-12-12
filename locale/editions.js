@@ -77,7 +77,7 @@ function install(header){
  const native=[...menu.querySelectorAll('a[hreflang],a[data-page-lang]')];
  if(!native.length)return;
  const base=native.find(a=>a.lang.startsWith('en'))?.href||location.href;
- const ui=annex?locale:(picker.lang||root.lang).split('-')[0],labels=(words[ui]||words.en).split('|');
+ const ui=annex?locale:(picker.lang||root.lang).split('-')[0],labels=(!annex&&reading==='tr'?words.tr:words[ui]||words.en).split('|');
  const dest=link(labels[0],labLink(ui,find(reading)?reading:null),'cnd-link lab-destination');
  if(labRoot)dest.setAttribute('aria-current','page');nav.append(dest);
  menu.classList.add('dog-options');
