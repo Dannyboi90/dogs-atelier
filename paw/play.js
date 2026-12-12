@@ -466,6 +466,8 @@ function syncCompactDock(){
     if(h!==null&&distance<cost){cost=distance;move=x-r.left;lift=h}
    }
   }
+  const origin=parseFloat(el.style.transform.split('(')[1])||0;
+  move=Math.max(2-origin,Math.min(move,innerWidth-origin-el.offsetWidth-2));
   el.style.left=move+'px';
   el.style.marginBottom=(lift||0)+'px';
   el.style.visibility=lift===null?'hidden':'visible';
@@ -505,7 +507,15 @@ function placeGear(force=false){
  if(!tools.hidden){tools.hidden=true;toggle.setAttribute('aria-expanded','false');if(stage.contains(document.activeElement))toggle.focus();placeGear(true);return}
  gear.style.position='fixed';gear.style.right='6px';gear.style.left='auto';gear.style.top='auto';gear.style.bottom='5px';
 }
-addEventListener("resize",()=>{drawn=false;draw(performance.now());placeGear(true);scheduleDockCheck()});
+function refitStage(){
+ for(const el of [dan,dog,prop]){el.style.transition='none';el.style.left='0px';el.style.marginBottom='0px'}
+ drawn=false;draw(performance.now());placeGear(true);syncCompactDock();
+}
+let resizeTimer;
+addEventListener('resize',()=>{
+ clearTimeout(resizeTimer);refitStage();
+ resizeTimer=setTimeout(refitStage,160);
+});
 addEventListener("scroll",()=>{placeGear(true);syncCompactDock()},{passive:true});
 function frame(now){
  if(document.hidden||hidden||dialog.open){last=now;return}
