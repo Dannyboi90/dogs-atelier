@@ -107,7 +107,7 @@ function install(header){
  picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus()}});
  picker.addEventListener('toggle',()=>{if(picker.open)menu.scrollTop=0});
  document.addEventListener('pointerdown',e=>{if(picker.open&&!picker.contains(e.target))picker.open=false});
- if(reading&&location.hostname==='studio.catnamed.dog')for(const a of native)a.removeAttribute('data-lang');
+ if(reading&&location.hostname==='studio.catnamed.dog')for(const a of native){const fresh=a.cloneNode(true);fresh.removeAttribute('data-lang');a.replaceWith(fresh)}
 }
 document.querySelectorAll('.cnd-header,header.mast').forEach(install);
 
