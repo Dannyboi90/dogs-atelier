@@ -6,9 +6,9 @@ const cats={cape:['Clothes','الملابس'],pearls:['Jewelry','الحلي'],ti
 const nodes=[...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]);let arab=false;
 const t=(e,a)=>arab?a:e;
 const types=['cape','pearls','tiara','kohl'];
-const presets={cat:{angle:'front',cape:[50,77,103,0],pearls:[50,53,46,0],tiara:[50,16.5,32,0],kohl:[50,31,46,0]},spaniel:{angle:'left',cape:[56,76,88,-7],pearls:[50,59,43,15],tiara:[50,17.5,31,4],kohl:[41,25.8,25,2]},upload:{angle:'front',cape:[50,72,77,0],pearls:[50,58,50,0],tiara:[50,24,34,0],kohl:[50,42,38,0]}};
-presets.catSide={angle:'left',cape:[53,76,100,-7],pearls:[48,52,44,11],tiara:[49,19,29,7],kohl:[37,31,23,4]};
-presets.spanielFront={angle:'front',cape:[50,79,95,0],pearls:[50,56,48,0],tiara:[50,19,32,0],kohl:[50,30,43,0]};
+const presets={cat:{angle:'front',cape:[50,77,96,0],pearls:[50,53,46,0],tiara:[50,16.5,32,0],kohl:[50,32,32,0]},spaniel:{angle:'left',cape:[51,76,76,-3],pearls:[42,50,38,9],tiara:[43,16,31,4],kohl:[33.3,25.3,25,5]},upload:{angle:'front',cape:[50,72,77,0],pearls:[50,58,50,0],tiara:[50,24,34,0],kohl:[50,42,38,0]}};
+presets.catSide={angle:'left',cape:[53,76,93,-3],pearls:[45,53,42,6],tiara:[45,16.5,29,3],kohl:[39.3,32,27,0]};
+presets.spanielFront={angle:'front',cape:[50,79,81,0],pearls:[50,51,41,0],tiara:[50,16,32,0],kohl:[50,26.6,33,0]};
 function make(p){return {angle:p.angle,selected:Object.fromEntries(types.map(k=>[k,0])),fit:Object.fromEntries(types.map(k=>[k,[...p[k]]])),on:Object.fromEntries(types.map(k=>[k,true]))}}
 const fitDog=make(presets.cat);let fitGuest=make(presets.spaniel),guestKind='spaniel',mode='dog',pet=null,self=null,uploadMode=0,selfMode=0;
 const assets={};let anchorTarget=null,pinMode=false;
@@ -22,7 +22,7 @@ function isolate(sheet,col,row,cols=2,rows=2,name=''){const manual=dividers[name
  const pad=manual?edge:0, x1p=Math.ceil((ax[col]+pad)*sheet.width),y1p=Math.ceil((ay[row]+pad)*sheet.height);
  const w=Math.floor((ax[col+1]-pad)*sheet.width)-x1p,h=Math.floor((ay[row+1]-pad)*sheet.height)-y1p,c=blank(w,h),cg=c.getContext('2d');cg.drawImage(sheet,x1p,y1p,w,h,0,0,w,h);
  const im=cg.getImageData(0,0,w,h),b=im.data;let x0=w,y0=h,x1=-1,y1=-1;
- for(let i=0;i<w*h;i++){const j=i*4, red=b[j],gr=b[j+1],blue=b[j+2];if(manual&&gr>88&&gr-red>23&&gr-blue>25){const excess=gr-Math.max(red,blue);b[j+3]=Math.round(b[j+3]*Math.max(0,1-excess/34));b[j+1]=Math.min(gr,Math.max(red,blue)+6);}if(b[j+3]>22){const x=i%w,y=Math.floor(i/w);x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)}}
+ for(let i=0;i<w*h;i++){const j=i*4, red=b[j],gr=b[j+1],blue=b[j+2];if(manual&&gr>88&&gr-red>23&&gr-blue>25){const excess=gr-Math.max(red,blue);b[j+3]=Math.round(b[j+3]*Math.max(0,1-excess/34));b[j+1]=Math.min(gr,Math.max(red,blue)+6);}if((name==='front'||name==='side')&&col===1&&row===0&&b[j+3]){b[j+1]=Math.min(gr,red*.78);b[j+2]=Math.min(blue,red*.64);b[j+3]*=.84}if(b[j+3]>22){const x=i%w,y=Math.floor(i/w);x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)}}
  if(x1<x0||y1<y0)throw Error('empty piece '+name+':'+col+':'+row);cg.putImageData(im,0,0);const item=blank(x1-x0+1,y1-y0+1);item.getContext('2d').drawImage(c,x0,y0,item.width,item.height,0,0,item.width,item.height);return item;
 }
 // Coordinates in percent of each trimmed sprite. Keep closures across the opening.
@@ -168,11 +168,46 @@ function kohl(box,pose,profile){const [x,y,w,h]=box,[px,py,s,r]=pose,span=w*s/10
 function piece(k,f){const [,,,i]=catalog[k][f.selected[k]], file=catalog[k][f.selected[k]][2];if(k==='cape'&&f.angle!=='front')return assets.catalog[file==='couture'?'profile25':file==='cloth'?'profile':'side'][i];return assets.catalog[file][i]}
 function horizontalFlip(im){if(!im)return null;const c=blank(im.width,im.height),k=c.getContext('2d');k.translate(c.width,0);k.scale(-1,1);k.drawImage(im,0,0);return c}
 function half(im){const c=blank(Math.floor(im.width/2),im.height);c.getContext('2d').drawImage(im,0,0,c.width,c.height,0,0,c.width,c.height);return c}
-function softChin(im,b,target,span,orientation){const [x,y,w,h]=b,ox=x+w*target[0]/100,oy=y+h*target[1]/100;
- const c=blank(Math.max(2,Math.round(w*.52)),Math.max(2,Math.round(h*.22))),k=c.getContext('2d'),cx=c.width/2,cy=c.height/2;
- k.drawImage(im,x-ox+cx,y-oy+cy,w,h);k.globalCompositeOperation='destination-in';k.translate(cx,cy);k.scale(1,.74);
- const r=Math.min(c.width*.48,c.height*.61),m=k.createRadialGradient(0,0,r*.49,0,0,r);m.addColorStop(0,'#fff');m.addColorStop(1,'#fff0');k.fillStyle=m;k.fillRect(-c.width,-c.height,c.width*2,c.height*2);
- g.drawImage(c,ox-cx,oy-cy);
+// Drop at the neckline in portrait percent, front and three-quarter views.
+const frontDrop=[-1,-2,-2,0,-1,-1,-2,-2,-1,-2, -2,-2,-2,-2,-2, -2,-1,-1,-2,-1, 0,0,-1,-1,-1, -1,-1,-1,-1,-1, -1,-2,-1,-3,-1];
+const sideDrop=[-2,-2,-2,-2,-2,-2,-1,-2,-1,-1, -2,-2,-2,-2,-2, -2,-1,-1,-2,-1, -1,-2,-1,-1,-1, -1,-1,-1,-1,-1, -1,-2,-1,-3,-1];
+const sideShift=[12,10,8,11,9,10,4,3,4,5, 7,7,8,8,7, 6,6,5,6,5, 6,6,6,5,6, 6,6,6,6,6, 6,5,6,6,5];
+const limit=(a,l,h)=>Math.max(l,Math.min(h,a));
+function dress(f,kind,p,v,i){
+ const im=piece('cape',f),profile=f.angle!=='front',dir=f.angle==='right'?-1:1;
+ const model=kind==='upload'?pet:kind==='cat'?catImage(f.angle):f.angle==='front'?assets.spanielFront:assets.spaniel;
+ const ratio=model?model.width/model.height:2/3;
+ const top=limit(p.pearls[1]-8+(profile?sideDrop:frontDrop)[i],8,89);
+ const dx=profile?dir*sideShift[i]*p.cape[2]/100:0;
+ const x=p.pearls[0]+dx;
+ v[3]=limit(v[3],-16,16);
+ const tilt=Math.abs(Math.sin(v[3]*Math.PI/180));
+ const available=99-top;
+ let width=Math.min(v[2],i===7?57:97,available/(ratio*(im.height/im.width*.74+tilt)));
+ width=Math.max(4,Math.min(width,97/(1+tilt*im.height/im.width)));
+ const scale=limit((available/ratio-width*tilt)/(width*im.height/im.width),.66,1);
+ const height=width*im.height/im.width*scale;
+ const half=(width+height*tilt)/2;
+ v[0]=limit(x,half,100-half);v[1]=top+ratio*(height+width*tilt)/2;v[2]=width;
+ f.drape=scale;
+}
+// Feather the original muzzle and long ears back over the fabric.
+function overlap(im,b,f,p,kind){
+ const [x,y,w,h]=b,side=f.angle!=='front',flip=f.angle==='right';
+ function fur(cx,cy,rx,ry){
+  const c=blank(Math.ceil(w*rx/50),Math.ceil(h*ry/50)),q=c.getContext('2d');
+  const ox=w*cx/100-c.width/2,oy=h*cy/100-c.height/2;
+  q.drawImage(im,-ox,-oy,w,h);
+  q.globalCompositeOperation='destination-in';q.scale(c.width/2,c.height/2);
+  const m=q.createRadialGradient(1,1,.6,1,1,1);m.addColorStop(0,'#fff');m.addColorStop(1,'#fff0');
+  q.fillStyle=m;q.fillRect(0,0,2,2);g.drawImage(c,x+ox,y+oy);
+ }
+ const scale=p.pearls[2]/45;
+ fur(p.kohl[0],p.pearls[1]-13*scale,23*scale,10*scale);
+ if(kind==='spaniel'){
+  if(side){fur(flip?36:64,43,18,20);fur(flip?78:22,45,8,14)}
+  else{fur(24,44,14,19);fur(76,44,14,19)}
+ }
 }
 function base(im,fit,x,y,w,h,cover=false,pinnable=false,known=true){
  if(!im)return;
@@ -181,19 +216,17 @@ function base(im,fit,x,y,w,h,cover=false,pinnable=false,known=true){
  if(fit.on.cape){
    const [bx,by,bw,bh]=b;
    g.save();g.beginPath();g.rect(bx,by,bw,bh);g.clip();
-   item(piece('cape',fit),b,p.cape,flip);
-   if(known){
-     const preset=presetFor(fit,fit===fitDog?'cat':guestKind);
-     softChin(im,b,[preset.pearls[0]+(side?(flip?-4:4):0),preset.pearls[1]-6],.35,fit.angle);
-   }
+   item(piece('cape',fit),b,p.cape,flip,fit.drape||1);
+   const kind=fit===fitDog?'cat':guestKind;
+   overlap(im,b,fit,presetFor(fit,kind),kind);
    g.restore();
  }
  if(fit.on.pearls)item(piece('pearls',fit),b,p.pearls,flip,fit.selected.pearls>=10?(side?.45:.58):(side?.65:1));
  if(fit.on.tiara)item(piece('tiara',fit),b,p.tiara,flip,side?.91:1);
  if(fit.on.kohl){
- const accent=fit.selected.kohl>=10;if(!accent)kohl(b,p.kohl,side);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=accent?.68:.28;
- if(side)item(single?pm:half(pm),b,[p.kohl[0],p.kohl[1]-1.1,p.kohl[2]*.52,p.kohl[3]],flip,.85);
- else if(single){const [u,v,s,r]=p.kohl;item(pm,b,[u-s*(accent?.32:.22),v-1,s*.40,r],false,.85);item(pm,b,[u+s*(accent?.32:.22),v-1,s*.40,r],true,.85)}
+ const accent=fit.selected.kohl>=10;const oneEye=side&&!known&&!fit.landmarks?.paired;if(!accent)kohl(b,p.kohl,oneEye);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=accent?.68:.28;
+ if(oneEye)item(single?pm:half(pm),b,[p.kohl[0],p.kohl[1]-1.1,p.kohl[2]*.52,p.kohl[3]],flip,.85);
+ else if(single){const [u,v,s,r]=p.kohl;item(pm,b,[u-s*.32,v-1,s*.40,r],false,.85);item(pm,b,[u+s*.32,v-1,s*.40,r],true,.85)}
  else item(pm,b,[p.kohl[0],p.kohl[1]-1,p.kohl[2],p.kohl[3]],false,.90);
  g.restore();}
 }
@@ -205,22 +238,7 @@ function catImage(a,cut=false){return a==='left'?assets.dogSide||assets.dog:a===
 function subjects(cut=false){const a=fitGuest.angle;if(guestKind==='upload')return pet;if(guestKind==='cat')return catImage(a,cut);return a==='front'?assets.spanielFront||assets.spaniel:a==='right'?(cut?assets.spanielCutRight:assets.spanielRight)||assets.spaniel:(cut?assets.spanielCut:assets.spaniel)||assets.spaniel}
 function presetFor(f,kind){const a=f.angle,side=a!=='front';const b=kind==='upload'?presets.upload:kind==='cat'?(side?presets.catSide:presets.cat):side?presets.spaniel:presets.spanielFront;
  const out=structuredClone(b);if(a==='right'){for(const k of types){out[k][0]=100-out[k][0];out[k][3]=-out[k][3]}}return out}
-function fitOne(f,k){const kind=f===fitDog?'cat':guestKind,p=presetFor(f,kind), ix=f.selected[k], v=[...p[k]], entry=catalog[k][ix];v[2]=Math.round(v[2]*catalogSizes[k][ix]);if(k==='cape'&&assets.catalog){
- v[2]=Math.min(98,v[2]);
- const im=piece(k,f), base=kind==='upload'?p.pearls[1]-5:p.pearls[1]-(f.angle==='front'?6:5);
- 
- if(f.angle!=='front'){
-  const neckOffsets=[13,9,7,10,7,8,2,5,0,5];
-  v[0]+=(f.angle==='left'?1:-1)*(neckOffsets[ix]??6)*(kind==='cat'?1:.67);
-  if(ix===0&&kind==='cat')v[2]=Math.round(v[2]*.94);
- }
- if(ix===7)v[2]=Math.min(v[2],57);
- // Fit the collar against the actual portrait ratio, including guest photos.
- const model=f===fitDog?catImage(f.angle):subjects();
- const ratio=model?model.width/model.height:2/3;
- if(f.angle!=='front')v[0]=Math.max(v[2]/2,Math.min(100-v[2]/2,v[0]));
- v[1]=Math.min(84,base+v[2]*im.height/im.width*ratio/2);
- }
+function fitOne(f,k){const kind=f===fitDog?'cat':guestKind,p=presetFor(f,kind), ix=f.selected[k], v=[...p[k]], entry=catalog[k][ix];v[2]=Math.round(v[2]*catalogSizes[k][ix]);if(k==='cape'&&assets.catalog)dress(f,kind,p,v,ix);
  if(k==='tiara'&&entry[4]==='neck'){v[0]=p.pearls[0];v[1]=p.pearls[1]+6;v[2]=p.pearls[2]*.57;v[3]=p.pearls[3]*.60}
  if(k==='tiara'&&entry[4]==='clip'){
    const d=f.angle==='left'?-1:1;

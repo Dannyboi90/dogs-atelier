@@ -26,6 +26,11 @@ async function sheet(key,kind,angle,model,start,count,cols){
 }
 await sheet('A','cape','front','dog',0,35,7);
 await sheet('B','cape','left','spaniel',0,35,7);
+await sheet('C','pearls','front','dog',0,35,7);
+await sheet('D','tiara','left','spaniel',0,35,7);
+await sheet('E','kohl','front','dog',0,35,7);
+await sheet('F','cape','left','dog',0,35,7);
+await sheet('G','cape','front','spaniel',0,35,7);
 console.log('DONE',errors);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
