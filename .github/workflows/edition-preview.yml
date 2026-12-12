@@ -21,6 +21,7 @@ jobs:
           const p=await b.newPage();
           p.setDefaultTimeout(6500);
           await p.route('**/paw/play.js*',r=>r.fulfill({path:'paw/play.js',contentType:'application/javascript'}));
+          await p.route('**/locale/editions.css*',r=>r.fulfill({path:'locale/editions.css',contentType:'text/css'}));
           await p.route('**/locale/editions.js*',r=>r.fulfill({path:'locale/editions.js',contentType:'application/javascript'}));
           p.on('pageerror',e=>console.log('page issue',e.message));
           let current='classic', errors=0;
@@ -30,11 +31,13 @@ jobs:
               await p.goto('https://'+host,{waitUntil:'domcontentloaded'});
               const pick=p.locator('.dog-editions:visible select');
               await pick.first().waitFor();
+              await p.waitForFunction(()=>getComputedStyle(document.querySelector('.dog-editions')).display==='flex');
               assert.equal(await pick.count(),1);
               assert.equal(await pick.inputValue(),current);
               for(const mode of ['forerunner','covenant','classic',index%2?'covenant':'forerunner']){
                 await pick.selectOption(mode);current=mode;
                 assert.equal(await p.evaluate(()=>document.documentElement.dataset.edition||'classic'),mode);
+                if(mode!=='classic')assert.ok(await pick.evaluate(x=>getComputedStyle(x.parentElement).backgroundImage.includes('gradient')));
                 assert.ok(await pick.evaluate(x=>x.getBoundingClientRect().left>=0&&x.getBoundingClientRect().right<=innerWidth));
               }
               await p.locator('.dog-editions:visible button').click();
