@@ -267,7 +267,7 @@ function line(x,y,X,Y,r,c){
  let n=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)));
  for(let i=0;i<=n;i++)rect(x+(X-x)*i/n-r,y+(Y-y)*i/n-r,2*r+1,2*r+1,c);
 }
-const ink='#211c31',hair='#342633',skin='#d18c66',light='#ffca93',fur='#ddad77',cream='#ffe3ac',seal='#654039',blue='#87d8ff',white='#fff7da',gold='#ffbc47';
+const ink='#211c31',hair='#342633',skin='#f4d4c9',light='#fff0e7',fur='#ddad77',cream='#ffe3ac',seal='#654039',blue='#87d8ff',white='#fff7da',gold='#ffbc47';
 function head(x,y,angry,blink){
  const cocoa='#452c29', velvet='#23191e', mink='#855c46',ice='#a7ebfa';
  oval(x,y,13,10,mink);oval(x,y,12,10,fur);oval(x,y+1,11,9,cream);
@@ -331,8 +331,8 @@ function human(t,walk,action,hello){
  rect(22,26+b,5,3,cream);rect(22,25+b,1,1,cream);rect(26,25+b,1,1,cream);rect(23,27+b,3,1,seal);
  rect(15,31+b,10,1,navy);
  const x=20+(action?2:0),y=12+b;
- const beard='#513632',tan='#c47c55',peach='#eca873',black='#171420';
- oval(x,y,10,11,black);oval(x,y+1,10,10,beard);oval(x,y,9,9,tan);oval(x+1,y,8,8,peach);
+ const beard='#554041',tan='#e9bdb2',peach='#ffede5',black='#171420';
+ oval(x,y,10,11,black);oval(x,y+1,10,10,'#a28280');oval(x,y,9,10,tan);oval(x+1,y,8,9,peach);
  oval(x-9,y+1,2,3,tan);rect(x-10,y,2,2,peach);
  oval(x,y-6,10,5,black);oval(x+1,y-5,7,3,peach);
  oval(x-3,y-8,7,4,hair);oval(x+3,y-9,6,3,black);
@@ -340,15 +340,18 @@ function human(t,walk,action,hello){
  rect(x-10,y-6,3,6,'#524348');rect(x-10,y-5,1,4,'#a19894');
  rect(x-8,y-4,1,3,'#91857f');rect(x+9,y-5,1,4,'#71656a');
  for(const j of [-4,5]){
-  rect(x+j-3,y-2,8,6,black);rect(x+j-2,y-1,6,4,'#ffe1bb');
+  rect(x+j-3,y-2,8,6,black);rect(x+j-2,y-1,6,4,'#fff6f0');
   rect(x+j-2,y+3,6,1,black);rect(x+j,y-1,3,4,'#653d29');rect(x+j+1,y,2,3,black);
   rect(x+j,y-1,1,1,'#fff');rect(x+j-2,y-2,3,1,'#5a5366');
   rect(x+j-2,y-4,5,1,black);rect(x+j-3,y-3,2,1,beard);
  }
  rect(x,y-1,2,1,black);rect(x-10,y-2,3,2,black);rect(x,y+3,3,1,tan);
- line(x-7,y+4,x-4,y+8,1,beard);line(x+8,y+4,x+6,y+8,1,beard);
- rect(x-4,y+5,10,3,beard);rect(x-3,y+6,8,1,white);rect(x-2,y+7,6,1,hello?white:'#aa6156');
- rect(x-2,y+8,5,1,tan);rect(x-2,y+10,5,1,hair);
+ // Fair skin shows through a light, close trim.
+ for(const [dx,dy] of [[-8,4],[-7,6],[-5,8],[-3,9],[-1,10],[2,10],[5,9],[7,7],[8,5],[-6,5],[4,8]])
+  rect(x+dx,y+dy,1,1,'#a98480');
+ rect(x-3,y+5,3,1,'#97716a');rect(x+2,y+5,3,1,'#97716a');
+ rect(x-4,y+6,10,1,'#96595a');rect(x-3,y+6,8,1,'#fff');
+ rect(x-2,y+7,6,1,hello?'#fff':'#cf8d8a');rect(x-1,y+8,4,1,'#edc2b8');
  const hand=hello?34+Math.sin(t*16)*3:action?37:28+stride*5;
  const hy=hello?12:action?20+b+Math.sin(t*6)*2:32+b;
  line(26,23+b,31,hello?22:28+b,2,skin);line(31,hello?22:28+b,hand,hy,2,light);
