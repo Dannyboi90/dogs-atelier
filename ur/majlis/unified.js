@@ -1,5 +1,5 @@
 'use strict';
-Object.assign(ar,{tag:'أتيليه دوغ للأزياء',intro:'حيّاكم. كشّخوا دوغ أو جيبوا أليفكم، وبعدين ادخلوا الكادر سوا.',dog:'كشّخ دوغ',guest:'كشّخ أليفك',both:'ركن التصوير',live:'المعاينة',framed:'مع خلفية سادة جرّب القص السريع، أو امسح ورجّع بيدك. وتقدر تخلّي الصورة على حالها.',autoCut:'قصّ سريع',eraseCut:'امسح',restoreCut:'رجّع',undoCut:'تراجع',brush:'حجم الفرشاة',doneCut:'تمّ القص',rack:'خزانة الأزياء',newrack:'مجلس نصّ الليل · ٤٠ قطعة',classicrack:'الأتيليه الأول · دوغ من قدّام',surprise:'فاجئني',look:'الطلّات الأولى',perfume:'عطر من الخيال',includeGuest:'خلّ أليفي معنا بالصورة',camera:'افتح الكاميرا',takePhoto:'التقط الصورة',closeCamera:'سكّر الكاميرا',pose:'رتّب الصورة',target:'حرّك',dogName:'دوغ',petSubject:'أليفكم',selfSubject:'صورتك',sampleSelf:'جرّب سيلفي جاهز',notice:'الصور والأسامي تبقى بهالمتصفّح. ما نرفع منها شي.',sound:'موسيقى الأتيليه',song:'اسمها دوغ (The Main Event)',lyrics:'اقرأ كلمات الأغنية',studies:'من كواليس الخزانة: تصوّرات Adobe Firefly'});
+Object.assign(ar,{tag:'أتيليه دوغ للأزياء',intro:'حيّاكم. كشّخوا دوغ أو جيبوا أليفكم، وبعدين ادخلوا الكادر سوا.',dog:'كشّخ دوغ',guest:'كشّخ أليفك',both:'ركن التصوير',live:'المعاينة',framed:'مع خلفية سادة جرّب القص السريع، أو امسح ورجّع بيدك. وتقدر تخلّي الصورة على حالها.',autoCut:'قصّ سريع',eraseCut:'امسح',restoreCut:'رجّع',undoCut:'تراجع',brush:'حجم الفرشاة',doneCut:'تمّ القص',rack:'خزانة الأزياء',newrack:'مجلس نصّ الليل · ١٤٠ قطعة',classicrack:'الأتيليه الأول · دوغ من قدّام',surprise:'فاجئني',look:'الطلّات الأولى',perfume:'عطر من الخيال',includeGuest:'خلّ أليفي معنا بالصورة',camera:'افتح الكاميرا',takePhoto:'التقط الصورة',closeCamera:'سكّر الكاميرا',pose:'رتّب الصورة',target:'حرّك',dogName:'دوغ',petSubject:'أليفكم',selfSubject:'صورتك',sampleSelf:'جرّب سيلفي جاهز',notice:'الصور والأسامي تبقى بهالمتصفّح. ما نرفع منها شي.',sound:'موسيقى الأتيليه',song:'اسمها دوغ (The Main Event)',lyrics:'اقرأ كلمات الأغنية',studies:'من كواليس الخزانة: تصوّرات Adobe Firefly'});
 let classic=false,currentPerfume='',classicChoice={},includeGuest=false,boothStarted=false,crop=null,originalPet=null,undo=[],down=null,stream=null,ctoken=0;
 const pose={dog:{x:76,y:69,s:100,r:0},guest:{x:28,y:70,s:100,r:0},self:{x:50,y:48,s:100,r:0}};
 const legacy=new Map(),legacyPromise=new Map();
@@ -36,7 +36,7 @@ function localizeEdition(){
  document.title=t('Dog’s Couture Atelier: Midnight Majlis');
  document.querySelectorAll('[data-i]').forEach(e=>{const key=e.dataset.i;e.textContent=dictEn[key]||e.textContent;});
  $('skip').textContent=t('Skip to the Atelier');$('songLyrics').href='/ur/lyrics/';
- badge();legacyControls();renderChoices();refresh();
+ badge();guideText();legacyControls();renderChoices();refresh();
 }
 $('classicPreset').onchange=e=>{const p=legacyModel().presets.find(x=>x.id===e.target.value);if(p){Object.assign(classicChoice,p.choices);legacyControls();needLegacy();refresh()}};
 $('perfume').onchange=e=>{currentPerfume=e.target.value;refresh()};
@@ -46,7 +46,7 @@ function panels(){
  const useClassic=classic&&mode==='dog';$('classicRack').hidden=!useClassic;$('newrack').hidden=useClassic;
  for(const n of ['dog','guest','both'])$(n).setAttribute('aria-pressed',String(n===mode));$('includeGuest').checked=includeGuest;badge();
 }
-$('rack').onchange=e=>{classic=e.target.value==='classic'&&mode==='dog';if(classic){fitDog.angle='front';needLegacy();legacyControls()}panels();controls();refresh()};
+$('rack').onchange=e=>{classic=e.target.value==='classic'&&mode==='dog';if(classic){needLegacy();legacyControls()}panels();controls();refresh()};
 $('surprise').onclick=()=>{if(mode==='dog'&&classic){let p=legacyModel().presets;Object.assign(classicChoice,p[Math.floor(Math.random()*p.length)].choices);legacyControls();needLegacy();refresh();return}
  const f=current();for(const k of types){f.selected[k]=Math.floor(Math.random()*catalog[k].length);f.on[k]=true;fitOne(f,k)}controls();refresh()};
 const originalRefresh=refresh,originalBase=base;
@@ -60,7 +60,7 @@ for(const [n,a] of [['px','x'],['py','y'],['ps','s'],['pr','r']])$(n).oninput=e=
 $('includeGuest').onchange=()=>{includeGuest=$('includeGuest').checked;pose.dog.x=includeGuest?76:58;defaultPose();refresh()};
 function positioned(p,draw){g.save();g.translate(W*p.x/100,104+1192*p.y/100);g.rotate(p.r*Math.PI/180);g.scale(p.s/100,p.s/100);draw();g.restore();}
 refresh=function(){
- if(crop&&pet&&mode==='guest'){renderCut();return}
+ if(marks&&mode==='guest'){showMarks();return}if(crop&&pet&&mode==='guest'){renderCut();return}
  if(mode!=='both'){originalRefresh();return}
  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101527');bg.addColorStop(.53,'#27324a');bg.addColorStop(1,'#211933');g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.save();rounded(32,104,1136,1192,18);
@@ -80,7 +80,7 @@ refresh=function(){
 function showMode(n){
  if(n==='both'&&!boothStarted){boothStarted=true;includeGuest=mode==='guest';pose.dog.x=includeGuest?76:58;}
  if(n!=='both')endCamera();
- mode=n;pinMode=false;setCut(null);panels();controls();defaultPose();refresh();
+ marks=null;guideText();mode=n;pinMode=false;setCut(null);panels();controls();defaultPose();refresh();
 }
 for(const n of ['dog','guest','both'])$(n).onclick=()=>showMode(n);
 function endCamera(){ctoken++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cameraView').srcObject=null;$('cameraView').hidden=true;$('takeCamera').hidden=true;$('closeCamera').hidden=true;$('openCamera').disabled=false;}
@@ -96,9 +96,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)endCamera()
 $('selffile').addEventListener('change',endCamera);
 for(const k of ['name','petName'])$(k).oninput=()=>refresh();
 function cutTools(){for(const id of ['autoCut','eraseCut','restoreCut'])$(id).disabled=!originalPet||guestKind!=='upload';$('undoCut').disabled=!undo.length||guestKind!=='upload';}
-function setCut(v){crop=v;down=null;$('cutbar').hidden=!v;if(v){pinMode=false;$('pin').setAttribute('aria-pressed','false')}art.dataset.pin=String(!!v||pinMode);$('eraseCut').setAttribute('aria-pressed',String(v==='erase'));$('restoreCut').setAttribute('aria-pressed',String(v==='restore'));cutTools();}
+function setCut(v){if(v&&marks){marks=null;guideText()}crop=v;down=null;$('cutbar').hidden=!v;if(v){pinMode=false;$('pin').setAttribute('aria-pressed','false')}art.dataset.pin=String(!!v||pinMode);$('eraseCut').setAttribute('aria-pressed',String(v==='erase'));$('restoreCut').setAttribute('aria-pressed',String(v==='restore'));cutTools();}
 const oldChoose=choose;
-choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}oldChoose(k);cutTools();};
+choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}marks=null;setCut(null);pinMode=false;art.dataset.pin="false";$("pin").setAttribute("aria-pressed","false");oldChoose(k);cutTools();guideText();};
 $('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.');}finally{e.target.value=''}};
 function cutBox(){return frame(pet,42,100,1116,1300)}
 function renderCut(){
@@ -120,7 +120,7 @@ art.addEventListener('pointerdown',e=>{if(!crop||!pet||down)return;e.preventDefa
 art.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||!crop)return;const pt=localPoint(e);drawBrush(down.p,pt);down.p=pt;refresh()});
 for(const evt of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(evt,()=>down=null);
 $('autoCut').onclick=()=>{
- if(!pet)return;const w=pet.width,h=pet.height,k=pet.getContext('2d',{willReadFrequently:true}),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+ if(!pet)return;if(marks){marks=null;guideText();setCut(null);refresh()}const w=pet.width,h=pet.height,k=pet.getContext('2d',{willReadFrequently:true}),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
  const corners=[0,w-1,w*(h-1),w*h-1].map(i=>[b[4*i],b[4*i+1],b[4*i+2]]);
  const dist=(a,c)=>a.reduce((n,x,j)=>n+(x-c[j])**2,0),ref=corners.find(a=>corners.filter(c=>dist(a,c)<1700).length>=3);
  if(!ref){tell('That backdrop is too varied. Use Erase or Restore.','الخلفية ألوانها كثيرة. جرّب المسح أو الترجيع.');return;}
@@ -132,6 +132,57 @@ $('autoCut').onclick=()=>{
  if(!changed||survivors<w*h*.07){tell('I couldn’t make a reliable cutout. Your photo is unchanged.','ما ضبط القص. صورتك ما تغيّرت.');return}
  saveCut();k.putImageData(im,0,0);tell('Cutout applied. Use Restore to bring back any details.','تمّ القص. استخدم الترجيع لو نقص شي.');refresh();
 };
+// A photo never leaves the canvas. Guided points belong to this upload only.
+let marks=null;
+const guideLabels=[['Leftmost eye','العين اللي يسار الصورة'],['Rightmost eye','العين اللي يمين الصورة'],['Under the chin','تحت الذقن'],['Left shoulder edge','طرف الكتف اليسار بالصورة'],['Right shoulder edge','طرف الكتف اليمين بالصورة']];
+const guide=document.createElement('div');
+guide.id='guide';guide.innerHTML='<button id="measure"></button> <button id="estimate"></button><p id="fitNote" role="status"></p>';
+$('guests').append(guide);
+const promptLine=document.createElement('p');promptLine.setAttribute('role','status');art.before(promptLine);
+function guideText(){
+ guide.hidden=guestKind!=='upload';
+ $('measure').textContent=marks?t('Cancel fitting','إلغاء القياس'):t('Mark 5 fitting points','حدّد خمس نقاط للمقاس');
+ $('estimate').textContent=t('Estimate again','قدّر المقاس من جديد');
+ $('fitNote').textContent=fitGuest.guided?t('Using your marks. Change pieces without losing the fit.','ثبّتنا مقاسك. بدّل القطع على راحتك.'):fitGuest.landmarks?t('Estimated from eye highlights. Check the fit or mark five points.','قدّرنا المقاس من لمعة العيون. تأكّد منه أو حدّد خمس نقاط.'):t('Using a general fit. For two visible eyes, mark five points. For a profile, use the placement controls.','المقاس مبدئي. إذا العينين واضحات حدّد خمس نقاط، وللصورة الجانبية اضبط كل قطعة يدوي.');
+ promptLine.hidden=!marks;
+ if(marks)promptLine.textContent=(marks.length+1)+'/5 · '+t('Tap the portrait · ','اضغط على الصورة · ')+t(...guideLabels[marks.length]);
+}
+function refitGuest(points,manual=false){
+ marks=null;if(!manual)fitGuest.angle=points?.angle||"front";fitGuest.landmarks=points;fitGuest.guided=manual;
+ for(const k of types)fitOne(fitGuest,k);
+ art.dataset.pin='false';guideText();controls();refresh();
+}
+$('estimate').onclick=()=>{setCut(null);pinMode=false;$('pin').setAttribute('aria-pressed','false');refitGuest(estimatePet(pet))};
+$('measure').onclick=()=>{
+ const start=!marks;setCut(null);pinMode=false;$('pin').setAttribute('aria-pressed','false');
+ marks=start?[]:null;art.dataset.pin=String(start);guideText();refresh();
+ if(start)art.scrollIntoView({block:'center'});
+};
+function showMarks(){
+ g.fillStyle='#151d32';g.fillRect(0,0,W,H);anchorTarget=frame(pet,32,104,1136,1192);g.drawImage(pet,...anchorTarget);
+ const [x,y,w,h]=anchorTarget;
+ for(const [a,b] of marks){g.beginPath();g.arc(x+w*a/100,y+h*b/100,12,0,7);g.fillStyle='#ffdf97';g.fill();g.strokeStyle='#151d32';g.lineWidth=4;g.stroke()}
+ $('download').disabled=true;
+}
+art.addEventListener('click',e=>{
+ if(!marks||mode!=='guest'||crop)return;
+ e.stopImmediatePropagation();
+ const box=art.getBoundingClientRect(),[x,y,w,h]=anchorTarget;
+ const u=((e.clientX-box.left)*W/box.width-x)*100/w,v=((e.clientY-box.top)*H/box.height-y)*100/h;
+ if(u<0||v<0||u>100||v>100)return;
+ marks.push([u,v]);
+ if(marks.length===5){
+  const points=measurePet(...marks,pet.width/pet.height);
+  if(points){refitGuest(points,true);return}
+  marks=[];tell('Check the eye and shoulder positions and try again.','تأكّد من مكان العيون والأكتاف وجرّب مرّة ثانية.');
+ }
+ guideText();refresh();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&marks)$('measure').click()});
+guideText();
+
+$('pin').addEventListener('click',()=>{if(marks){marks=null;guideText();refresh()}},true);
+
 function pixelState(source){return source?source.getContext('2d',{willReadFrequently:true}).getImageData(0,0,source.width,source.height):null}
 function pixelRestore(pixels){if(!pixels)return null;const out=blank(pixels.width,pixels.height);out.getContext('2d',{willReadFrequently:true}).putImageData(pixels,0,0);return out}
 async function snapshotAtelier(){
