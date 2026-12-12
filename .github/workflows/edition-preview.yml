@@ -24,7 +24,7 @@ jobs:
           await p.route('**/locale/editions.js*',r=>r.fulfill({path:'locale/editions.js',contentType:'application/javascript'}));
           p.on('pageerror',e=>console.log('page issue',e.message));
           let current='classic', errors=0;
-          for(const [index,host] of ['catnamed.dog/','room.catnamed.dog/','studio.catnamed.dog/ar/','catnamed.dog/ar/dog/','catnamed.dog/inside-dogs-head/math/','studio.catnamed.dog/dress-your-pet/','studio.catnamed.dog/lyrics/','catnamed.dog/dog/vitruvian/'].slice(0,8).entries()){
+          for(const [index,host] of ['catnamed.dog/','room.catnamed.dog/','studio.catnamed.dog/ar/','catnamed.dog/ar/dog/','catnamed.dog/inside-dogs-head/math/','studio.catnamed.dog/dress-your-pet/','studio.catnamed.dog/lyrics/','catnamed.dog/dog/vitruvian/','catnamed.dog/inside-dogs-head/','catnamed.dog/inside-dogs-head/math/ar/','catnamed.dog/es/','catnamed.dog/fr/','room.catnamed.dog/pt/','catnamed.dog/it/','catnamed.dog/cs/','catnamed.dog/hi/','catnamed.dog/ur/','catnamed.dog/ru/'].entries()){
             try{
               await p.setViewportSize({width:index===0?1280:320,height:800});
               await p.goto('https://'+host,{waitUntil:'domcontentloaded'});
@@ -44,7 +44,7 @@ jobs:
               assert.ok((await lab.locator('output').textContent()).startsWith('01010011'));
               await p.keyboard.press('Escape');
               await lab.waitFor({state:'detached'});
-              if(index===0||index===3){
+              if(index===9){
                 await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(650);
                 let data=(await p.screenshot({type:'jpeg',quality:62})).toString('base64');
                 for(let s of data.match(/.{1,3000}/g))console.log('SHOT'+index+' '+s);
