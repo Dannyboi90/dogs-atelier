@@ -1,36 +1,26 @@
-/* Site editions. Leave navigation, gameplay and the portrait canvas intact. */
+/* Language lab and portrait links. */
 (()=>{
 'use strict';
 const root=document.documentElement, lang=root.lang.split('-')[0];
 if(document.querySelector('.dog-editions'))return;
 const names={
- en:['Site version','Classic','Language lab','Close'],
- ar:['نسخة الموقع','الكلاسيكية','مختبر اللغات','إغلاق'],
- es:['Versión del sitio','Clásica','Laboratorio de idiomas','Cerrar'],
- fr:['Version du site','Classique','Laboratoire de langues','Fermer'],
- it:['Versione del sito','Classica','Laboratorio linguistico','Chiudi'],
- pt:['Versão do site','Clássica','Laboratório de idiomas','Fechar'],
- cs:['Verze webu','Klasická','Jazyková laboratoř','Zavřít'],
- ru:['Версия сайта','Классическая','Языковая лаборатория','Закрыть'],
- hi:['साइट का रूप','क्लासिक','भाषा प्रयोगशाला','बंद करें'],
- ur:['سائٹ کی شکل','کلاسیکی','زبانوں کی تجربہ گاہ','بند کریں']
+ en:['Language lab','Close'],
+ ar:['مختبر اللغات','إغلاق'],
+ es:['Laboratorio de idiomas','Cerrar'],
+ fr:['Laboratoire de langues','Fermer'],
+ it:['Laboratorio linguistico','Chiudi'],
+ pt:['Laboratório de idiomas','Fechar'],
+ cs:['Jazyková laboratoř','Zavřít'],
+ ru:['Языковая лаборатория','Закрыть'],
+ hi:['भाषा प्रयोगशाला','बंद करें'],
+ ur:['زبانوں کی تجربہ گاہ','بند کریں']
 };
-const [label,classic,lab,close]=names[lang]||names.en;
-const editions={classic,forerunner:'Forerunner',covenant:'Covenant'};
-const key='cnd-edition';
-const shared=/^(?:room\.|studio\.)?catnamed\.dog$/.test(location.hostname);
-function saved(){
- try{return shared?document.cookie.split('; ').find(x=>x.startsWith(key+'='))?.split('=')[1]:localStorage.getItem(key)}catch{return null}
-}
-function apply(mode,remember=false){
- if(!Object.hasOwn(editions,mode))mode='classic';
- if(mode==='classic')delete root.dataset.edition;else root.dataset.edition=mode;
- document.querySelectorAll('.dog-editions select').forEach(x=>x.value=mode);
- if(remember)try{
-  if(shared)document.cookie=key+'='+mode+'; Domain=catnamed.dog; Path=/; Max-Age='+(mode==='classic'?0:15552000)+'; SameSite=Lax; Secure';
-  else if(mode==='classic')localStorage.removeItem(key);else localStorage.setItem(key,mode);
- }catch{}
-}
+const [lab,close]=names[lang]||names.en;
+delete root.dataset.edition;
+try{
+ if(document.cookie.split('; ').some(v=>v.startsWith('cnd-edition=')))document.cookie='cnd-edition=; Domain=catnamed.dog; Path=/; Max-Age=0; SameSite=Lax; Secure';
+ localStorage.removeItem('cnd-edition');
+}catch{}
 function el(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x}
 const style=el('link');style.rel='stylesheet';style.href='/locale/editions.css';
 document.head.append(style);
@@ -96,13 +86,8 @@ function showLab(){
  document.body.append(d);d.onclose=()=>d.remove();d.showModal();
 }
 for(const header of document.querySelectorAll('.cnd-header,header.mast')){
- const bar=el('div',null,'dog-editions'),pick=el('select'),test=el('button',lab);
- pick.setAttribute('aria-label',label);
- for(const [id,title] of Object.entries(editions))pick.append(new Option(title,id));
- pick.onchange=()=>apply(pick.value,true);
+ const bar=el('div',null,'dog-editions'),test=el('button',lab);
  test.type='button';test.onclick=showLab;test.setAttribute('aria-haspopup','dialog');
- bar.append(el('span',label),pick,test);header.after(bar);
+ bar.append(test);header.after(bar);
 }
-apply(saved());
-window.addEventListener('pageshow',e=>{if(e.persisted)apply(saved())});
 })();
