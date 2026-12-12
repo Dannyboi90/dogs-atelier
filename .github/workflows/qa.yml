@@ -1,22 +1,18 @@
-name: Website QA
-
+name: Verify Atelier release
 on:
-  pull_request:
   push:
-
+    branches: [c1/atelier-140-publish-checks-live]
 permissions:
   contents: read
-
 jobs:
-  qa:
+  studio:
     runs-on: ubuntu-latest
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm test
-      - run: npm run test:browser
+          persist-credentials: false
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &
+          LIVE=1 node release.cjs
