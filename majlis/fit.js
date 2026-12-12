@@ -20,9 +20,9 @@ function isolate(sheet,col,row,cols=2,rows=2,name=''){const manual=dividers[name
  const ax=manual?[0,manual[0],1]:Array.from({length:cols+1},(_,i)=>i/cols);
  const ay=manual?[0,manual[1],1]:Array.from({length:rows+1},(_,i)=>i/rows);
  const pad=manual?edge:0, x1p=Math.ceil((ax[col]+pad)*sheet.width),y1p=Math.ceil((ay[row]+pad)*sheet.height);
- const w=Math.floor((ax[col+1]-pad)*sheet.width)-x1p,h=Math.floor((ay[row+1]-pad)*sheet.height)-y1p,c=blank(w,h),cg=c.getContext('2d');cg.drawImage(sheet,x1p,y1p,w,h,0,0,w,h);
+ const w=Math.floor((ax[col+1]-pad)*sheet.width)-x1p,h=Math.floor((name==="front"&&row===1 ? .95 : ay[row+1]-pad)*sheet.height)-y1p,c=blank(w,h),cg=c.getContext('2d');cg.drawImage(sheet,x1p,y1p,w,h,0,0,w,h);
  const im=cg.getImageData(0,0,w,h),b=im.data;let x0=w,y0=h,x1=-1,y1=-1;
- for(let i=0;i<w*h;i++){const j=i*4, red=b[j],gr=b[j+1],blue=b[j+2];if(manual&&gr>88&&gr-red>23&&gr-blue>25){const excess=gr-Math.max(red,blue);b[j+3]=Math.round(b[j+3]*Math.max(0,1-excess/34));b[j+1]=Math.min(gr,Math.max(red,blue)+6);}if((name==='front'||name==='side')&&col===1&&row===0&&b[j+3]){b[j+1]=Math.min(gr,red*.78);b[j+2]=Math.min(blue,red*.64);b[j+3]*=.84}if(b[j+3]>22){const x=i%w,y=Math.floor(i/w);x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)}}
+ for(let i=0;i<w*h;i++){const j=i*4, red=b[j],gr=b[j+1],blue=b[j+2];if(manual&&gr>88&&gr-red>23&&gr-blue>25){const excess=gr-Math.max(red,blue);b[j+3]=Math.round(b[j+3]*Math.max(0,1-excess/34));b[j+1]=Math.min(gr,Math.max(red,blue)+6);}if((name==='front'||name==='side')&&col===1&&row===0&&b[j+3]){b[j+1]=Math.min(gr,red*.77);b[j+2]=Math.min(blue,red*.62);b[j+3]*=.94}if(b[j+3]>22){const x=i%w,y=Math.floor(i/w);x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1)}}
  if(x1<x0||y1<y0)throw Error('empty piece '+name+':'+col+':'+row);cg.putImageData(im,0,0);const item=blank(x1-x0+1,y1-y0+1);item.getContext('2d').drawImage(c,x0,y0,item.width,item.height,0,0,item.width,item.height);return item;
 }
 // Coordinates in percent of each trimmed sprite. Keep closures across the opening.
@@ -46,7 +46,7 @@ const profileCuts=[
 'M1 -2H32L10 21Z',
 'M1 -2H34L14 21Z',
 'M19 -2H71Q54 20 36 22Q19 20 19 -2Z',
-'M12 31Q33 10 73 7Q66 22 33 31Z',
+'M11 34L11 -3H75V9Q58 29 11 34Z',
 'M20 16L34 -2H56L43 11Z',
 'M26 -2H56Q46 12 33 11Z'
 ];
@@ -118,6 +118,10 @@ function seasonPieces(sheet,name){
    const [cx,cy,rx,ry]=collarSlots[i];
    q.globalCompositeOperation='destination-out';q.beginPath();
    q.ellipse(cx-x,cy-y,rx,ry,-.54,0,2*Math.PI);q.fill();
+   // Hide the back rim as well as the lining so the neck can enter the opening.
+   q.save();q.translate(cx-x,cy-y);q.rotate(-.54);
+   q.fillRect(-rx,-58,rx*2,59);q.restore();
+   if(i===13){q.beginPath();q.ellipse(109,60,12,21,-.12,0,2*Math.PI);q.fill()}
   }
   if(name!=='pendants'){
    q.globalCompositeOperation='destination-in';

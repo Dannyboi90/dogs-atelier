@@ -50,7 +50,7 @@ for(const [i,file] of ['majlis/atelier-catalog/spaniel-front.webp','majlis/spani
  await page.waitForFunction(()=>guestKind==='upload'&&document.querySelector('#petfile').value==='');
  console.log('CHECK estimate',file,await page.evaluate(()=>JSON.stringify(fitGuest.landmarks)));
  await inspect('U'+i);
- assert(await page.evaluate(()=>!!fitGuest.landmarks));
+ assert(await page.evaluate(()=>!!fitGuest.landmarks));assert.equal(await page.evaluate(()=>fitGuest.angle),i===1?'left':'front');
 }
 const before=await page.evaluate(()=>JSON.stringify(fitDog));
 await page.locator('#measure').click();
@@ -114,6 +114,10 @@ await sheet('D','tiara','left','spaniel',0,35,7);
 await sheet('E','kohl','front','dog',0,35,7);
 await sheet('F','cape','left','dog',0,35,7);
 await sheet('G','cape','front','spaniel',0,35,7);
+await sheet('K','cape','right','dog',0,35,7);
+await sheet('L','tiara','front','dog',0,35,7);
+await sheet('M','pearls','right','spaniel',0,35,7);
+await sheet('N','kohl','left','spaniel',0,35,7);
 assert.deepEqual(errors,[]);console.log('DONE',errors);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
