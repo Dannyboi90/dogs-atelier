@@ -7,3 +7,7 @@
  #art:focus-visible{outline:4px solid CanvasText}
  .cutout-cursor{border-color:Highlight;box-shadow:none}
 }
+
+/* Only the portrait needs an opaque backdrop. */
+#paw-stage canvas,#paw-error canvas{background:transparent}
+#pick{min-width:0;max-width:100%;text-overflow:ellipsis}

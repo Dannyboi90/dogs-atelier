@@ -141,10 +141,13 @@ function eyeAccent(i){
  const trace=(path,w)=>{q.lineWidth=w;q.stroke(new Path2D(path))};
  if(style===0)q.fill(new Path2D('M9 17 Q42 43 85 38 Q164 21 233 89 Q155 39 78 67 Q48 65 9 17Z'));
  if(style===1){
-  q.save();q.translate(124,77);q.scale(1,.52);
-  const a=q.createRadialGradient(0,0,43,0,0,116);
-  a.addColorStop(0,dark+'00');a.addColorStop(.52,light);a.addColorStop(1,dark+'00');
-  q.fillStyle=a;q.fillRect(-123,-120,250,194);q.restore();
+  // Feather a crescent above the lash line without painting across the iris.
+  const arc=new Path2D('M20 95 Q105 0 236 88');
+  q.strokeStyle=light;
+  for(const [weight,opacity] of [[52,.055],[40,.09],[28,.15],[18,.23],[9,.32]]){
+   q.lineWidth=weight;q.globalAlpha=opacity;q.stroke(arc);
+  }
+  q.globalAlpha=1;
  }
  if(style===2){
   for(let j=0;j<18;j++){
@@ -167,8 +170,40 @@ function rounded(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
 function item(im,box,pose,mirror=false,heightScale=1){if(!im)return;const [x,y,w,h]=box,[px,py,s,r]=pose,wi=w*s/100,he=wi*im.height/im.width*heightScale;
  g.save();g.translate(x+w*px/100,y+h*py/100);g.rotate(r*Math.PI/180);if(mirror)g.scale(-1,1);g.shadowColor='#140e27a8';g.shadowBlur=8;g.shadowOffsetY=4;g.drawImage(im,-wi/2,-he/2,wi,he);g.restore();
 }
-function kohl(box,pose,profile){const [x,y,w,h]=box,[px,py,s,r]=pose,span=w*s/100;g.save();g.translate(x+w*px/100,y+h*py/100);g.rotate(r*Math.PI/180);
- for(const spot of profile?[0]:[-.32,.32]){g.save();g.translate(spot*span,0);g.scale(1,.32);const r1=span*(profile?.35:.19);const a=g.createRadialGradient(0,0,r1*.08,0,0,r1);a.addColorStop(0,'#0c071b00');a.addColorStop(.55,'#3c284443');a.addColorStop(1,'#18102b00');g.fillStyle=a;g.fillRect(-r1,-r1,r1*2,r1*2);g.restore()}g.restore()}
+// Scaling changes the brush footprint only. Eye spacing belongs to the portrait.
+const splitEyes=new WeakMap();
+function eyePair(source){
+ if(!splitEyes.has(source)){
+  const w=Math.floor(source.width/2),right=blank(w,source.height);
+  right.getContext('2d').drawImage(source,w,0,w,source.height,0,0,w,source.height);
+  splitEyes.set(source,[half(source),right]);
+ }
+ return splitEyes.get(source);
+}
+function paintEyes(box,fit,known){
+ const [x,y,w,h]=box,[u,v,scale,tilt]=fit.fit.kohl;
+ const kind=fit===fitDog?'cat':guestKind;
+ const reference=presetFor(fit,kind).kohl;
+ const singleEye=fit.angle!=='front'&&!known&&!fit.landmarks?.paired;
+ const index=fit.selected.kohl,src=piece('kohl',fit);
+ const pair=index<6?eyePair(src):[src,src];
+ const radius=reference[2]*.32*w/100;
+ const factor=limit(scale/reference[2],.2,1.48);
+ const width=radius*(singleEye?1.6:1.25)*factor;
+ const a=tilt*Math.PI/180,axis=reference[3]*Math.PI/180;
+ const halo=index>=15&&index<20;
+ for(const sign of singleEye?[0]:[-1,1]){
+  const right=sign===1||(sign===0&&fit.angle==='right');
+  const image=pair[right?1:0],height=width*image.height/image.width*(halo?1:.85);
+  g.save();
+  g.translate(x+w*u/100+sign*radius*Math.cos(axis),y+h*v/100+sign*radius*Math.sin(axis));
+  g.rotate(a);
+  if(right&&index>=6)g.scale(-1,1);
+  g.globalAlpha=index<10?.32:halo?.72:.62;
+  g.drawImage(image,-width/2,-height/2-(halo?radius*.28:h*.01),width,height);
+  g.restore();
+ }
+}
 function piece(k,f){const [,,,i]=catalog[k][f.selected[k]], file=catalog[k][f.selected[k]][2];if(k==='cape'&&f.angle!=='front')return assets.catalog[file==='couture'?'profile25':file==='cloth'?'profile':'side'][i];return assets.catalog[file][i]}
 function horizontalFlip(im){if(!im)return null;const c=blank(im.width,im.height),k=c.getContext('2d');k.translate(c.width,0);k.scale(-1,1);k.drawImage(im,0,0);return c}
 function half(im){const c=blank(Math.floor(im.width/2),im.height);c.getContext('2d').drawImage(im,0,0,c.width,c.height,0,0,c.width,c.height);return c}
@@ -227,12 +262,7 @@ function base(im,fit,x,y,w,h,cover=false,pinnable=false,known=true){
  }
  if(fit.on.pearls)item(piece('pearls',fit),b,p.pearls,flip,fit.selected.pearls>=10?(side?.45:.58):(side?.65:1));
  if(fit.on.tiara)item(piece('tiara',fit),b,p.tiara,flip,side?.91:1);
- if(fit.on.kohl){
- const accent=fit.selected.kohl>=10;const oneEye=side&&!known&&!fit.landmarks?.paired;if(!accent)kohl(b,p.kohl,oneEye);g.save();const pm=piece('kohl',fit),single=fit.selected.kohl>=6;g.globalAlpha=accent?.68:.28;
- if(oneEye)item(single?pm:half(pm),b,[p.kohl[0],p.kohl[1]-1.1,p.kohl[2]*.52,p.kohl[3]],flip,.85);
- else if(single){const [u,v,s,r]=p.kohl,dx=s*.32*Math.cos(r*Math.PI/180),dy=s*.32*Math.sin(r*Math.PI/180)*b[2]/b[3];item(pm,b,[u-dx,v-1-dy,s*.40,r],false,.85);item(pm,b,[u+dx,v-1+dy,s*.40,r],true,.85)}
- else item(pm,b,[p.kohl[0],p.kohl[1]-1,p.kohl[2],p.kohl[3]],false,.90);
- g.restore();}
+ if(fit.on.kohl)paintEyes(b,fit,known);
 }
 function lettering(s,x,y,font,c,max,align='center'){g.save();g.textAlign=align;g.direction=/[\u0600-\u06ff]/.test(s)?'rtl':'ltr';g.font=font;g.fillStyle=c;g.fillText(s,x,y,max);g.restore()}
 function paw(x,y){g.save();g.translate(x,y);g.rotate(-.18);g.fillStyle='#f5cf8d';for(const [x,y,rx,ry] of [[0,10,19,13],[-22,-13,6,8],[-8,-19,6,8],[8,-19,6,8],[22,-13,6,8]]){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}g.restore()}
@@ -340,9 +370,11 @@ function renderChoices(){const root=$('swatches'),f=current();for(const k of typ
  block.querySelector('span').textContent=t(cats[k][0],cats[k][1]);
  const toggler=$(k).closest('label')?.querySelector('span'); if(toggler)toggler.textContent=t('Show ','أظهر ')+t(cats[k][0],cats[k][1]);
  const sl=block.querySelector('select');const value=f.selected[k];sl.replaceChildren(...catalog[k].map((piece,i)=>new Option(t(piece[0],piece[1]),String(i),i===value,i===value)));
+ const option=Array.from($('pick').options).find(o=>o.value===k);
+ if(option){option.removeAttribute('data-i');option.textContent=sl.selectedOptions[0].textContent}
  const im=block.querySelector('img');if(assets.catalog){const p=piece(k,f),w=Math.min(220,p.width),h=Math.max(1,Math.round(p.height*w/p.width)),c=blank(w,h);c.getContext('2d').drawImage(p,0,0,w,h);im.src=c.toDataURL('image/webp',.72);im.hidden=false}else im.hidden=true;
  }}
-function fittingChoice(k,ix){const f=current();f.selected[k]=ix;f.on[k]=true;fitOne(f,k);controls();refresh()}
+function fittingChoice(k,ix){$('pick').value=k;const f=current();f.selected[k]=ix;f.on[k]=true;fitOne(f,k);controls();refresh()}
 function refresh(){
  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101527');bg.addColorStop(.53,'#27324a');bg.addColorStop(1,'#211933');g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.save();rounded(32,104,1136,1192,18);
