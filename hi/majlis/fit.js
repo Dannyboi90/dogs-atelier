@@ -188,7 +188,9 @@ function paintEyes(box,fit,known){
  const index=fit.selected.kohl,src=piece('kohl',fit);
  const pair=index<6?eyePair(src):[src,src];
  const radius=reference[2]*.32*w/100;
- const factor=limit(scale/reference[2],.2,1.48);
+ // Keep the full slider responsive while limiting the largest brush to the eye area.
+ const nominal=limit(reference[2],5,119);
+ const factor=scale<=nominal ? .16+.84*scale/nominal : 1+.48*(scale-nominal)/(120-nominal);
  const width=radius*(singleEye?1.6:1.25)*factor;
  const a=tilt*Math.PI/180,axis=reference[3]*Math.PI/180;
  const halo=index>=15&&index<20;
