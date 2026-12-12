@@ -47,3 +47,31 @@ kohl:[
 };
 const sheets={cloth:[3,2],profile:[3,2],front:[2,2],side:[2,2],jewel:[3,2],jewel2:[2,2],acc:[3,2],acc2:[2,2],beauty:[3,2],beauty2:[2,2]};
 const catalogSizes={cape:[1,.99,.97,.97,.96,1,.94,.74,.91,.98],pearls:[1,.92,.97,.99,.91,1,.91,.94,.90,1],tiara:[1,.92,.89,1,.82,.91,1,.91,.94,.88],kohl:[1,1.02,1,1,.91,.99,1,1.05,1.04,1]};
+
+// Shared by both independent fittings.
+catalog.tiara.push(...[["Diamond lattice","تاج الألماس","salon",0,"head"],
+["Ruby sovereign","تاج الياقوت الأحمر","salon",1,"head"],
+["Pearl coronet","تاج اللولو","salon",2,"head"],
+["Sapphire sunrise","شروق الياقوت","salon",3,"head"],
+["Amethyst court","تاج الجمشت","salon",4,"head"],
+["Ivory camellia","كاميليا عاجية","salon",5,"clip"],
+["Taif rose","ورد الطايف","salon",6,"clip"],
+["Indigo orchid","أوركيد نيلي","salon",7,"clip"],
+["Golden daisy","أقحوان ذهبي","salon",8,"clip"],
+["Coral peony","فاوانيا مرجانية","salon",9,"clip"],
+["Gilded butterfly","فراشة مذهّبة","salon",10,"pin"],
+["Blue dragonfly","يعسوب أزرق","salon",11,"pin"],
+["Crystal snowflake","ندفة كريستال","salon",12,"pin"],
+["Date palm","نخلة ذهبية","salon",13,"pin"],
+["Ruby heart","قلب ياقوت","salon",14,"pin"],
+["Midnight satin","ربطة ساتان نيلية","salon",15,"neck"],
+["Highland check","ربطة كاروهات","salon",16,"neck"],
+["Honey silk","ربطة حرير عسلي","salon",17,"neck"],
+["Black velvet","ربطة مخمل أسود","salon",18,"neck"],
+["Morning sky","ربطة سماوية","salon",19,"neck"],
+["Sun medallion","وسام الشمس","salon",20,"pin"],
+["Silver crescent","هلال فضي","salon",21,"pin"],
+["Pearl shell","صدفة ولولو","salon",22,"pin"],
+["Golden quill","ريشة ذهبية","salon",23,"pin"],
+["Enamel peacock","طاووس بالمينا","salon",24,"pin"]]);
+catalogSizes.tiara.push(...Array.from({length:25},(_,i)=>[1,.47,.39,.85,.41][Math.floor(i/5)]));

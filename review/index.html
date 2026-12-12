@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Majlis | Fitting proofs</title>
+<style>body{background:#141a2d;color:#ffe1ac;margin:4vw;font:1.1rem Georgia}a{color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:18px}figure{margin:0}canvas{width:100%}iframe{position:absolute;left:-3000px;width:1100px;height:950px}button{padding:10px;margin:5px;font:inherit}figcaption{padding:8px 0}</style>
+<h1>Midnight Majlis / Fitting proofs</h1><p><a href="/">English</a> · <a href="/ar/">العربية</a> · <a href="fit-study.jpg">Firefly concept only</a></p>
+<p>Look for lining at the throat, stray pixels, clipped hems and floating jewelry. Select a rack and angle to compare both models.</p>
+<select aria-label="Angle" id="view"><option>front</option><option>left</option><option>right</option></select>
+<button disabled data-kind="cape">10 garments</button><button disabled data-kind="tiara">25 additions</button>
+<p id="status">Loading the original portraits...</p><main></main><iframe title="Atelier renderer" tabindex="-1" aria-hidden="true" src="/"></iframe>
+<script>
+const frame=document.querySelector('iframe'),statusLine=document.querySelector('#status'),grid=document.querySelector('main');
+const $=id=>frame.contentDocument.getElementById(id);
+function change(id,v){const node=$(id);node.value=v;node.dispatchEvent(new Event('change',{bubbles:true}))}
+function render(kind){
+ grid.replaceChildren();
+ const angle=document.querySelector('#view').value;
+ for(let i=kind==='cape'?0:10;i<(kind==='cape'?10:35);i++){
+   for(const model of ['dog','guest']){
+    $(model).click();change('angle',angle);change('choice-'+kind,i);
+    if(kind==='tiara')change('choice-cape',0);
+    for(const id of ['pearls','tiara','kohl'])if($(id).checked!==(id===kind))$(id).click();
+    const source=$('art'),card=document.createElement('figure'),c=document.createElement('canvas'),caption=document.createElement('figcaption');
+    c.width=480;c.height=Math.round(c.width*source.height/source.width);
+    c.getContext('2d').drawImage(source,0,0,c.width,c.height);
+    caption.textContent=(model==='dog'?'Dog':'Guest')+' / '+$('choice-'+kind).selectedOptions[0].text;
+    card.append(c,caption);grid.append(card);
+   }
+ }
+ statusLine.textContent=grid.children.length+' portraits · '+angle;
+}
+let attempts=0;
+const timer=setInterval(()=>{
+ if(!frame.contentDocument?.getElementById('choice-tiara')?.closest('label')?.querySelector('img')?.src){
+ if(++attempts>120){clearInterval(timer);statusLine.textContent='Check the site root and asset paths.'}return}
+ clearInterval(timer);
+ for(const b of document.querySelectorAll('button')){b.disabled=false;b.onclick=()=>render(b.dataset.kind)}
+ render('cape');
+},250);
+</script></html>
