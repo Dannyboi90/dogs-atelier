@@ -138,43 +138,58 @@ $('autoCut').onclick=()=>{
 };
 const initial=location.pathname.startsWith('/ar/')?'ar':'en';
 // A photo never leaves the canvas. Guided points belong to this upload only.
-let marks=null;
+let marks=null,fitCursor=[50,50];
 const guideLabels=[['Leftmost eye','العين اللي يسار الصورة'],['Rightmost eye','العين اللي يمين الصورة'],['Under the chin','تحت الذقن'],['Left shoulder edge','طرف الكتف اليسار بالصورة'],['Right shoulder edge','طرف الكتف اليمين بالصورة']];
 const guide=document.createElement('div');
 guide.id='guide';guide.innerHTML='<button id="measure"></button> <button id="estimate"></button><p id="fitNote" role="status"></p>';
 $('guests').append(guide);
-const promptLine=document.createElement('p');promptLine.setAttribute('role','status');art.before(promptLine);
+const promptLine=document.createElement('p');promptLine.id='fit-prompt';promptLine.setAttribute('role','status');art.before(promptLine);
+function syncFittingAccess(){
+ const active=Array.isArray(marks);
+ art.dataset.fitting=String(active);
+ if(active){
+  art.removeAttribute('role');art.tabIndex=0;
+  art.setAttribute('aria-label',t('Fitting canvas. Use arrow keys to move the point and Enter to place it.','معاينة القياس. حرّك النقطة بالأسهم واضغط Enter لتثبيتها.'));
+  art.setAttribute('aria-describedby','art-summary fit-prompt');
+  art.setAttribute('aria-keyshortcuts','ArrowUp ArrowDown ArrowLeft ArrowRight Enter Space Escape');
+ }else{
+  art.setAttribute('role','img');art.removeAttribute('tabindex');art.removeAttribute('aria-keyshortcuts');art.setAttribute('aria-describedby','art-summary');badge();
+ }
+}
 function guideText(){
  guide.hidden=guestKind!=='upload';
  $('measure').textContent=marks?t('Cancel fitting','إلغاء القياس'):t('Mark 5 fitting points','حدّد خمس نقاط للمقاس');
  $('estimate').textContent=t('Estimate again','قدّر المقاس من جديد');
  $('fitNote').textContent=fitGuest.guided?t('Using your marks. Change pieces without losing the fit.','ثبّتنا مقاسك. بدّل القطع على راحتك.'):fitGuest.landmarks?t('Estimated from eye highlights. Check the fit or mark five points.','قدّرنا المقاس من لمعة العيون. تأكّد منه أو حدّد خمس نقاط.'):t('Using a general fit. For two visible eyes, mark five points. For a profile, use the placement controls.','المقاس مبدئي. إذا العينين واضحات حدّد خمس نقاط، وللصورة الجانبية اضبط كل قطعة يدوي.');
  promptLine.hidden=!marks;
- if(marks)promptLine.textContent=(marks.length+1)+'/5 · '+t('Tap the portrait · ','اضغط على الصورة · ')+t(...guideLabels[marks.length]);
+ if(marks){
+  const count=document.createElement('bdi');count.dir='ltr';count.textContent=(marks.length+1)+'/5';
+  promptLine.replaceChildren(count,document.createTextNode(' · '+t('Tap the portrait · ','اضغط على الصورة · ')+t(...guideLabels[marks.length])));
+ }
+ syncFittingAccess();
 }
 function refitGuest(points,manual=false){
- marks=null;if(!manual)fitGuest.angle=points?.angle||"front";fitGuest.landmarks=points;fitGuest.guided=manual;
+ const fitting=Array.isArray(marks);marks=null;if(!manual)fitGuest.angle=points?.angle||"front";fitGuest.landmarks=points;fitGuest.guided=manual;
  for(const k of types)fitOne(fitGuest,k);
  art.dataset.pin='false';guideText();controls();refresh();
+ if(fitting)$('measure').focus();
 }
 $('estimate').onclick=()=>{setCut(null);pinMode=false;$('pin').setAttribute('aria-pressed','false');refitGuest(estimatePet(pet))};
 $('measure').onclick=()=>{
  const start=!marks;setCut(null);pinMode=false;$('pin').setAttribute('aria-pressed','false');
- marks=start?[]:null;art.dataset.pin=String(start);guideText();refresh();
- if(start)art.scrollIntoView({block:'center'});
+ marks=start?[]:null;fitCursor=[50,50];art.dataset.pin=String(start);guideText();refresh();
+ if(start){art.scrollIntoView({block:'center'});art.focus()}
 };
 function showMarks(){
  g.fillStyle='#151d32';g.fillRect(0,0,W,H);anchorTarget=frame(pet,32,104,1136,1192);g.drawImage(pet,...anchorTarget);
  const [x,y,w,h]=anchorTarget;
  for(const [a,b] of marks){g.beginPath();g.arc(x+w*a/100,y+h*b/100,12,0,7);g.fillStyle='#ffdf97';g.fill();g.strokeStyle='#151d32';g.lineWidth=4;g.stroke()}
+ if(document.activeElement===art){g.beginPath();g.arc(x+w*fitCursor[0]/100,y+h*fitCursor[1]/100,22,0,7);g.strokeStyle='#ffdf97';g.lineWidth=6;g.stroke();g.beginPath();g.moveTo(x+w*fitCursor[0]/100-34,y+h*fitCursor[1]/100);g.lineTo(x+w*fitCursor[0]/100+34,y+h*fitCursor[1]/100);g.moveTo(x+w*fitCursor[0]/100,y+h*fitCursor[1]/100-34);g.lineTo(x+w*fitCursor[0]/100,y+h*fitCursor[1]/100+34);g.stroke()}
  $('download').disabled=true;
 }
-art.addEventListener('click',e=>{
+function placeFitMark(u,v){
  if(!marks||mode!=='guest'||crop)return;
- e.stopImmediatePropagation();
- const box=art.getBoundingClientRect(),[x,y,w,h]=anchorTarget;
- const u=((e.clientX-box.left)*W/box.width-x)*100/w,v=((e.clientY-box.top)*H/box.height-y)*100/h;
- if(u<0||v<0||u>100||v>100)return;
+ if(u<0||v<0||u>100||v>100)return false;
  marks.push([u,v]);
  if(marks.length===5){
   const points=measurePet(...marks,pet.width/pet.height);
@@ -182,8 +197,27 @@ art.addEventListener('click',e=>{
   marks=[];tell('Check the eye and shoulder positions and try again.','تأكّد من مكان العيون والأكتاف وجرّب مرّة ثانية.');
  }
  guideText();refresh();
+ return true;
+}
+art.addEventListener('click',e=>{
+ if(!marks||mode!=='guest'||crop)return;
+ e.stopImmediatePropagation();
+ const box=art.getBoundingClientRect(),[x,y,w,h]=anchorTarget;
+ fitCursor=[((e.clientX-box.left)*W/box.width-x)*100/w,((e.clientY-box.top)*H/box.height-y)*100/h];
+ placeFitMark(...fitCursor);
 },true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&marks)$('measure').click()});
+art.addEventListener('keydown',e=>{
+ if(!marks)return;
+ const moves={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]};
+ if(moves[e.key]){
+  e.preventDefault();fitCursor=[Math.max(0,Math.min(100,fitCursor[0]+moves[e.key][0])),Math.max(0,Math.min(100,fitCursor[1]+moves[e.key][1]))];refresh();
+ }else if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){
+  e.preventDefault();placeFitMark(...fitCursor);
+ }else if(e.key==='Escape'){
+  e.preventDefault();e.stopPropagation();$('measure').click();$('measure').focus();
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&marks){$('measure').click();$('measure').focus()}});
 guideText();
 
 $('pin').addEventListener('click',()=>{if(marks){marks=null;guideText();refresh()}},true);
@@ -192,7 +226,7 @@ function pixelState(source){return source?source.getContext('2d',{willReadFreque
 function pixelRestore(pixels){if(!pixels)return null;const out=blank(pixels.width,pixels.height);out.getContext('2d',{willReadFrequently:true}).putImageData(pixels,0,0);return out}
 async function snapshotAtelier(){
  return {mode,classic,currentPerfume,classicChoice:structuredClone(classicChoice),includeGuest,boothStarted,crop,guestKind,
-  fitDog:structuredClone(fitDog),fitGuest:structuredClone(fitGuest),pose:structuredClone(pose),brush:$('brush').value,
+  marks:marks?structuredClone(marks):null,fitCursor:structuredClone(fitCursor),fitDog:structuredClone(fitDog),fitGuest:structuredClone(fitGuest),pose:structuredClone(pose),brush:$('brush').value,
   name:$('name').value,petName:$('petName').value,pet:pixelState(pet),originalPet:pixelState(originalPet),self:pixelState(self),undo:undo.map(pixels=>structuredClone(pixels))};
 }
 async function restoreAtelier(state){
@@ -200,7 +234,7 @@ async function restoreAtelier(state){
  classic=!!state.classic;currentPerfume=state.currentPerfume||'';Object.assign(classicChoice,state.classicChoice);includeGuest=!!state.includeGuest;boothStarted=!!state.boothStarted;guestKind=state.guestKind||'spaniel';
  pet=pixelRestore(state.pet);originalPet=pixelRestore(state.originalPet);self=pixelRestore(state.self);undo=(state.undo||[]).map(pixels=>structuredClone(pixels));
  $('name').value=state.name||'';$('petName').value=state.petName||'';$('brush').value=state.brush||'32';
- showMode(state.mode||'dog');setCut(state.crop||null);needLegacy();legacyControls();controls();cutTools();refresh();
+ showMode(state.mode||'dog');setCut(state.crop||null);marks=state.marks?structuredClone(state.marks):null;fitCursor=state.fitCursor?structuredClone(state.fitCursor):[50,50];art.dataset.pin=String(Array.isArray(marks));guideText();needLegacy();legacyControls();controls();cutTools();refresh();
 }
 window.CoutureAtelierState={snapshot:snapshotAtelier,restore:restoreAtelier};
 showMode(location.pathname.includes('dress-your-pet')?'guest':'dog');localize(initial,false);

@@ -485,6 +485,53 @@ try {
     await page.close();
   });
 
+  await check("language navigation restores in-progress keyboard fitting marks and LTR counters", async () => {
+    const page = await routeContext.newPage();
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    await page.goto(baseUrl + "/dress-your-pet/", { waitUntil: "networkidle" });
+    await page.locator("#petfile").setInputFiles({
+      name: "pet.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(fixture.PNG, "base64"),
+    });
+    await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+    await page.locator("#measure").click();
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "art");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Enter");
+    const before = await page.evaluate(async () => {
+      const state = await window.CoutureAtelierState.snapshot();
+      return { marks: state.marks, fitCursor: state.fitCursor };
+    });
+    assert.deepEqual(before.marks, [[52, 50], [52, 52], [50, 52]]);
+    assert.equal(await page.locator("#fit-prompt bdi").textContent(), "4/5");
+    assert.equal(await page.locator("#fit-prompt bdi").getAttribute("dir"), "ltr");
+
+    for (const [hrefLang, pathname, dir] of [
+      ["ur-PK", "/ur/dress-your-pet/", "rtl"],
+      ["ar-SA", "/ar/dress-your-pet/", "rtl"],
+    ]) {
+      await page.locator(".cnd-language-picker:visible summary").first().click();
+      await page.locator(`a[hreflang="${hrefLang}"]:visible`).first().click();
+      await page.waitForURL(`**${pathname}`);
+      await page.waitForFunction(() => document.querySelector("#fit-prompt bdi")?.textContent === "4/5");
+      assert.equal(await page.locator("html").getAttribute("dir"), dir, pathname);
+      assert.equal(await page.locator("#fit-prompt bdi").getAttribute("dir"), "ltr", pathname);
+      assert.equal(await page.locator("#art").getAttribute("tabindex"), "0", pathname);
+      assert.equal(await page.locator("#art").getAttribute("role"), null, pathname);
+      const restored = await page.evaluate(async () => {
+        const state = await window.CoutureAtelierState.snapshot();
+        return { marks: state.marks, fitCursor: state.fitCursor };
+      });
+      assert.deepEqual(restored, before, pathname);
+    }
+    await page.close();
+  });
+
   await check("rapid locale clicks create no orphaned private snapshots", async () => {
     const page = await routeContext.newPage();
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });

@@ -3,6 +3,7 @@ import { access, readFile, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const rootPath = fileURLToPath(root);
@@ -134,6 +135,79 @@ test("locale navigation keeps photo state tab-local and deletes its snapshot", a
     const path = locale ? `${locale}/majlis/unified.js` : "majlis/unified.js";
     const source = await readFile(new URL(path, root), "utf8");
     assert.match(source, /window\.CoutureAtelierState=\{snapshot:snapshotAtelier,restore:restoreAtelier\}/, path);
+  }
+});
+
+test("guided fitting snapshots preserve marks, keyboard access, and isolated counters in every edition", async () => {
+  for (const locale of locales.filter((value) => value !== "ar")) {
+    const path = locale ? `${locale}/majlis/unified.js` : "majlis/unified.js";
+    const source = await readFile(new URL(path, root), "utf8");
+    assert.match(source, /marks:marks\?structuredClone\(marks\):null,fitCursor:structuredClone\(fitCursor\)/, path);
+    assert.match(source, /showMode\(state\.mode\|\|'dog'\);setCut\(state\.crop\|\|null\);marks=state\.marks\?structuredClone\(state\.marks\):null/, path);
+    assert.match(source, /const count=document\.createElement\('bdi'\);count\.dir='ltr'/, path);
+    assert.match(source, /aria-keyshortcuts','ArrowUp ArrowDown ArrowLeft ArrowRight Enter Space Escape/, path);
+    assert.match(source, /placeFitMark\(\.\.\.fitCursor\)/, path);
+  }
+});
+
+test("all 100 new wardrobe labels remain localized and reviewed labels are clarified", async () => {
+  const catalogueSource = await readFile(new URL("majlis/atelier-catalog/catalog.js", root), "utf8");
+  const catalogue = runInNewContext(`${catalogueSource}\n;catalog`, {});
+  const allPieces = Object.values(catalogue).flat();
+  const newPieces = [
+    ...catalogue.cape.slice(10),
+    ...catalogue.pearls.slice(10),
+    ...catalogue.tiara.slice(10),
+    ...catalogue.kohl.slice(10),
+  ];
+  assert.equal(allPieces.length, 140);
+  assert.equal(newPieces.length, 100);
+  assert.ok(allPieces.every((piece) => typeof piece[1] === "string" && piece[1].trim()), "Arabic labels");
+
+  const localeFiles = {
+    cs: "cs/majlis/strings.js",
+    es: "es/majlis/es.js",
+    fr: "fr/majlis/strings.js",
+    hi: "hi/majlis/strings.js",
+    it: "it/majlis/strings.js",
+    pt: "pt/majlis/strings.js",
+    ru: "ru/majlis/strings.js",
+    ur: "ur/majlis/strings.js",
+  };
+  for (const [locale, path] of Object.entries(localeFiles)) {
+    const source = await readFile(new URL(path, root), "utf8");
+    const name = locale === "es" ? "spanishStrings" : "localeStrings";
+    const strings = runInNewContext(`${source}\n;${name}`, {});
+    for (const [english] of newPieces) {
+      assert.ok(Object.hasOwn(strings, english), `${locale}: missing ${english}`);
+      assert.notEqual(strings[english], english, `${locale}: untranslated ${english}`);
+    }
+    assert.ok(strings["Plum silk bow tie"], `${locale}: missing translated bow tie`);
+  }
+
+  const expected = {
+    ur: { "Ruby ermine": "سرخ یاقوتی قاقمی لبادہ", "Lilac garden": "باغِ یاسمین", "Tahitian pearl drops": "تاہیتی موتیوں کے لٹکن", Jewelry: "زیورات", Makeup: "سنگھار" },
+    hi: { "Highland scarf": "स्कॉटलैंड का मफ़लर", "Moon suit": "चाँद-अभियान वाला अंतरिक्ष सूट", "Pear-cut emerald": "नाशपाती कट वाला पन्ना", "Silver crescent": "चाँदी का अर्धचंद्र", Makeup: "साज-सज्जा" },
+    ar: { "Ruby ermine": "رداء ياقوتي بحاشية القاقم", "Saffron knit": "كنزة زعفرانية", Jewelry: "الحليّ والمجوهرات", Makeup: "أدوات التجميل" },
+  };
+  const dictionaries = { ar: null };
+  for (const [locale, values] of Object.entries(expected)) {
+    const source = locale === "ar"
+      ? catalogueSource
+      : await readFile(new URL(localeFiles[locale], root), "utf8");
+    if (locale !== "ar") {
+      const name = locale === "es" ? "spanishStrings" : "localeStrings";
+      dictionaries[locale] = runInNewContext(`${source}\n;${name}`, {});
+    }
+    for (const [key, value] of Object.entries(values)) {
+      const actual = locale === "ar"
+        ? key === "Jewelry" || key === "Makeup"
+          ? await readFile(new URL("majlis/fit.js", root), "utf8")
+          : catalogueSource
+        : dictionaries[locale][key];
+      if (locale === "ar" && typeof actual === "string") assert.ok(actual.includes(value), `ar: ${key}`);
+      else assert.equal(actual, value, `${locale}: ${key}`);
+    }
   }
 });
 

@@ -43,7 +43,7 @@ npx playwright install chromium firefox webkit
 npm run test:browser
 ```
 
-It exercises all 30 published routes and representative left-to-right (LTR) and right-to-left (RTL) interaction flows. It also covers image rejection, upload-to-download behavior, all ten language transitions, keyboard cutout editing, camera denial, localized 404 responses, contrast/axe checks, forced colors, and portrait/landscape widths from 320 to 1920 CSS pixels. Secondary browser engines are reported when their binaries are unavailable.
+It exercises all 30 published routes and representative left-to-right (LTR) and right-to-left (RTL) interaction flows. It also covers image rejection, upload-to-download behavior, all ten language transitions, in-progress five-point fitting and LTR counter continuity, keyboard cutout editing, camera denial, localized 404 responses, contrast/axe checks, forced colors, and portrait/landscape widths from 320 to 1920 CSS pixels. Release verification runs Chromium, Firefox, and WebKit; setting `CI=1` makes a missing secondary engine fail instead of reporting a skip.
 
 ## How it was built
 
