@@ -1,0 +1,669 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import AxeBuilder from "@axe-core/playwright";
+import { chromium, firefox, webkit } from "playwright";
+
+const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
+const locales = ["", "ar", "cs", "es", "fr", "hi", "it", "pt", "ru", "ur"];
+const pages = ["", "dress-your-pet", "lyrics"];
+const routes = locales.flatMap((locale) => pages.map((page) => {
+  const path = [locale, page].filter(Boolean).join("/");
+  return `/${path}${path ? "/" : ""}`;
+}));
+const representative = ["/", "/dress-your-pet/", "/lyrics/", "/ar/", "/ur/dress-your-pet/"];
+const atelierRoutes = locales.map((locale) => `/${locale}${locale ? "/" : ""}`);
+const viewports = [
+  { width: 320, height: 640 },
+  { width: 375, height: 812 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+];
+const mime = {
+  ".css": "text/css; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".mp3": "audio/mpeg",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+function routeFile(pathname) {
+  const relative = decodeURIComponent(pathname).replace(/^\/+/, "");
+  const candidate = resolve(root, relative || ".");
+  if (candidate !== root && !candidate.startsWith(root + sep)) return null;
+  return candidate;
+}
+
+const server = createServer(async (request, response) => {
+  let file = routeFile(new URL(request.url, "http://localhost").pathname);
+  try {
+    if (!file) throw new Error("outside root");
+    if ((await stat(file)).isDirectory()) file = resolve(file, "index.html");
+    response.writeHead(200, { "content-type": mime[extname(file)] || "application/octet-stream" });
+    response.end(await readFile(file));
+  } catch {
+    const notFound = await readFile(resolve(root, "404.html"));
+    response.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+    response.end(notFound);
+  }
+});
+
+await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+const address = server.address();
+const baseUrl = `http://127.0.0.1:${address.port}`;
+const browser = await chromium.launch({ headless: true });
+let failures = 0;
+
+async function check(name, task) {
+  try {
+    await task();
+    console.log(`PASS ${name}`);
+  } catch (error) {
+    failures += 1;
+    console.error(`FAIL ${name}\n${error.stack || error}`);
+  }
+}
+
+try {
+  const routeContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await check("all published routes load without page errors or failed local resources", async () => {
+    for (const route of routes) {
+      const page = await routeContext.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (response.url().startsWith(baseUrl) && response.status() >= 400) {
+          errors.push(`${response.status()} ${response.url()}`);
+        }
+      });
+      const response = await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      assert.equal(response.status(), 200, route);
+      assert.deepEqual(errors, [], route);
+      assert.equal(await page.locator("main").count(), 1, route);
+      await page.close();
+    }
+  });
+
+  await check("unknown routes return a localized accessible 404", async () => {
+    const language = {
+      "": "en-US",
+      ar: "ar-SA",
+      cs: "cs-CZ",
+      es: "es-ES",
+      fr: "fr-FR",
+      hi: "hi-IN",
+      it: "it-IT",
+      pt: "pt-BR",
+      ru: "ru-RU",
+      ur: "ur-PK",
+    };
+    for (const locale of locales) {
+      const page = await routeContext.newPage();
+      const path = `/${locale}${locale ? "/" : ""}missing-portrait/`;
+      const response = await page.goto(baseUrl + path, { waitUntil: "networkidle" });
+      assert.equal(response.status(), 404);
+      assert.equal(await page.locator("html").getAttribute("lang"), language[locale]);
+      assert.equal(await page.locator("#main").getAttribute("tabindex"), "-1");
+      assert.equal(new URL(await page.locator("#not-found-home").getAttribute("href"), baseUrl).pathname, `/${locale}${locale ? "/" : ""}`);
+      const audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      assert.deepEqual(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious"), [], path);
+      await page.close();
+    }
+  });
+
+  await check("all published routes pass WCAG 2.2 AA automated checks", async () => {
+    const violations = [];
+    for (const route of routes) {
+      const page = await routeContext.newPage();
+      await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      const blocking = result.violations.filter(({ impact }) => impact === "critical" || impact === "serious");
+      if (blocking.length) {
+        violations.push({
+          route,
+          rules: blocking.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })),
+        });
+      }
+      await page.close();
+    }
+    assert.deepEqual(violations, []);
+  });
+
+  await check("representative routes reflow without horizontal scrolling", async () => {
+    for (const route of representative) {
+      for (const viewport of viewports) {
+        const page = await routeContext.newPage();
+        await page.setViewportSize(viewport);
+        await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+        const sizes = await page.evaluate(() => ({
+          client: document.documentElement.clientWidth,
+          scroll: document.documentElement.scrollWidth,
+        }));
+        assert.ok(sizes.scroll <= sizes.client, `${route} at ${viewport.width}x${viewport.height}: ${JSON.stringify(sizes)}`);
+        await page.close();
+      }
+    }
+  });
+
+  await check("desktop content reflows at a 200 percent equivalent viewport", async () => {
+    for (const route of representative) {
+      const page = await routeContext.newPage();
+      await page.setViewportSize({ width: 640, height: 450 });
+      await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      const sizes = await page.evaluate(() => ({
+        client: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+      }));
+      assert.ok(sizes.scroll <= sizes.client, `${route}: ${JSON.stringify(sizes)}`);
+      await page.close();
+    }
+  });
+
+  await check("keyboard focus remains visible and unobscured", async () => {
+    for (const route of representative) {
+      const page = await routeContext.newPage();
+      await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      for (let index = 0; index < 90; index += 1) {
+        await page.keyboard.press("Tab");
+        const focus = await page.evaluate(() => {
+          const element = document.activeElement;
+          if (!(element instanceof HTMLElement) || element === document.body) return null;
+          const rect = element.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          const outline = {
+            left: rect.left - 6,
+            right: rect.right + 6,
+            top: rect.top - 6,
+            bottom: rect.bottom + 6,
+          };
+          const companionOverlap = [...document.querySelectorAll("#paw-stage button")].filter((button) => {
+            const style = getComputedStyle(button);
+            return style.display !== "none" && style.visibility !== "hidden" && button.getClientRects().length > 0;
+          }).some((button) => {
+            if (document.querySelector("#paw-stage").contains(element)) return false;
+            const control = button.getBoundingClientRect();
+            return control.left < outline.right && control.right > outline.left
+              && control.top < outline.bottom && control.bottom > outline.top;
+          });
+          return {
+            id: element.id,
+            visible: rect.width > 0 && rect.height > 0,
+            unobscured: hit === element || element.contains(hit),
+            companionOverlap,
+          };
+        });
+        if (focus) {
+          assert.equal(focus.visible, true, `${route}: #${focus.id}`);
+          assert.equal(focus.unobscured, true, `${route}: #${focus.id}`);
+          assert.equal(focus.companionOverlap, false, `${route}: #${focus.id}`);
+        }
+      }
+      await page.close();
+    }
+  });
+
+  await check("companion never blocks pointer controls at representative scroll positions", async () => {
+    for (const viewport of [
+      { width: 320, height: 640 },
+      { width: 540, height: 800 },
+      { width: 768, height: 800 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ]) {
+      const page = await routeContext.newPage();
+      await page.setViewportSize(viewport);
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (const expanded of [false, true]) {
+        if (expanded) await page.locator("#paw-menu").click();
+        for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
+          await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, (height - viewport.height) * progress));
+          await page.waitForTimeout(120);
+          const collisions = await page.evaluate(() => {
+            const pageControls = [...document.querySelectorAll("button,input,select,summary,a")].filter((element) => {
+              if (document.querySelector("#paw-stage").contains(element) || element.getClientRects().length === 0) return false;
+              const rect = element.getBoundingClientRect();
+              return rect.bottom > 0 && rect.top < innerHeight;
+            });
+            const pawControls = [...document.querySelectorAll("#paw-stage button,#paw-stage canvas")].filter((element) => {
+              const style = getComputedStyle(element);
+              return style.display !== "none" && style.visibility !== "hidden" && element.getClientRects().length > 0;
+            });
+            return pageControls.flatMap((pageControl) => {
+              const a = pageControl.getBoundingClientRect();
+              return pawControls.flatMap((pawControl) => {
+                const b = pawControl.getBoundingClientRect();
+                return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+                  ? [{ page: pageControl.id || pageControl.textContent?.trim().slice(0, 20), paw: pawControl.id || pawControl.className }]
+                  : [];
+              });
+            });
+          });
+          assert.deepEqual(collisions, [], `${viewport.width}x${viewport.height} at ${progress}, expanded=${expanded}`);
+        }
+      }
+      await page.close();
+    }
+  });
+
+  await check("companion controls provide at least 44 pixel targets", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.locator("#paw-menu").click();
+    const smallTargets = await page.locator("#paw-stage button:visible").evaluateAll((buttons) =>
+      buttons.flatMap((button) => {
+        const rect = button.getBoundingClientRect();
+        return rect.width < 44 || rect.height < 44
+          ? [{ id: button.id, width: rect.width, height: rect.height }]
+          : [];
+      }));
+    assert.deepEqual(smallTargets, []);
+    await page.close();
+  });
+
+  await check("companion controls announce reactions and preserve origin-local preferences", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator("#paw-dan").click();
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#paw-stage .talk");
+      return status && !status.hidden && status.textContent.trim().length > 0;
+    });
+    assert.match(await page.locator("#paw-stage .paw-live").textContent(), /Hi, I’m Daniel/);
+    await page.locator("#paw-dog").click();
+    await page.waitForFunction(() => document.querySelector("#paw-stage .paw-live")?.textContent.includes("Dog purrs"));
+    assert.match(await page.locator("#paw-stage .paw-live").textContent(), /Dog purrs/);
+    await page.locator("#paw-menu").click();
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "paw-pause");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "paw-sound");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "paw-hide");
+    await page.locator("#paw-sound").click();
+    await page.locator("#paw-pause").click();
+    await page.locator("#paw-hide").click();
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await page.locator("#paw-dan").isHidden(), true);
+    assert.equal(await page.locator("#paw-sound").getAttribute("aria-pressed"), "false");
+    assert.match(await page.locator("#paw-pause").getAttribute("aria-label"), /Play/);
+    await page.close();
+  });
+
+  await check("companion motion preference keeps user pause intent separate", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator("#paw-menu").click();
+    await page.locator("#paw-pause").click();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("catnamed-dog:paw:v1")).stopped), true);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => document.querySelector("#paw-pause")?.getAttribute("aria-label") === "Play");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.waitForFunction(() => document.querySelector("#paw-pause")?.getAttribute("aria-label") === "Play");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("catnamed-dog:paw:v1")).stopped), true);
+    assert.match(await page.locator("#paw-pause").getAttribute("aria-label"), /Play/);
+    await page.locator("#paw-pause").click();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => document.querySelector("#paw-pause")?.getAttribute("aria-label") === "Play");
+    await page.locator("#paw-pause").click();
+    assert.match(await page.locator("#paw-pause").getAttribute("aria-label"), /Pause/);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("catnamed-dog:paw:v1")).stopped), false);
+    await page.reload({ waitUntil: "networkidle" });
+    assert.match(await page.locator("#paw-pause").getAttribute("aria-label"), /Play/);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.close();
+  });
+
+  await check("repeated petting throttles duplicate live announcements", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      window.purrUpdates = 0;
+      new MutationObserver(() => { window.purrUpdates += 1; })
+        .observe(document.querySelector(".paw-live"), { childList: true, characterData: true, subtree: true });
+    });
+    await page.locator("#paw-dog").click();
+    await page.locator("#paw-dog").click();
+    assert.ok((await page.evaluate(() => window.purrUpdates)) <= 2);
+    await page.close();
+  });
+
+  await check("canvas description follows the selected look and names", async () => {
+    for (const route of atelierRoutes) {
+      const page = await routeContext.newPage();
+      await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      const selectedCape = await page.locator("#choice-cape option").nth(1).textContent();
+      await page.locator("#choice-cape").selectOption("1");
+      await page.waitForFunction((name) => document.querySelector("#art-summary")?.textContent.includes(name), selectedCape);
+      assert.ok((await page.locator("#art-summary").textContent()).includes(selectedCape), route);
+      await page.locator("#both").click();
+      await page.locator("#includeGuest").check();
+      await page.locator("#name").fill("Daniel");
+      await page.locator("#petName").fill("Luna");
+      await page.locator("#sampleSelf").click();
+      await page.waitForFunction(() => document.querySelector("#art-summary")?.textContent.includes("Daniel"));
+      const boothSummary = await page.locator("#art-summary").textContent();
+      assert.match(boothSummary, /Daniel/);
+      assert.match(boothSummary, /Luna/);
+      assert.ok((await page.locator("#cameraView").getAttribute("aria-label"))?.trim(), route);
+      await page.close();
+    }
+  });
+
+  await check("valid booth composition creates a signed JPEG download", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/dress-your-pet/", { waitUntil: "networkidle" });
+    await page.locator("#both").click();
+    await page.locator("#sampleSelf").click();
+    await page.locator("#name").fill("Daniel");
+    await page.waitForFunction(() => !document.querySelector("#download").disabled);
+    const download = page.waitForEvent("download");
+    await page.locator("#download").click();
+    assert.equal((await download).suggestedFilename(), "midnight-majlis-signed-by-dog.jpg");
+    await page.close();
+  });
+
+  await check("language navigation restores wardrobe, placement, names, and uploaded photos", async () => {
+    const page = await routeContext.newPage();
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.locator("#guest").click();
+    await page.locator("#petfile").setInputFiles({
+      name: "pet.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(fixture.PNG, "base64"),
+    });
+    await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+    await page.locator("#choice-cape").selectOption("3");
+    await page.locator("#adjust").evaluate((details) => { details.open = true; });
+    await page.locator("#x").fill("61");
+    await page.locator("#both").click();
+    await page.locator("#includeGuest").check();
+    await page.locator("#name").fill("Daniel");
+    await page.locator("#petName").fill("Luna");
+    await page.locator("#sampleSelf").click();
+    await page.locator(".cnd-language-picker:visible summary").first().click();
+    await page.locator("a[hreflang=\"es-ES\"]:visible").first().click();
+    await page.waitForURL("**/es/");
+    await page.waitForFunction(() => document.querySelector("#name")?.value === "Daniel" && !document.querySelector("#download").disabled);
+    assert.equal(await page.locator("#both").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#choice-cape").inputValue(), "3");
+    assert.equal(await page.locator("#x").inputValue(), "61");
+    assert.equal(await page.locator("#name").inputValue(), "Daniel");
+    assert.equal(await page.locator("#petName").inputValue(), "Luna");
+    assert.equal(await page.locator("#includeGuest").isChecked(), true);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+    for (const [hrefLang, pathname] of [
+      ["fr-FR", "/fr/"],
+      ["it-IT", "/it/"],
+      ["cs-CZ", "/cs/"],
+      ["hi-IN", "/hi/"],
+      ["ur-PK", "/ur/"],
+      ["ru-RU", "/ru/"],
+      ["pt-BR", "/pt/"],
+      ["ar-SA", "/ar/"],
+      ["en", "/"],
+    ]) {
+      await page.locator(".cnd-language-picker:visible summary").first().click();
+      const next = hrefLang === "en"
+        ? page.locator("a[hreflang=\"en\"]:visible, a[hreflang=\"en-US\"]:visible").first()
+        : page.locator(`a[hreflang=\"${hrefLang}\"]:visible`).first();
+      await next.click();
+      await page.waitForURL(`**${pathname}`);
+      await page.waitForFunction(() => document.querySelector("#name")?.value === "Daniel");
+      assert.equal(await page.locator("#choice-cape").inputValue(), "3", pathname);
+      assert.equal(await page.locator("#x").inputValue(), "61", pathname);
+      assert.equal(await page.locator("#petName").inputValue(), "Luna", pathname);
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+    }
+    await page.close();
+  });
+
+  await check("language navigation restores an active cutout editing session", async () => {
+    const page = await routeContext.newPage();
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.locator("#guest").click();
+    await page.locator("#petfile").setInputFiles({
+      name: "pet.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(fixture.PNG, "base64"),
+    });
+    await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+    await page.locator("#eraseCut").click();
+    await page.locator("#art").focus();
+    for (let index = 0; index < 5; index += 1) await page.keyboard.press("Enter");
+    assert.equal(await page.locator("#undoCut").isEnabled(), true);
+    const before = await page.locator("#art").evaluate(async (canvas) => {
+      const pixels = canvas.getContext("2d").getImageData(0, 100, canvas.width, canvas.height - 100).data;
+      return [...new Uint8Array(await crypto.subtle.digest("SHA-256", pixels))].join(",");
+    });
+    await page.locator(".cnd-language-picker:visible summary").first().click();
+    await page.locator("a[hreflang=\"fr-FR\"]:visible").first().click();
+    await page.waitForURL("**/fr/");
+    await page.waitForFunction(() => document.querySelector("#art")?.getAttribute("tabindex") === "0");
+    assert.equal(await page.locator("#eraseCut").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#art").getAttribute("role"), null);
+    assert.equal(await page.locator("#undoCut").isEnabled(), true);
+    const restored = await page.locator("#art").evaluate(async (canvas) => {
+      const pixels = canvas.getContext("2d").getImageData(0, 100, canvas.width, canvas.height - 100).data;
+      return [...new Uint8Array(await crypto.subtle.digest("SHA-256", pixels))].join(",");
+    });
+    assert.equal(restored, before);
+    for (let index = 0; index < 5; index += 1) await page.locator("#undoCut").click();
+    assert.equal(await page.locator("#undoCut").isDisabled(), true);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+    assert.equal(await page.evaluate(() => new Promise((resolve, reject) => {
+      const request = indexedDB.open("catnamed-dog-atelier-state");
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const count = request.result.transaction("snapshots").objectStore("snapshots").count();
+        count.onerror = () => reject(count.error);
+        count.onsuccess = () => resolve(count.result);
+      };
+    })), 0);
+    await page.close();
+  });
+
+  await check("rapid locale clicks create no orphaned private snapshots", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.locator("#both").click();
+    await page.locator("#name").fill("Daniel");
+    await page.locator(".cnd-language-picker:visible summary").first().click();
+    await page.evaluate(() => {
+      const link = document.querySelector(".cnd-language-picker:not([hidden]) a[hreflang=\"es-ES\"]")
+        || document.querySelector(".cnd-language-picker a[hreflang=\"es-ES\"]");
+      link.click();
+      link.click();
+    });
+    await page.waitForURL("**/es/");
+    await page.waitForFunction(() => !sessionStorage.getItem("catnamed-dog:atelier-navigation:v2"));
+    const records = await page.evaluate(() => new Promise((resolve, reject) => {
+      const request = indexedDB.open("catnamed-dog-atelier-state");
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const count = request.result.transaction("snapshots").objectStore("snapshots").count();
+        count.onerror = () => reject(count.error);
+        count.onsuccess = () => resolve(count.result);
+      };
+    }));
+    assert.equal(records, 0);
+    await page.close();
+  });
+
+  await check("failed locale-state restoration removes private temporary data", async () => {
+    const page = await routeContext.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.setItem("catnamed-dog:paw:v1", JSON.stringify({ stopped: false, silent: false, hidden: true })));
+    await page.reload({ waitUntil: "networkidle" });
+    await page.evaluate(() => sessionStorage.setItem("catnamed-dog:atelier-navigation:v2", "missing-snapshot"));
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForFunction(() => document.activeElement?.id === "message");
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+    await page.close();
+  });
+
+  await check("invalid photos are rejected without opening external requests", async () => {
+    for (const route of atelierRoutes) {
+      const page = await routeContext.newPage();
+      const external = [];
+      page.on("request", (request) => {
+        if (!request.url().startsWith(baseUrl) && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) {
+          external.push(request.url());
+        }
+      });
+      await page.goto(baseUrl + route + "dress-your-pet/", { waitUntil: "networkidle" });
+      await page.locator("#petfile").setInputFiles({
+        name: "not-a-photo.jpg",
+        mimeType: "image/jpeg",
+        buffer: Buffer.from("not really an image"),
+      });
+      await page.waitForFunction(() => document.activeElement?.id === "message");
+      assert.equal(await page.locator("#petfile").getAttribute("aria-invalid"), "true", route);
+      assert.equal(await page.locator("#petfile").getAttribute("aria-describedby"), "message", route);
+      assert.ok((await page.locator("#message").textContent()).trim(), route);
+      assert.deepEqual(external, [], route);
+      await page.close();
+    }
+  });
+
+  await check("camera denial announces the error and focuses the recovery control", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, "mediaDevices", {
+        configurable: true,
+        value: { getUserMedia: async () => { throw new DOMException("Denied", "NotAllowedError"); } },
+      });
+    });
+    for (const route of atelierRoutes) {
+      const page = await context.newPage();
+      await page.goto(baseUrl + route + "dress-your-pet/", { waitUntil: "networkidle" });
+      await page.locator("#both").click();
+      await page.locator("#openCamera").click();
+      await page.waitForFunction(() => document.activeElement?.id === "message");
+      assert.ok((await page.locator("#message").textContent()).trim(), route);
+      await page.close();
+    }
+    await context.close();
+  });
+
+  await check("cutout editing has an equivalent keyboard workflow", async () => {
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    for (const route of atelierRoutes) {
+      const page = await routeContext.newPage();
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(baseUrl + route + "dress-your-pet/", { waitUntil: "networkidle" });
+      await page.locator("#petfile").setInputFiles({
+        name: "pet.png",
+        mimeType: "image/png",
+        buffer: Buffer.from(fixture.PNG, "base64"),
+      });
+      await page.locator("#eraseCut").waitFor({ state: "visible" });
+      await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+      assert.equal(await page.locator("#petfile").getAttribute("aria-invalid"), null, route);
+      await page.locator("#eraseCut").click();
+      await page.waitForFunction(() => document.activeElement?.id === "art");
+      assert.equal(await page.locator("#cutout-help").isVisible(), true, route);
+      await page.keyboard.press("ArrowDown");
+      const xLabel = await page.locator("#x").locator("xpath=ancestor::label/span").first().textContent();
+      const yLabel = await page.locator("#y").locator("xpath=ancestor::label/span").first().textContent();
+      assert.ok((await page.locator(".cutout-live").textContent()).includes(xLabel.trim()), route);
+      assert.ok((await page.locator(".cutout-live").textContent()).includes(yLabel.trim()), route);
+      const before = await page.locator("#art").evaluate((canvas) => canvas.toDataURL());
+      assert.equal(await page.locator("#art").getAttribute("role"), null, route);
+      assert.equal(await page.locator("#art").getAttribute("tabindex"), "0", route);
+      await page.keyboard.press("Shift+ArrowRight");
+      const after = await page.locator("#art").evaluate((canvas) => canvas.toDataURL());
+      assert.notEqual(after, before, route);
+      await page.keyboard.press("Control+Z");
+      assert.equal(await page.locator("#art").evaluate((canvas) => canvas.toDataURL()), before, route);
+      await page.keyboard.press("Enter");
+      assert.notEqual(await page.locator("#art").evaluate((canvas) => canvas.toDataURL()), before, route);
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("#art").getAttribute("role"), "img", route);
+      assert.equal(await page.evaluate(() => document.activeElement?.id), "eraseCut", route);
+      await page.close();
+    }
+  });
+
+  await check("canvas keyboard focus remains visible in forced colors", async () => {
+    const context = await browser.newContext({
+      forcedColors: "active",
+      viewport: { width: 320, height: 800 },
+    });
+    const page = await context.newPage();
+    await page.goto(baseUrl + "/dress-your-pet/", { waitUntil: "networkidle" });
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    await page.locator("#petfile").setInputFiles({
+      name: "pet.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(fixture.PNG, "base64"),
+    });
+    await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+    await page.locator("#eraseCut").click();
+    await page.keyboard.press("Tab");
+    await page.locator("#art").focus();
+    const focusStyle = await page.locator("#art").evaluate((canvas) => ({
+      outlineStyle: getComputedStyle(canvas).outlineStyle,
+      outlineWidth: getComputedStyle(canvas).outlineWidth,
+    }));
+    assert.notEqual(focusStyle.outlineStyle, "none");
+    assert.notEqual(focusStyle.outlineWidth, "0px");
+    await context.close();
+  });
+
+  await check("available secondary engines pass representative smoke tests", async () => {
+    for (const [name, engine] of [["Firefox", firefox], ["WebKit", webkit]]) {
+      let secondary;
+      try {
+        secondary = await engine.launch({ headless: true });
+      } catch (error) {
+        if (process.env.CI) throw error;
+        console.log(`SKIP ${name}: ${error.message.split("\n")[0]}`);
+        continue;
+      }
+      for (const route of ["/", "/ar/dress-your-pet/", "/ur/lyrics/"]) {
+        for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+          const context = await secondary.newContext({ viewport });
+          const page = await context.newPage();
+          const errors = [];
+          page.on("pageerror", (error) => errors.push(error.message));
+          const response = await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+          assert.equal(response.status(), 200, `${name} ${route}`);
+          assert.deepEqual(errors, [], `${name} ${route}`);
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+          assert.equal(overflow, false, `${name} ${route} ${viewport.width}px`);
+          await context.close();
+        }
+      }
+      await secondary.close();
+    }
+  });
+  await routeContext.close();
+} finally {
+  await browser.close();
+  await new Promise((resolveClose) => server.close(resolveClose));
+}
+
+if (failures) process.exitCode = 1;

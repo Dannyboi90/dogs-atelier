@@ -1,0 +1,197 @@
+import assert from "node:assert/strict";
+import { access, readFile, stat } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const root = new URL("../", import.meta.url);
+const rootPath = fileURLToPath(root);
+const locales = ["", "ar", "cs", "es", "fr", "hi", "it", "pt", "ru", "ur"];
+const pages = ["", "dress-your-pet", "lyrics"];
+const localeLanguage = {
+  "": "en-US",
+  ar: "ar-SA",
+  cs: "cs-CZ",
+  es: "es-ES",
+  fr: "fr-FR",
+  hi: "hi-IN",
+  it: "it-IT",
+  pt: "pt-BR",
+  ru: "ru-RU",
+  ur: "ur-PK",
+};
+
+function route(locale, page) {
+  return [locale, page].filter(Boolean).join("/");
+}
+
+test("all 30 published routes preserve their language and navigation contract", async () => {
+  for (const locale of locales) {
+    for (const page of pages) {
+      const path = route(locale, page);
+      const url = `https://studio.catnamed.dog/${path}${path ? "/" : ""}`;
+      const html = await readFile(new URL(`${path}${path ? "/" : ""}index.html`, root), "utf8");
+      const language = localeLanguage[locale];
+
+      assert.match(html, new RegExp(`<html lang="${language}"`));
+      assert.match(html, new RegExp(`<link rel="canonical" href="${url.replaceAll(".", "\\.")}">`));
+      assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 11, `${path || "root"} alternates`);
+      assert.match(html, /<main(?:\s|>)/);
+      assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/);
+      assert.match(html, /<meta name="referrer" content="no-referrer"/);
+      assert.match(html, /connect-src 'none'/);
+    }
+  }
+});
+
+test("all published routes have a localized meta description", async () => {
+  for (const locale of locales) {
+    for (const page of pages) {
+      const path = route(locale, page);
+      const html = await readFile(new URL(`${path}${path ? "/" : ""}index.html`, root), "utf8");
+      assert.match(html, /<meta name="description" content="[^"]{50,180}">/, path || "root");
+    }
+  }
+});
+
+test("all published routes have matching localized Open Graph metadata", async () => {
+  for (const locale of locales) {
+    for (const page of pages) {
+      const path = route(locale, page);
+      const html = await readFile(new URL(`${path}${path ? "/" : ""}index.html`, root), "utf8");
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+      assert.match(html, new RegExp(`<meta property="og:title" content="${title?.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
+      assert.ok(html.includes(`<meta property="og:description" content="${description}">`));
+      assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
+      assert.match(html, /<meta property="og:image" content="https:\/\/studio\.catnamed\.dog\/majlis\/dog\.webp">/);
+      assert.doesNotMatch(html, /hreflang="en"/);
+      if (!locale) assert.match(html, /<html lang="en-US"/);
+    }
+  }
+});
+
+test("Dress Your Pet has a unique localized title and description", async () => {
+  for (const locale of locales) {
+    const rootPage = await readFile(new URL(`${locale}${locale ? "/" : ""}index.html`, root), "utf8");
+    const dressPage = await readFile(new URL(`${locale}${locale ? "/" : ""}dress-your-pet/index.html`, root), "utf8");
+    assert.notEqual(rootPage.match(/<title>([^<]+)<\/title>/)?.[1], dressPage.match(/<title>([^<]+)<\/title>/)?.[1], locale || "English");
+    assert.notEqual(rootPage.match(/<meta name="description" content="([^"]+)">/)?.[1], dressPage.match(/<meta name="description" content="([^"]+)">/)?.[1], locale || "English");
+  }
+});
+
+test("the root crawler policy keeps every published route indexable", async () => {
+  const robots = await readFile(new URL("robots.txt", root), "utf8");
+  assert.equal(robots, "User-agent: *\nAllow: /\n");
+});
+
+test("the shared 404 route keeps every published locale", async () => {
+  const html = await readFile(new URL("404.html", root), "utf8");
+  const script = await readFile(new URL("404.js", root), "utf8");
+  assert.match(html, /<main id="main"[^>]*tabindex="-1"/);
+  assert.match(html, /class="cnd-skip"/);
+  assert.match(html, /name="robots" content="noindex"/);
+  for (const locale of locales) assert.match(script, new RegExp(`${locale || "en"}:\\{`));
+});
+
+test("all same-origin references resolve to published files", async () => {
+  for (const locale of locales) {
+    for (const page of pages) {
+      const path = route(locale, page);
+      const relative = `${path}${path ? "/" : ""}index.html`;
+      const html = await readFile(new URL(relative, root), "utf8");
+      const references = html.matchAll(/(?:href|src)="(\/[^"#?]*)/g);
+      for (const match of references) {
+        const pathPart = decodeURIComponent(match[1]);
+        let target = resolve(rootPath, pathPart.replace(/^\/+/, ""));
+        if ((await stat(target).catch(() => null))?.isDirectory()) target = resolve(target, "index.html");
+        await assert.doesNotReject(() => access(target), `${relative} -> ${match[1]}`);
+      }
+    }
+  }
+});
+
+test("all localized cutout contexts enable frequent pixel readback", async () => {
+  for (const locale of locales.filter((value) => value !== "ar")) {
+    const path = locale ? `${locale}/majlis/unified.js` : "majlis/unified.js";
+    const source = await readFile(new URL(path, root), "utf8");
+    const contexts = [...source.matchAll(/pet\.getContext\('2d'(?:,\{willReadFrequently:true\})?\)/g)];
+    assert.equal(contexts.length, 4, path);
+    assert.ok(contexts.every(([match]) => match.includes("willReadFrequently:true")), path);
+  }
+});
+
+test("locale navigation keeps photo state tab-local and deletes its snapshot", async () => {
+  const shared = await readFile(new URL("majlis/accessibility.js", root), "utf8");
+  assert.match(shared, /catnamed-dog:atelier-navigation:v2/);
+  assert.match(shared, /sessionStorage\.setItem/);
+  assert.match(shared, /sessionStorage\.removeItem/);
+  assert.match(shared, /indexedDB\.open/);
+  assert.match(shared, /store\.delete\(token\)/);
+  assert.doesNotMatch(shared, /fetch\(|XMLHttpRequest|sendBeacon/);
+  for (const locale of locales.filter((value) => value !== "ar")) {
+    const path = locale ? `${locale}/majlis/unified.js` : "majlis/unified.js";
+    const source = await readFile(new URL(path, root), "utf8");
+    assert.match(source, /window\.CoutureAtelierState=\{snapshot:snapshotAtelier,restore:restoreAtelier\}/, path);
+  }
+});
+
+test("every lyrics route has a localized skip link", async () => {
+  for (const locale of locales) {
+    const prefix = locale ? `${locale}/` : "";
+    const html = await readFile(new URL(`${prefix}lyrics/index.html`, root), "utf8");
+    assert.match(html, /<a class="cnd-skip" href="#main">[^<]+<\/a>/, `${prefix || "English"} lyrics`);
+    assert.match(html, /<main[^>]*id="main"[^>]*>/, `${prefix || "English"} lyrics main`);
+  }
+});
+
+test("atelier routes expose a current, localized canvas description", async () => {
+  for (const locale of locales) {
+    for (const page of ["", "dress-your-pet"]) {
+      const path = route(locale, page);
+      const html = await readFile(new URL(`${path}${path ? "/" : ""}index.html`, root), "utf8");
+      assert.match(html, /<canvas id="art"[^>]*role="img"[^>]*aria-labelledby="stageTitle"[^>]*aria-describedby="art-summary"[^>]*><\/canvas>/);
+      assert.match(html, /id="art-summary" hidden/);
+    }
+  }
+});
+
+test("localized Atelier routes avoid English first paint and expose fiction text", async () => {
+  for (const locale of locales) {
+    for (const page of ["", "dress-your-pet"]) {
+      const path = route(locale, page);
+      const html = await readFile(new URL(`${path}${path ? "/" : ""}index.html`, root), "utf8");
+      const dog = html.match(/<button id="dog"[^>]*>([^<]+)<\/button>/)?.[1];
+      const stage = html.match(/<h2 class="sectionhead" id="stageTitle">([^<]+)<\/h2>/)?.[1];
+      assert.equal(stage, dog, `${path || "root"} stage title`);
+      assert.match(html, /<p class="muted" id="fiction">[^<]{50,}/, `${path || "root"} fiction`);
+      if (locale) assert.doesNotMatch(html, /aria-label="Fitting preview"/, path);
+    }
+  }
+  for (const htmlPath of ["ar/index.html", "ar/dress-your-pet/index.html"]) {
+    const html = await readFile(new URL(htmlPath, root), "utf8");
+    assert.doesNotMatch(html, /The checkboxes show|Place on portrait|Pick a piece/);
+  }
+});
+
+test("Italian, Arabic, Hindi and Urdu copy corrections remain present", async () => {
+  for (const path of ["it/index.html", "it/dress-your-pet/index.html", "it/lyrics/index.html"]) {
+    assert.match(await readFile(new URL(path, root), "utf8"), />Inizio<\/a>/);
+  }
+  assert.match(await readFile(new URL("ar/lyrics/index.html", root), "utf8"), />الكلمات الإنجليزية<\/a>/);
+  assert.match(await readFile(new URL("ar/index.html", root), "utf8"), /جرّب سبانييل/);
+  assert.match(await readFile(new URL("hi/lyrics/index.html", root), "utf8"), /class="translation-note"/);
+  assert.match(await readFile(new URL("ur/lyrics/index.html", root), "utf8"), /class="translation-note"/);
+  assert.doesNotMatch(await readFile(new URL("es/lyrics/index.html", root), "utf8"), /Pequeñica/);
+  assert.doesNotMatch(await readFile(new URL("it/lyrics/index.html", root), "utf8"), /brillio/);
+  assert.match(await readFile(new URL("pt/index.html", root), "utf8"), /recorte seguro/);
+});
+
+test("Arabic visible wordmark text is included in its accessible name", async () => {
+  for (const page of ["", "dress-your-pet", "lyrics"]) {
+    const path = route("ar", page);
+    const html = await readFile(new URL(`${path}/index.html`, root), "utf8");
+    assert.doesNotMatch(html, /aria-label="رئيسية كات نيمد دوغ"/);
+  }
+});

@@ -1,0 +1,9 @@
+#art:focus-visible{outline:4px solid #a4792e;outline-offset:5px}
+#art[data-cutout-editing="true"]{touch-action:none}
+.cutout-cursor{position:absolute;border:3px solid #f8edd0;border-radius:50%;box-shadow:0 0 0 2px #172339;pointer-events:none;transform:translate(-50%,-50%);z-index:2}
+.cutout-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.cutout-help{color:var(--soft,#55617a);font-size:.85rem;line-height:1.4;margin:.5rem 0 0}
+@media (forced-colors: active){
+ #art:focus-visible{outline:4px solid CanvasText}
+ .cutout-cursor{border-color:Highlight;box-shadow:none}
+}

@@ -12,7 +12,9 @@ const copy={
   "Play",
   "Sound",
   "Hide",
-  "Show"
+  "Show",
+  "Dog purrs.",
+  "Daniel and Dog companion controls"
  ],
  "ar": [
   "يا هلا، أنا دانيال!",
@@ -25,7 +27,9 @@ const copy={
   "شغّل",
   "الصوت",
   "إخفاء",
-  "إظهار"
+  "إظهار",
+  "دوغ تخرخر.",
+  "أزرار دانيال ودوغ"
  ],
  "es": [
   "¡Hola, soy Daniel!",
@@ -38,7 +42,9 @@ const copy={
   "Reproducir",
   "Sonido",
   "Ocultar",
-  "Mostrar"
+  "Mostrar",
+  "Dog ronronea.",
+  "Controles de Daniel y Dog"
  ],
  "fr": [
   "Bonjour, moi c’est Daniel !",
@@ -51,7 +57,9 @@ const copy={
   "Lecture",
   "Son",
   "Masquer",
-  "Afficher"
+  "Afficher",
+  "Dog ronronne.",
+  "Commandes de Daniel et Dog"
  ],
  "it": [
   "Ciao, sono Daniel!",
@@ -64,7 +72,9 @@ const copy={
   "Avvia",
   "Audio",
   "Nascondi",
-  "Mostra"
+  "Mostra",
+  "Dog fa le fusa.",
+  "Comandi di Daniel e Dog"
  ],
  "cs": [
   "Ahoj, já jsem Daniel!",
@@ -77,7 +87,9 @@ const copy={
   "Spustit",
   "Zvuk",
   "Skrýt",
-  "Zobrazit"
+  "Zobrazit",
+  "Dog přede.",
+  "Ovládání Daniela a Dog"
  ],
  "hi": [
   "नमस्ते, मैं डैनियल हूँ!",
@@ -90,7 +102,9 @@ const copy={
   "चलाएँ",
   "आवाज़",
   "छिपाएँ",
-  "दिखाएँ"
+  "दिखाएँ",
+  "डॉग घुरघुराती है।",
+  "डैनियल और डॉग के नियंत्रण"
  ],
  "ur": [
   "آداب، میں ڈینیئل ہوں!",
@@ -103,7 +117,9 @@ const copy={
   "چلائیں",
   "آواز",
   "چھپائیں",
-  "دکھائیں"
+  "دکھائیں",
+  "ڈاگ گھروار کرتی ہے۔",
+  "ڈینیئل اور ڈاگ کے کنٹرول"
  ],
  "ru": [
   "Привет, я Даниэль!",
@@ -116,7 +132,9 @@ const copy={
   "Пуск",
   "Звук",
   "Скрыть",
-  "Показать"
+  "Показать",
+  "Дог мурлычет.",
+  "Управление Даниэлем и Дог"
  ],
  "pt": [
   "Oi, eu sou o Daniel!",
@@ -129,7 +147,9 @@ const copy={
   "Reproduzir",
   "Som",
   "Ocultar",
-  "Mostrar"
+  "Mostrar",
+  "A Dog ronrona.",
+  "Controles de Daniel e Dog"
  ]
 };
 // Native navigation works without scripting. Keep the disclosure on screen.
@@ -149,17 +169,44 @@ const lang=()=>document.documentElement.lang.split('-')[0], languages=Object.key
 let w=copy[lang()]||copy.en, next=languages.indexOf(lang());
 const stage=document.createElement('div'), dialog=document.createElement('dialog');
 stage.id='paw-stage'; dialog.id='paw-error';
-stage.innerHTML='<canvas class="prop" width="50" height="45"></canvas><button class="actor" id="paw-dan"><canvas width="42" height="48"></canvas></button><button class="actor" id="paw-dog"><canvas width="40" height="32"></canvas></button><div class="talk" role="status" hidden></div><div class="gear"><div class="tools" hidden><button id="paw-pause"></button><button id="paw-sound">♫</button><button id="paw-hide"></button></div><button id="paw-menu" aria-expanded="false">•••</button></div>';
+stage.innerHTML='<canvas class="prop" width="50" height="45"></canvas><button class="actor" id="paw-dan"><canvas width="42" height="48"></canvas></button><button class="actor" id="paw-dog"><canvas width="40" height="32"></canvas></button><div class="talk" aria-hidden="true" hidden></div><div class="paw-live" role="status" aria-live="polite" aria-atomic="true"></div><div class="gear"><div class="tools" hidden><button id="paw-pause"></button><button id="paw-sound">♫</button><button id="paw-hide"></button></div><button id="paw-menu" aria-expanded="false">•••</button></div>';
 dialog.innerHTML='<canvas aria-hidden="true"></canvas><section hidden class="screen"><strong dir="ltr">:3</strong><p id="paw-why"></p><p></p><small dir="ltr">DOG_OS · TOO_MANY_PETS</small><button></button></section>';
 dialog.setAttribute('aria-labelledby','paw-why');
+dialog.tabIndex=-1;
 document.body.append(stage,dialog);
-const $=s=>stage.querySelector(s), dan=$('#paw-dan'), dog=$('#paw-dog'), talk=$('.talk'), prop=$('.prop'), tools=$('.tools'), toggle=$('#paw-menu'), pause=$('#paw-pause'), mute=$('#paw-sound'), hide=$('#paw-hide'), screen=dialog.querySelector('section'), ok=dialog.querySelector('button');
+const $=s=>stage.querySelector(s), dan=$('#paw-dan'), dog=$('#paw-dog'), talk=$('.talk'), live=$('.paw-live'), prop=$('.prop'), tools=$('.tools'), gear=$('.gear'), toggle=$('#paw-menu'), pause=$('#paw-pause'), mute=$('#paw-sound'), hide=$('#paw-hide'), screen=dialog.querySelector('section'), ok=dialog.querySelector('button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let stopped=reduced.matches, silent=false, hidden=false, tick=0, freeze=0, greet=0, dx=0,cx=0, scale=2, last=0;
+const preferenceKey='catnamed-dog:paw:v1';
+function readPreferences(){
+ try{
+  const value=JSON.parse(localStorage.getItem(preferenceKey)||'{}');
+  return {stopped:value.stopped===true,silent:value.silent===true,hidden:value.hidden===true};
+ }catch(error){console.warn('Companion preferences could not be read.',error);return {}}
+}
+const saved=readPreferences();
+let userPaused=saved.stopped===true,sessionMotionOverride=false,stopped=userPaused||(reduced.matches&&!sessionMotionOverride),silent=saved.silent===true,hidden=saved.hidden===true,tick=0,freeze=0,greet=0,dx=0,cx=0,scale=2,last=0,loop=0;
+function savePreferences(){
+ try{localStorage.setItem(preferenceKey,JSON.stringify({stopped:userPaused,silent,hidden}))}
+ catch(error){console.warn('Companion preferences could not be saved.',error)}
+}
+function updateLoop(){
+ if(document.hidden||hidden||stopped||dialog.open){
+  if(loop){cancelAnimationFrame(loop);loop=0}
+  return;
+ }
+ if(loop)return;
+ last=performance.now();
+ loop=requestAnimationFrame(runFrame);
+}
+function runFrame(now){
+ if(document.hidden||hidden||stopped||dialog.open){loop=0;return}
+ if(now-last>=66)frame(now);
+ loop=requestAnimationFrame(runFrame);
+}
 const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
 function controls(){
  w=copy[lang()]||copy.en;
- label(dan,w[4]);label(dog,w[5]);label(toggle,'Daniel + Dog');
+ label(dan,w[4]);label(dog,w[5]);label(toggle,w[12]);
  label(pause,w[stopped?7:6]);pause.textContent=stopped?'▶':'Ⅱ';
  label(hide,w[hidden?10:9]);hide.textContent=hidden?'+':'−';
  label(mute,w[8]);mute.textContent=silent?'×♪':'♫';mute.setAttribute('aria-pressed',String(!silent));
@@ -167,17 +214,21 @@ function controls(){
 }
 controls();
 new MutationObserver(()=>{next=languages.indexOf(lang());controls()}).observe(document.documentElement,{attributeFilter:['lang']});
-toggle.onclick=()=>{tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden))};
+toggle.onclick=()=>{tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)pause.focus();else placeGear(true);scheduleDockCheck()};
 document.addEventListener('pointerdown',e=>{if(!tools.hidden&&!$('.gear').contains(e.target))toggle.click()});
 stage.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle.click();toggle.focus()}});
-pause.onclick=()=>{stopped=!stopped;controls()};
-reduced.onchange=()=>{stopped=reduced.matches;controls()};
+pause.onclick=()=>{
+ if(stopped){userPaused=false;if(reduced.matches)sessionMotionOverride=true}
+ else{userPaused=true;sessionMotionOverride=false}
+ stopped=userPaused||(reduced.matches&&!sessionMotionOverride);savePreferences();controls();updateLoop();
+};
+reduced.onchange=()=>{sessionMotionOverride=false;stopped=userPaused||(reduced.matches&&!sessionMotionOverride);controls();updateLoop()};
 hide.onclick=()=>{
  hidden=!hidden;
  for(const item of [dan,dog,prop])item.hidden=hidden;
- talk.hidden=true;toggle.click();toggle.focus();controls();
+ talk.hidden=true;toggle.click();toggle.focus();savePreferences();controls();updateLoop();
 };
-mute.onclick=()=>{silent=!silent;if(silent&&audio)audio.suspend();controls()};
+mute.onclick=()=>{silent=!silent;if(silent&&audio)audio.suspend();savePreferences();controls()};
 let audio,previous;
 function voice(angry){
  if(silent)return;
@@ -302,12 +353,13 @@ const scenes=['play','chase','return','treat','brush','bound','follow','water','
 const mix=(x,y,t)=>x+(y-x)*Math.min(1,Math.max(0,t));
 let petUntil=0;
 function draw(time){
- scale=Math.min(2,Math.max(1.45,innerWidth/240));
+ scale=Math.min(2,Math.max(innerWidth<540?1.2:1.45,innerWidth/320));
  const a=44,b=Math.max(164,innerWidth-90),mid=(a+b)/2;
  const scene=scenes[Math.floor(tick/5)%scenes.length],u=tick%5;
  const run=['chase','return','bound','follow'].includes(scene);
  const gap=scale*48;
  let x=mid-gap/2,y=mid+gap/2,df=1,cf=-1,jump=0;
+ if(innerWidth<540){x=a;y=b}
  if(run){
   const out=scene==='chase'||scene==='bound',fast=scene==='bound',left=scene==='return';
   const start=out?mix(mid-gap/2,a,u<1?u:1):b-gap, end=out?b-gap:mid-gap/2;
@@ -328,36 +380,107 @@ function draw(time){
  setCanvas(prop,mid+scale*4,1);supplies(scene,u);
 }
 let drawn=false;
-addEventListener("resize",()=>drawn=false);
+let dockFrame=0;
+function overlaps(a,b){
+ return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+}
+function syncCompactDock(){
+ dockFrame=0;
+ stage.classList.remove('paw-compact');
+ if(hidden||stage.classList.contains('paw-focus-safe')){placeGear();return}
+ placeGear();
+ const actors=[dan,dog,prop,gear].map(element=>element.getBoundingClientRect());
+ const covered=[...document.querySelectorAll('button,input,select,summary,a')].some(element=>{
+  if(stage.contains(element)||element.hidden||element.getClientRects().length===0)return false;
+  const rect=element.getBoundingClientRect();
+  return rect.bottom>innerHeight-130&&rect.top<innerHeight&&actors.some(actor=>overlaps(actor,rect));
+ });
+ stage.classList.toggle('paw-compact',covered);
+}
+function scheduleDockCheck(){if(!dockFrame)dockFrame=requestAnimationFrame(syncCompactDock)}
+function placeGear(force=false){
+ if(!force&&stage.contains(document.activeElement)&&tools.hidden)return;
+ const focused=document.activeElement;
+ const blockers=[...document.querySelectorAll('button,input,select,summary,a')].flatMap(element=>{
+  if(stage.contains(element)||element.hidden||element.getClientRects().length===0)return [];
+  const rect=element.getBoundingClientRect();
+  return rect.bottom>0&&rect.top<innerHeight?[{left:rect.left-6,right:rect.right+6,top:rect.top-6,bottom:rect.bottom+6}]:[];
+ });
+ if(focused instanceof HTMLElement&&focused!==document.body&&focused!==document.documentElement&&!stage.contains(focused)&&focused.getClientRects().length){
+  const rect=focused.getBoundingClientRect();
+  blockers.push({left:rect.left-6,right:rect.right+6,top:rect.top-6,bottom:rect.bottom+6});
+ }
+ const dockWidth=tools.hidden?46:190,gearWidth=46,gearHeight=46;
+ const xs=tools.hidden?[6,(innerWidth-gearWidth)/2,innerWidth-gearWidth-6]:[dockWidth-gearWidth+6,(innerWidth-gearWidth)/2,innerWidth-gearWidth-6];
+ const ys=[6,(innerHeight-gearHeight)/2,innerHeight-gearHeight-6];
+ const candidates=[];
+ for(const x of xs)for(const y of ys)candidates.push([x,y]);
+ for(let y=6;y<innerHeight-gearHeight;y+=24)for(const x of xs)candidates.push([x,y]);
+ for(const [x,y] of candidates){
+  gear.style.position='fixed';gear.style.left=x+'px';gear.style.top=y+'px';gear.style.right='auto';gear.style.bottom='auto';
+  const boxes=[gear,...(tools.hidden?[]:[tools])].map(element=>element.getBoundingClientRect());
+  if(boxes.every(box=>box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight)&&boxes.every(box=>blockers.every(blocked=>!overlaps(box,blocked))))return;
+ }
+ if(!tools.hidden){tools.hidden=true;toggle.setAttribute('aria-expanded','false');if(stage.contains(document.activeElement))toggle.focus();placeGear(true);return}
+ gear.style.position='fixed';gear.style.right='6px';gear.style.left='auto';gear.style.top='auto';gear.style.bottom='5px';
+}
+addEventListener("resize",()=>{drawn=false;draw(performance.now());placeGear(true);scheduleDockCheck()});
+addEventListener("scroll",()=>{placeGear(true);scheduleDockCheck()},{passive:true});
 function frame(now){
  if(document.hidden||hidden||dialog.open){last=now;return}
  if(!stopped&&now>freeze&&!stage.querySelector('.actor:focus-visible'))tick+=Math.min(.09,(now-last)/1000);
  last=now;
  if(!stopped||!drawn||now<Math.max(greet,petUntil)+130)draw(now);
  drawn=true;
+ scheduleDockCheck();
 }
 draw(0);
-setInterval(()=>frame(performance.now()),66);
+document.addEventListener('focusin',()=>{
+ const focused=document.activeElement;
+ stage.classList.toggle('paw-focus-safe',focused instanceof HTMLElement&&focused.matches(':focus-visible')&&!stage.contains(focused));
+ placeGear();
+ scheduleDockCheck();
+});
+document.addEventListener('focusout',event=>{
+ if(stage.contains(event.relatedTarget))return;
+ queueMicrotask(()=>{
+ const focused=document.activeElement;
+ stage.classList.toggle('paw-focus-safe',focused instanceof HTMLElement&&focused.matches(':focus-visible')&&!stage.contains(focused));
+ if(!stage.contains(focused)){tools.hidden=true;toggle.setAttribute('aria-expanded','false');placeGear()}
+ scheduleDockCheck();
+ })
+});
+document.addEventListener('visibilitychange',updateLoop);
+for(const item of [dan,dog,prop])item.hidden=hidden;
+updateLoop();
+scheduleDockCheck();
 for(const el of [dog,dan]){
  el.onpointerenter=()=>{freeze=performance.now()+950};
  el.onpointerdown=()=>{freeze=performance.now()+1200};
 }
 let greetingTimer;
+function announce(message,language=lang(),delay=2300){
+ talk.lang=language;talk.dir='auto';talk.hidden=false;talk.textContent=message;
+ live.lang=language;live.textContent='';
+ queueMicrotask(()=>{live.textContent=message});
+ talk.style.left=Math.max(6,Math.min(innerWidth-talk.offsetWidth-6,dx-talk.offsetWidth/2))+'px';
+ clearTimeout(greetingTimer);greetingTimer=setTimeout(()=>talk.hidden=true,delay);
+}
 dan.onclick=()=>{
  const l=languages[next];next=(next+1)%languages.length;
  greet=freeze=performance.now()+1800;
- talk.lang=l;talk.dir='auto';talk.hidden=false;talk.textContent=copy[l][0];
- talk.style.left=Math.max(6,Math.min(innerWidth-talk.offsetWidth-6,dx-talk.offsetWidth/2))+'px';
- clearTimeout(greetingTimer);greetingTimer=setTimeout(()=>talk.hidden=true,2300);
+ announce(copy[l][0],l);
 };
 const patience=()=>6+Math.floor(Math.random()*9);
 let left=patience(),lastPet=0,sequence=0;
+let lastPurrAnnouncement=-Infinity;
 dog.onclick=()=>{
  const now=performance.now();
  if(now-lastPet>14000)left=patience();
  lastPet=now;petUntil=freeze=now+1250;
  if(--left===0){voice(true);swat();return}
  voice(false);
+ if(now-lastPurrAnnouncement>2500){lastPurrAnnouncement=now;announce(w[11])}
  for(let i=-1;i<=1;i++){
   const h=document.createElement('span');h.className='hearts';h.setAttribute('aria-hidden','true');
   h.textContent='♥';h.style.left=(cx+12*i-10)+'px';stage.append(h);
@@ -369,6 +492,8 @@ function swat(){
  talk.hidden=true;const id=++sequence;
  const cv=dialog.querySelector('canvas');
  screen.hidden=true;dialog.showModal();
+ dialog.focus({preventScroll:true});
+ updateLoop();
  const start=performance.now();
  const cracks=Array.from({length:15},(_,i)=>[Math.PI*2*(i+Math.random()*.55)/15,Math.random()]);
  function attack(now){
@@ -408,5 +533,6 @@ function swat(){
 }
 ok.onclick=()=>dialog.close();
 dialog.onclose=()=>{sequence++;left=patience();lastPet=0;screen.hidden=true;dog.focus({preventScroll:true});freeze=performance.now()+1200};
+dialog.addEventListener('close',updateLoop);
 
 })();

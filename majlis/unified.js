@@ -103,14 +103,14 @@ function cutTools(){for(const id of ['autoCut','eraseCut','restoreCut'])$(id).di
 function setCut(v){crop=v;down=null;$('cutbar').hidden=!v;if(v){pinMode=false;$('pin').setAttribute('aria-pressed','false')}art.dataset.pin=String(!!v||pinMode);$('eraseCut').setAttribute('aria-pressed',String(v==='erase'));$('restoreCut').setAttribute('aria-pressed',String(v==='restore'));cutTools();}
 const oldChoose=choose;
 choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}oldChoose(k);cutTools();};
-$('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d').drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.');}finally{e.target.value=''}};
+$('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.');}finally{e.target.value=''}};
 function cutBox(){return frame(pet,42,100,1116,1300)}
 function renderCut(){
  if(!pet)return;g.fillStyle='#e7ddcb';g.fillRect(0,0,W,H);g.fillStyle='#d1c3af';for(let y=0;y<H;y+=50)for(let x=0;x<W;x+=50)if((x/50+y/50)%2===0)g.fillRect(x,y,50,50);
  g.drawImage(pet,...cutBox());lettering(t('CUTOUT STUDIO','ركن القصّ'),600,65,'700 30px system-ui','#141f35',900);$('download').disabled=true;
 }
-function saveCut(){undo.push(pet.getContext('2d').getImageData(0,0,pet.width,pet.height));if(undo.length>5)undo.shift();cutTools();}
-$('undoCut').onclick=()=>{const a=undo.pop();if(a&&pet)pet.getContext('2d').putImageData(a,0,0);cutTools();refresh()};
+function saveCut(){undo.push(pet.getContext('2d',{willReadFrequently:true}).getImageData(0,0,pet.width,pet.height));if(undo.length>5)undo.shift();cutTools();}
+$('undoCut').onclick=()=>{const a=undo.pop();if(a&&pet)pet.getContext('2d',{willReadFrequently:true}).putImageData(a,0,0);cutTools();refresh()};
 for(const [k,id] of [['erase','eraseCut'],['restore','restoreCut']])$(id).onclick=()=>{setCut(crop===k?null:k);refresh()};
 $('doneCut').onclick=()=>{setCut(null);refresh();$('eraseCut').focus()};
 function drawBrush(a,b){
@@ -124,7 +124,7 @@ art.addEventListener('pointerdown',e=>{if(!crop||!pet||down)return;e.preventDefa
 art.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||!crop)return;const pt=localPoint(e);drawBrush(down.p,pt);down.p=pt;refresh()});
 for(const evt of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(evt,()=>down=null);
 $('autoCut').onclick=()=>{
- if(!pet)return;const w=pet.width,h=pet.height,k=pet.getContext('2d'),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+ if(!pet)return;const w=pet.width,h=pet.height,k=pet.getContext('2d',{willReadFrequently:true}),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
  const corners=[0,w-1,w*(h-1),w*h-1].map(i=>[b[4*i],b[4*i+1],b[4*i+2]]);
  const dist=(a,c)=>a.reduce((n,x,j)=>n+(x-c[j])**2,0),ref=corners.find(a=>corners.filter(c=>dist(a,c)<1700).length>=3);
  if(!ref){tell('That backdrop is too varied. Use Erase or Restore.','الخلفية ألوانها كثيرة. جرّب المسح أو الترجيع.');return;}
@@ -137,4 +137,19 @@ $('autoCut').onclick=()=>{
  saveCut();k.putImageData(im,0,0);tell('Cutout applied. Use Restore to bring back any details.','تمّ القص. استخدم الترجيع لو نقص شي.');refresh();
 };
 const initial=location.pathname.startsWith('/ar/')?'ar':'en';
+function pixelState(source){return source?source.getContext('2d',{willReadFrequently:true}).getImageData(0,0,source.width,source.height):null}
+function pixelRestore(pixels){if(!pixels)return null;const out=blank(pixels.width,pixels.height);out.getContext('2d',{willReadFrequently:true}).putImageData(pixels,0,0);return out}
+async function snapshotAtelier(){
+ return {mode,classic,currentPerfume,classicChoice:structuredClone(classicChoice),includeGuest,boothStarted,crop,guestKind,
+  fitDog:structuredClone(fitDog),fitGuest:structuredClone(fitGuest),pose:structuredClone(pose),brush:$('brush').value,
+  name:$('name').value,petName:$('petName').value,pet:pixelState(pet),originalPet:pixelState(originalPet),self:pixelState(self),undo:undo.map(pixels=>structuredClone(pixels))};
+}
+async function restoreAtelier(state){
+ Object.assign(fitDog,state.fitDog);Object.assign(fitGuest,state.fitGuest);for(const key of Object.keys(pose))Object.assign(pose[key],state.pose[key]);
+ classic=!!state.classic;currentPerfume=state.currentPerfume||'';Object.assign(classicChoice,state.classicChoice);includeGuest=!!state.includeGuest;boothStarted=!!state.boothStarted;guestKind=state.guestKind||'spaniel';
+ pet=pixelRestore(state.pet);originalPet=pixelRestore(state.originalPet);self=pixelRestore(state.self);undo=(state.undo||[]).map(pixels=>structuredClone(pixels));
+ $('name').value=state.name||'';$('petName').value=state.petName||'';$('brush').value=state.brush||'32';
+ showMode(state.mode||'dog');setCut(state.crop||null);needLegacy();legacyControls();controls();cutTools();refresh();
+}
+window.CoutureAtelierState={snapshot:snapshotAtelier,restore:restoreAtelier};
 showMode(location.pathname.includes('dress-your-pet')?'guest':'dog');localize(initial,false);
