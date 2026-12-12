@@ -50,6 +50,7 @@ for(const [i,file] of ['majlis/atelier-catalog/spaniel-front.webp','majlis/spani
  await page.waitForFunction(()=>guestKind==='upload'&&document.querySelector('#petfile').value==='');
  console.log('CHECK estimate',file,await page.evaluate(()=>JSON.stringify(fitGuest.landmarks)));
  await inspect('U'+i);
+ assert(await page.evaluate(()=>!!fitGuest.landmarks));
 }
 const before=await page.evaluate(()=>JSON.stringify(fitDog));
 await page.locator('#measure').click();
@@ -69,23 +70,42 @@ assert(await page.evaluate(()=>includeGuest));await inspect('J');await exportChe
 console.log('CHECK guided and independent outfits');
 await page.setViewportSize({width:1280,height:1000});
 const total=await page.evaluate(()=>{
+ const probe=blank(120,150),q=probe.getContext('2d',{willReadFrequently:true});
+ const sample=()=>{q.drawImage(art,0,0,120,150);return q.getImageData(0,0,120,150).data};
  let checked=0;
  for(const subject of ['upload','dog','spaniel','cat']){
   showMode(subject==='dog'?'dog':'guest');if(subject==='cat'||subject==='spaniel')choose(subject);
   const f=current();
   for(const angle of ['front','left','right']){
    f.angle=angle;
+   for(const k of types)f.on[k]=false;
+   refresh();const reference=sample();
    for(const k of types)for(let i=0;i<35;i++){
+    f.on[k]=true;
     f.selected[k]=i;fitOne(f,k);
     const pic=piece(k,f),[x,y,w,r]=f.fit[k];
     if(!pic.width||!pic.height||![x,y,w,r].every(Number.isFinite)||x<0||x>100||y<0||y>100||w<4||w>120)throw Error([subject,k,i,angle,x,y,w,r]);
-    checked++;
+    refresh();const pixels=sample();
+    if(!pixels.some((v,j)=>Math.abs(v-reference[j])>=2))throw Error('Invisible '+[subject,angle,k,i]);
+    f.on[k]=false;checked++;
    }
   }
  }
  return checked;
 });
 assert.equal(total,1680);console.log('CHECK placements',total);
+await open('/ar/dress-your-pet/');
+await page.locator('#petfile').setInputFiles('majlis/atelier-catalog/spaniel-front.webp');
+await page.waitForFunction(()=>guestKind==='upload');
+await page.locator('#autoCut').click();
+await page.locator('#undoCut').click();
+await page.locator('#measure').click();
+await page.keyboard.press('Escape');
+assert(await page.evaluate(()=>marks===null&&!crop));
+await page.locator('#both').click();await page.locator('#sampleSelf').click();
+await exportCheck('Arabic pair');
+await page.evaluate(()=>{const photo=blank(120,160);if(estimatePet(photo))throw Error('Empty photo estimate')});
+console.log('CHECK Arabic upload, cutout, undo, cancel, fallback');
 await open('/');
 await sheet('A','cape','front','dog',0,35,7);
 await sheet('B','cape','left','spaniel',0,35,7);

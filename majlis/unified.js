@@ -102,7 +102,7 @@ for(const k of ['name','petName'])$(k).oninput=()=>refresh();
 function cutTools(){for(const id of ['autoCut','eraseCut','restoreCut'])$(id).disabled=!originalPet||guestKind!=='upload';$('undoCut').disabled=!undo.length||guestKind!=='upload';}
 function setCut(v){if(v&&marks){marks=null;guideText()}crop=v;down=null;$('cutbar').hidden=!v;if(v){pinMode=false;$('pin').setAttribute('aria-pressed','false')}art.dataset.pin=String(!!v||pinMode);$('eraseCut').setAttribute('aria-pressed',String(v==='erase'));$('restoreCut').setAttribute('aria-pressed',String(v==='restore'));cutTools();}
 const oldChoose=choose;
-choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}marks=null;setCut(null);oldChoose(k);cutTools();guideText();};
+choose=function(k){if(k!=='upload'){originalPet=null;undo=[];setCut(null)}marks=null;setCut(null);pinMode=false;art.dataset.pin="false";$("pin").setAttribute("aria-pressed","false");oldChoose(k);cutTools();guideText();};
 $('petfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tick=++uploadMode;try{const im=await photo(f);if(tick!==uploadMode)return;originalPet=im;pet=blank(im.width,im.height);pet.getContext('2d').drawImage(im,0,0);undo=[];choose('upload');tell('Pet photo ready. Dress it or tidy the background.','صورة أليفك جاهزة. كشّخه أو رتّب الخلفية.');}catch{if(tick===uploadMode)tell('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.');}finally{e.target.value=''}};
 function cutBox(){return frame(pet,42,100,1116,1300)}
 function renderCut(){
@@ -124,7 +124,7 @@ art.addEventListener('pointerdown',e=>{if(!crop||!pet||down)return;e.preventDefa
 art.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||!crop)return;const pt=localPoint(e);drawBrush(down.p,pt);down.p=pt;refresh()});
 for(const evt of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(evt,()=>down=null);
 $('autoCut').onclick=()=>{
- if(!pet)return;const w=pet.width,h=pet.height,k=pet.getContext('2d'),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+ if(!pet)return;if(marks){marks=null;guideText();setCut(null);refresh()}const w=pet.width,h=pet.height,k=pet.getContext('2d'),im=k.getImageData(0,0,w,h),b=im.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
  const corners=[0,w-1,w*(h-1),w*h-1].map(i=>[b[4*i],b[4*i+1],b[4*i+2]]);
  const dist=(a,c)=>a.reduce((n,x,j)=>n+(x-c[j])**2,0),ref=corners.find(a=>corners.filter(c=>dist(a,c)<1700).length>=3);
  if(!ref){tell('That backdrop is too varied. Use Erase or Restore.','الخلفية ألوانها كثيرة. جرّب المسح أو الترجيع.');return;}
@@ -153,7 +153,7 @@ function guideText(){
  if(marks)promptLine.textContent=(marks.length+1)+'/5 · '+t('Tap the portrait · ','اضغط على الصورة · ')+t(...guideLabels[marks.length]);
 }
 function refitGuest(points,manual=false){
- marks=null;fitGuest.landmarks=points;fitGuest.guided=manual;
+ marks=null;if(!manual)fitGuest.angle=points?.angle||"front";fitGuest.landmarks=points;fitGuest.guided=manual;
  for(const k of types)fitOne(fitGuest,k);
  art.dataset.pin='false';guideText();controls();refresh();
 }

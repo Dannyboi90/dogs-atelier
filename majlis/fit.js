@@ -202,8 +202,8 @@ function overlap(im,b,f,p,kind){
   const m=q.createRadialGradient(1,1,.6,1,1,1);m.addColorStop(0,'#fff');m.addColorStop(1,'#fff0');
   q.fillStyle=m;q.fillRect(0,0,2,2);g.drawImage(c,x+ox,y+oy);
  }
- const scale=p.pearls[2]/45;
- fur(p.kohl[0],p.pearls[1]-13*scale,23*scale,10*scale);
+ const scale=kind==='upload'?limit(p.kohl[2]/32,.3,1.6):p.pearls[2]/45;
+ const ry=kind==='upload'?scale*15*im.width/im.height:10*scale;fur(p.kohl[0],p.pearls[1]-1.32*ry,23*scale,ry);
  if(kind==='spaniel'){
   if(side){fur(flip?36:64,43,18,20);fur(flip?78:22,45,8,14)}
   else{fur(24,44,14,19);fur(76,44,14,19)}
@@ -278,19 +278,42 @@ function estimatePet(photo){
  if(best<155)return null;
  const [a,b]=pair,dx=b.x-a.x,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
  const pt=(x,y)=>[100*x/w,100*y/h];
- const y=Math.min(h-1,Math.round(my+dx*1.55));
- let lo=Math.max(0,Math.round(mx-2*dx)),hi=Math.min(w-1,Math.round(mx+2*dx));
- const visible=x=>d[(y*w+x)*4+3]>90;
+ // Estimate the torso from transparency or a consistent border. Do not
+ // interpret a busy background as a reliable silhouette.
+ const y=Math.min(h-1,Math.round(my+dx*1.72));
+ const avg=(x,row)=>Array.from(d.slice(4*(row*w+x),4*(row*w+x)+3));
+ const ref=avg(0,0),delta=(x,row)=>avg(x,row).reduce((t,c,j)=>t+(c-ref[j])**2,0);
+ const plain=delta(w-1,0)<1100&&delta(0,y)<1500&&delta(w-1,y)<1500;
+ const transparent=d[3]<64&&d[(w-1)*4+3]<64;
+ const visible=x=>d[(y*w+x)*4+3]>90&&(transparent||!plain||delta(x,y)>1600);
+ let lo=0,hi=w-1;
  while(lo<hi&&!visible(lo))lo++;
  while(hi>lo&&!visible(hi))hi--;
- return measurePet(pt(a.x,a.y),pt(b.x,b.y),pt(mx,my+dx*1.04),pt(lo,y),pt(hi,y),ratio);
+ const contour=(plain||transparent)&&hi-lo>=dx*2&&hi-lo<=dx*5.8&&lo<a.x&&hi>b.x;
+ if(!contour){lo=Math.max(0,mx-2*dx);hi=Math.min(w-1,mx+2*dx)}
+ const middle=(lo+hi)/2,offset=(middle-mx)/dx;
+ const side=contour&&Math.abs(offset)>.39;
+ const chinY=my+dx*(side?1.49:1.22);
+ if(chinY>=h*.9)return null;
+ const result=measurePet(pt(a.x,a.y),pt(b.x,b.y),pt(mx,chinY),pt(lo,y),pt(hi,y),ratio);
+ if(!result)return null;
+ result.kohl[1]+=Math.min(1.4,dx*7/h);
+ result.tiara[1]=limit(result.kohl[1]-.98*dx*100/h,5,85);
+ if(side){
+  result.angle=offset>0?'left':'right';
+  result.tiara[0]+=(middle-mx)*64/w;
+  result.tiara[1]+=2;
+  result.pearls[3]=offset>0?8:-8;
+  result.cape[0]=result.pearls[0];
+ }
+ return result;
 }
 
 function presetFor(f,kind){if(kind==="upload"&&f.landmarks)return structuredClone(f.landmarks);const a=f.angle,side=a!=='front';const b=kind==='upload'?presets.upload:kind==='cat'?(side?presets.catSide:presets.cat):side?presets.spaniel:presets.spanielFront;
  const out=structuredClone(b);if(a==='right'){for(const k of types){out[k][0]=100-out[k][0];out[k][3]=-out[k][3]}}return out}
 function fitOne(f,k){const kind=f===fitDog?'cat':guestKind,p=presetFor(f,kind), ix=f.selected[k], v=[...p[k]], entry=catalog[k][ix];v[2]=Math.round(v[2]*catalogSizes[k][ix]);if(k==='cape'&&assets.catalog)dress(f,kind,p,v,ix);
  if(k==='tiara'&&entry[4]==='neck'){v[0]=p.pearls[0];v[1]=p.pearls[1]+6;v[2]=p.pearls[2]*.57;v[3]=p.pearls[3]*.60}
- if(k==='tiara'&&[3,4,7].includes(ix)){v[2]*=ix===7?.68:.57;v[1]-=2}if(k==='tiara'&&entry[4]==='clip'){
+ if(k==='tiara'&&[3,4,7].includes(ix)){v[2]*=ix===7?.88:.57;v[1]-=2}if(k==='tiara'&&entry[4]==='clip'){
    const d=f.angle==='left'?-1:1;
    v[0]+=d*(f.angle==='front'?16:9);v[1]+=3;v[3]+=d*12;
  }
@@ -341,7 +364,7 @@ $('angle').onchange=e=>{const f=current();f.angle=e.target.value;for(const k of 
 $('reset').onclick=()=>{fitOne(current(),$('pick').value);controls();refresh()};
 $('pin').onclick=()=>{pinMode=!pinMode;art.dataset.pin=String(pinMode);$('pin').setAttribute('aria-pressed',String(pinMode))};
 art.onclick=e=>{if(!pinMode||!anchorTarget)return;const b=art.getBoundingClientRect(),[x,y,w,h]=anchorTarget;const px=(W*(e.clientX-b.left)/b.width-x)*100/w,py=(H*(e.clientY-b.top)/b.height-y)*100/h;if(px<0||px>100||py<0||py>100)return;const p=current().fit[$('pick').value];p[0]=px;p[1]=py;pinMode=false;art.dataset.pin='false';$('pin').setAttribute('aria-pressed','false');controls();refresh()};
-function choose(kind){uploadMode++;guestKind=kind;fitGuest=make(presets[kind]);if(kind==="upload")fitGuest.landmarks=estimatePet(pet);for(const k of types)fitOne(fitGuest,k);controls();refresh()}
+function choose(kind){uploadMode++;guestKind=kind;fitGuest=make(presets[kind]);if(kind==="upload"){fitGuest.landmarks=estimatePet(pet);fitGuest.angle=fitGuest.landmarks?.angle||"front"}for(const k of types)fitOne(fitGuest,k);controls();refresh()}
 $('sampleDog').onclick=()=>choose('spaniel');$('sampleCat').onclick=()=>choose('cat');
 $('petfile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const token=++uploadMode;try{const im=await photo(file);if(token!==uploadMode)return;pet=im;choose('upload');$('message').textContent=t('Photo loaded. Fine-tune the fit if needed.','الصورة جاهزة. عدّل المقاس على كيفك.')}catch{if(token===uploadMode)$('message').textContent=t('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.')}finally{e.target.value=''}};
 $('selffile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const token=++selfMode;try{const im=await photo(file);if(token===selfMode){self=im;refresh()}}catch{if(token===selfMode)$('message').textContent=t('Use a JPEG, PNG or WebP up to 32 MB, 52 megapixels and 12,000 pixels per side.','اختر صورة JPEG أو PNG أو WebP بحدّ ٣٢ ميغابايت و٥٢ ميغابكسل و١٢ ألف بكسل لكل ضلع.')}finally{e.target.value=''}};
