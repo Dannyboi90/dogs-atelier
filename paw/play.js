@@ -427,7 +427,11 @@ function syncCompactDock(){
  const controls=[...document.querySelectorAll('button,input,select,textarea,summary,a,[role=button],audio,footer')];
  const focused=document.activeElement;
  if(focused&&focused!==document.body&&!stage.contains(focused))controls.push(focused);
- const obstacles=controls.filter(el=>!stage.contains(el)&&el.getClientRects().length)
+ // A directory may fill the whole screen with linked illustrations.
+ const cards=controls.filter(x=>x.matches('#creations a,.paw-models a')&&x.querySelector('.paw-pic')&&x!==focused);
+ const images=cards.map(x=>x.getBoundingClientRect());
+ const targets=controls.flatMap(x=>cards.includes(x)?[...x.children].filter(c=>!c.matches('.paw-pic')):[x]);
+ const obstacles=targets.filter(el=>!stage.contains(el)&&el.getClientRects().length)
    .map(el=>el.getBoundingClientRect()).filter(r=>r.bottom>0&&r.top<base&&r.width&&r.height);
  if(focused&&focused!==document.body&&!stage.contains(focused)){
   const f=focused.getBoundingClientRect();obstacles.push({left:f.left-7,right:f.right+7,top:f.top-7,bottom:f.bottom+7});
@@ -462,6 +466,10 @@ function syncCompactDock(){
   el.style.left=move+'px';
   el.style.marginBottom=(lift||0)+'px';
   el.style.visibility=lift===null?'hidden':'visible';
+  if(i<2){
+   const b={left:r.left+move,right:r.right+move,top:r.top-lift,bottom:r.bottom-lift};
+   el.style.pointerEvents=images.some(o=>overlaps(o,b))?'none':'auto';
+  }
   shifts.push(lift||0);
   if(i<2&&lift!==null)obstacles.push({left:r.left+move,right:r.right+move,top:r.top-lift,bottom:r.bottom-lift});
  });
