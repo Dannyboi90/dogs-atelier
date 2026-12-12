@@ -1,0 +1,57 @@
+name: Edition preview
+on:
+  push:
+    branches: [c1/languages-35-preview]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci && npx playwright install chromium
+      - run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch();
+          const p=await b.newPage();
+          p.setDefaultTimeout(6500);
+          await p.route('**/paw/play.js*',r=>r.fulfill({path:'paw/play.js',contentType:'application/javascript'}));
+          await p.route('**/locale/editions.js*',r=>r.fulfill({path:'locale/editions.js',contentType:'application/javascript'}));
+          p.on('pageerror',e=>console.log('page issue',e.message));
+          let current='classic', errors=0;
+          for(const [index,host] of ['catnamed.dog/','room.catnamed.dog/','studio.catnamed.dog/ar/','catnamed.dog/ar/dog/','catnamed.dog/inside-dogs-head/math/','studio.catnamed.dog/dress-your-pet/','studio.catnamed.dog/lyrics/','catnamed.dog/dog/vitruvian/'].slice(0,8).entries()){
+            try{
+              await p.setViewportSize({width:index===0?1280:320,height:800});
+              await p.goto('https://'+host,{waitUntil:'domcontentloaded'});
+              const pick=p.locator('.dog-editions:visible select');
+              await pick.first().waitFor();
+              assert.equal(await pick.count(),1);
+              assert.equal(await pick.inputValue(),current);
+              for(const mode of ['forerunner','covenant','classic',index%2?'covenant':'forerunner']){
+                await pick.selectOption(mode);current=mode;
+                assert.equal(await p.evaluate(()=>document.documentElement.dataset.edition||'classic'),mode);
+                assert.ok(await pick.evaluate(x=>x.getBoundingClientRect().left>=0&&x.getBoundingClientRect().right<=innerWidth));
+              }
+              await p.locator('.dog-editions:visible button').click();
+              const lab=p.locator('.dog-lab');
+              assert.equal(await lab.locator('option').count(),24);
+              await lab.locator('select').selectOption('binary');
+              assert.ok((await lab.locator('output').textContent()).startsWith('01010011'));
+              await p.keyboard.press('Escape');
+              await lab.waitFor({state:'detached'});
+              if(index===0||index===3){
+                await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(650);
+                let data=(await p.screenshot({type:'jpeg',quality:62})).toString('base64');
+                for(let s of data.match(/.{1,3000}/g))console.log('SHOT'+index+' '+s);
+              }
+              console.log('PASS',host);
+            }catch(e){console.log('FAILED',host,e.message.slice(0,300));errors++}
+          }
+          await b.close();
+          assert.equal(errors,0);
+          JS
