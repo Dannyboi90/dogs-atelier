@@ -536,3 +536,6 @@ dialog.onclose=()=>{sequence++;left=patience();lastPet=0;screen.hidden=true;dog.
 dialog.addEventListener('close',updateLoop);
 
 })();
+
+// Load site preferences outside the companion animation.
+{const editionScript=document.createElement('script');editionScript.src='/locale/editions.js';document.head.append(editionScript)}
