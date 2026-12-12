@@ -1,0 +1,45 @@
+name: Atelier live visual check
+on:
+  push:
+    branches: [c1/atelier-live-check-ab961cd]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci && npx playwright install chromium
+      - run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const b=await chromium.launch();
+          for(const [width,height,path] of [[1280,900,''],[390,844,'ar/']]){
+            const p=await b.newPage({viewport:{width,height}});
+            p.setDefaultTimeout(8000);
+            p.on('pageerror',e=>console.log('ERR',e.message));
+            await p.goto('https://studio.catnamed.dog/'+path,{waitUntil:'domcontentloaded'});
+            await p.waitForTimeout(2500);
+            const snap=async (id,clip)=>{let data=(await p.screenshot({type:'jpeg',quality:69,clip})).toString('base64');for(let s of data.match(/.{1,3000}/g))console.log('SHOT'+width+id+' '+s)};
+            try{
+              await p.selectOption('#choice-cape',{index:2});
+              await p.selectOption('#choice-kohl','15');
+              await p.waitForTimeout(1500);
+              console.log('LOOK',await p.locator('#choice-kohl option:checked').textContent());
+            }catch(e){console.log(e.message)}
+            await p.locator('#art').evaluate(x=>x.scrollIntoView({block:'center'}));
+            await p.waitForTimeout(600);
+            await snap('portrait');
+            await p.locator('details.sound').evaluate(x=>x.scrollIntoView({block:'center'}));
+            await p.waitForTimeout(500);
+            await snap('sound');
+            await p.locator('details.sound summary').evaluate(x=>x.click());
+            await p.waitForTimeout(500);
+            await snap('open');
+            await p.close();
+          }
+          await b.close();
+          JS
