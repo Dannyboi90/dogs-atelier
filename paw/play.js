@@ -422,20 +422,23 @@ function syncCompactDock(){
  const base=stage.getBoundingClientRect().bottom;
  const boxes=actors.map(el=>{
   const r=el.getBoundingClientRect(),lift=parseFloat(el.style.marginBottom)||0;
-  return {left:r.left,right:r.right,top:r.top+lift,bottom:r.bottom+lift};
+  const move=parseFloat(el.style.left)||0;return {left:r.left-move,right:r.right-move,top:r.top+lift,bottom:r.bottom+lift};
  });
  const controls=[...document.querySelectorAll('button,input,select,textarea,summary,a,[role=button],audio,footer')];
  const focused=document.activeElement;
  if(focused&&focused!==document.body&&!stage.contains(focused))controls.push(focused);
  const obstacles=controls.filter(el=>!stage.contains(el)&&el.getClientRects().length)
    .map(el=>el.getBoundingClientRect()).filter(r=>r.bottom>0&&r.top<base&&r.width&&r.height);
+ if(focused&&focused!==document.body&&!stage.contains(focused)){
+  const f=focused.getBoundingClientRect();obstacles.push({left:f.left-7,right:f.right+7,top:f.top-7,bottom:f.bottom+7});
+ }
  obstacles.push(gear.getBoundingClientRect());
  if(!tools.hidden)obstacles.push(tools.getBoundingClientRect());
  // Use the lowest free lane. Never conceal the pair because a link is underneath.
  const hits=(r,h)=>obstacles.filter(o=>overlaps({left:r.left-2,right:r.right+2,top:r.top-h-3,bottom:r.bottom-h+3},o));
  function lane(group){
   let h=0;
-  while(h<Math.min(base*.46,320)){
+  while(group.every(r=>h<=r.top-1)){
    const collisions=group.flatMap(r=>hits(r,h).map(o=>r.bottom-o.top+4));
    if(!collisions.length)return h;
    h=Math.ceil(Math.max(...collisions));
@@ -443,14 +446,26 @@ function syncCompactDock(){
   return null;
  }
  const together=lane(boxes);
- const lifts=boxes.map(r=>together??lane([r])??0);
+ const shifts=[];
  actors.forEach((el,i)=>{
-  el.style.marginBottom=lifts[i]+'px';
-  const busy=hits(boxes[i],lifts[i]).length>0;
-  el.style.opacity=busy?'.52':'1';
-  if(i<2)el.style.pointerEvents=busy?'none':'auto';
+  const r=boxes[i];
+  let lift=together??lane([r]),move=0;
+  if(lift===null){
+   // On a crowded screen, search sideways as well as up.
+   let cost=Infinity;
+   for(let x=2;x+r.right-r.left<innerWidth;x+=10){
+    const candidate={...r,left:x,right:x+r.right-r.left};
+    const h=lane([candidate]),distance=h+Math.abs(x-r.left);
+    if(h!==null&&distance<cost){cost=distance;move=x-r.left;lift=h}
+   }
+  }
+  el.style.left=move+'px';
+  el.style.marginBottom=(lift||0)+'px';
+  el.style.visibility=lift===null?'hidden':'visible';
+  shifts.push(lift||0);
+  if(i<2&&lift!==null)obstacles.push({left:r.left+move,right:r.right+move,top:r.top-lift,bottom:r.bottom-lift});
  });
- talk.style.marginBottom=lifts[0]+'px';
+ talk.style.marginBottom=shifts[0]+'px';
 }
 function scheduleDockCheck(){if(!dockFrame)dockFrame=requestAnimationFrame(syncCompactDock)}
 function placeGear(force=false){
@@ -480,22 +495,17 @@ function placeGear(force=false){
  gear.style.position='fixed';gear.style.right='6px';gear.style.left='auto';gear.style.top='auto';gear.style.bottom='5px';
 }
 addEventListener("resize",()=>{drawn=false;draw(performance.now());placeGear(true);scheduleDockCheck()});
-addEventListener("scroll",()=>{placeGear(true);scheduleDockCheck()},{passive:true});
+addEventListener("scroll",()=>{placeGear(true);syncCompactDock()},{passive:true});
 function frame(now){
  if(document.hidden||hidden||dialog.open){last=now;return}
  if(!stopped&&now>freeze&&!stage.querySelector('.actor:focus-visible'))tick+=Math.min(.09,(now-last)/1000);
  last=now;
  if(!stopped||!drawn||now<Math.max(greet,petUntil)+130)draw(now);
  drawn=true;
- scheduleDockCheck();
+ syncCompactDock();
 }
 draw(0);
-document.addEventListener('focusin',()=>{
- const focused=document.activeElement;
-
- placeGear();
- scheduleDockCheck();
-});
+document.addEventListener('focusin',syncCompactDock);
 document.addEventListener('focusout',event=>{
  if(stage.contains(event.relatedTarget))return;
  queueMicrotask(()=>{
