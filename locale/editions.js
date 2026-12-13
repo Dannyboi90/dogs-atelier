@@ -157,6 +157,13 @@ function install(header){
  if(reading&&location.hostname==='studio.catnamed.dog')for(const a of native){const fresh=a.cloneNode(true);fresh.removeAttribute('data-lang');a.replaceWith(fresh)}
 }
 document.querySelectorAll('.cnd-header,header.mast').forEach(install);
+function refitCompanions(){
+ if(document.getElementById('paw-stage'))window.dispatchEvent(new Event('scroll'));
+}
+if(annex||reading){
+ requestAnimationFrame(refitCompanions);
+ style.addEventListener('load',refitCompanions);
+}
 
 if(!annex&&find(reading)&&locale==='en'){
  const [id,title]=find(reading),kind=split(id);
@@ -171,7 +178,7 @@ if(!annex&&find(reading)&&locale==='en'){
   const sample=el('div',null,'reading-gloss');
   if(glyph[id]){
    const h=document.querySelector('main h1,h1');
-   const sampleText=h?.textContent.trim().replace(/\s+/g,' ')||document.title.split('|')[0].trim();
+   const sampleText=h?.innerText.trim().replace(/\s+/g,' ')||document.title.split('|')[0].trim();
    sample.append(el('span',sampleText));letterLine(sample,id,sampleText);
   }else showStudy(sample,id);
   notice.append(sample);
@@ -194,7 +201,11 @@ if(!annex&&find(reading)&&locale==='en'){
   if(data){
    for(const region of document.querySelectorAll('main,.cnd-header nav,header.mast nav,footer'))region.lang=id;
    const top=document.querySelector('.cnd-language-picker,.locale-picker');
-   if(top)top.querySelector('summary')?.setAttribute('aria-label',table.get('Language')+' · '+title);
+   if(top){
+    const summary=top.querySelector('summary');
+    summary?.setAttribute('aria-label',table.get('Language')+' · '+title);
+    if(summary?.firstChild?.nodeType===3&&summary.firstChild.data.includes('Page language'))summary.firstChild.data=table.get('Page language')+' · ';
+   }
   }
   const additions=[["140 pieces ready. Choose a portrait angle, then try an item.","Silky, moderately long; pointed with or without white","A plural address suits Dog’s imaginary staff. يا زين sounds admiring; the accusation makes it pointed.","وش له asks why. The line is a Qasimi/Najdi-style rendering, not a marker exclusive to Qasim or a phonetic transcription."],{"zh-Hans":["140 件单品已就绪。选择肖像角度，再试穿一件。","丝滑、中长，重点色，可有或没有白斑","用复数称呼 Dog 想象中的工作人员很合适。يا زين 听起来像赞美，配上指责就带了讽刺。","وش له 是问原因。这句话模仿卡西姆和内志的说法，并非当地独有的标记或音标。"],"zh-Hant":["140 件單品已備妥。請選擇肖像角度，然後試穿。","絲滑、中長，重點色，可有或沒有白斑","複數稱呼很適合 Dog 想像中的員工。يا زين 聽來像讚美，配上指責就帶了諷刺。","وش له 是問原因。這句話模仿卡西姆與內志的說法，並非當地獨有的標記或音標。"],"ja":["アイテムは140点。顔の向きを選んで、試着してみましょう。","絹のような中長毛。ポイントカラーで、白い斑の有無はさまざま","Dogの想像上のスタッフには複数形で呼びかけます。يا زين は褒め言葉に聞こえますが、非難と合わせると皮肉になります。","وش له は理由を尋ねます。カスィームやナジュド風の表現例で、カスィーム特有の特徴でも発音記号でもありません。"],"ko":["아이템 140개가 준비됐어요. 얼굴 방향을 고른 뒤 하나씩 입혀 보세요.","비단처럼 부드러운 중장모, 흰 무늬가 있거나 없는 포인트 무늬","도그의 상상 속 직원들에게는 복수형이 어울려요. يا زين 은 칭찬처럼 들리지만 비난과 함께 쓰면 빈정거리는 말이 돼요.","وش له 는 이유를 물어요. 카심과 나지드식 표현의 예로, 카심만의 특징이나 발음 표기는 아니에요."],"de":["140 Teile stehen bereit. Wähle die Blickrichtung und probiere ein Teil an.","Seidig, mittellang, mit dunklen Abzeichen und optionalen weißen Flecken","Der Plural passt zu Dogs imaginärem Personal. يا زين klingt wie ein Lob, wird aber durch den Vorwurf zur Spitze.","وش له fragt nach dem Grund. Das Beispiel orientiert sich an Qasim und Nadschd. Es ist weder eine Lautschrift noch ein eindeutiges Merkmal für Qasim."],"tr":["140 parça hazır. Bir portre açısı seçip bir parçayı dene.","İpeksi, orta uzunlukta, beyaz lekeli veya lekesiz koyu uçlu tüyler","Dog’un hayali çalışanlarına çoğul hitap yakışıyor. يا زين övgü gibi duyulsa da suçlamayla birleşince iğneleyici oluyor.","وش له nedenini sorar. Bu, Kasım ve Necid ağızlarını örnekleyen bir söyleyiş. Yalnızca Kasım’a özgü bir işaret ya da sesçil yazım değil."],"fa":["۱۴۰ مورد آماده است. زاویهٔ چهره را انتخاب کنید و یک مورد را امتحان کنید.","ابریشمی و نیمه‌بلند، با انتهای تیره، با یا بدون لکه‌های سفید","برای کارکنان خیالی داگ خطاب جمع مناسب است. يا زين شبیه تحسین است، اما کنار گلایه کنایه‌آمیز می‌شود.","وش له یعنی چرا. این جمله نمونه‌ای از سبک گفتار قصیم و نجد است و ویژگی انحصاری قصیم یا آوانویسی نیست."],"eo":["140 eroj pretas. Elektu la angulon de la portreto kaj provu eron.","Silkeca, mezlonga, kun malhelaj ekstremaĵoj kaj eventuale blankaj makuloj","Dog imagas tutan personaron, do taŭgas pluralo. يا زين sonas laŭde, sed la akuzo faras ĝin pika.","وش له demandas kial. La ekzemplo sekvas la stilon de Kasimo kaj Naĝdo. Ĝi estas nek apartaĵo nur de Kasimo nek fonetika transskribo."],"la":["140 res paratae sunt. Elige quo vultus spectet, deinde unam proba.","Pili sericei, modice longi, extremis obscuris, cum albo vel sine eo","Dog multos sibi ministros fingit, ideo plurali utitur. يا زين laudem sonat, sed cum crimine mordet.","وش له causam quaerit. Exemplum more regionum Qasim et Najd scriptum est. Nec proprium est solius Qasim nec sonos ad litteram reddit."],"tok":["ijo 140 li awen. o pana e nasin lukin. o kepeken ijo wan.","linja li suwi li suli lili. open ona li pimeja. walo li ken lon.","soweli To li toki tawa jan pali mute pi insa lawa ona. يا زين li sama toki pona. toki ike poka li ante e ona.","وش له li toki e ni: tan seme? ni li nasin toki pi ma Kasimi pi ma Nasi. ma ante kin li ken toki sama. ni li sitelen pi kalama ale ala."]}];
    if(data)additions[0].forEach((key,i)=>table.set(key,additions[1][id][i]));
@@ -246,7 +257,7 @@ if(!annex&&find(reading)&&locale==='en'){
     for(const k of ['alt','aria-label','placeholder']){const val=a.getAttribute(k),v=val&&translated(val);if(v)a.setAttribute(k,v)}
    }
   }
-  scan(document.body);root.dataset.reading=id;
+  scan(document.body);root.dataset.reading=id;requestAnimationFrame(refitCompanions);
   new MutationObserver(records=>{
    for(const r of records){if(r.type==='characterData')translate(r.target);else r.addedNodes.forEach(scan)}
   }).observe(document.body,{subtree:true,childList:true,characterData:true});
