@@ -700,7 +700,19 @@ updateLoop();
 scheduleDockCheck();
 for(const el of [dog,dan]){
  el.onpointerenter=()=>{freeze=performance.now()+950};
- el.onpointerdown=()=>{freeze=performance.now()+1200};
+ // A focus change can move the character between press and release.
+ el.onpointerdown=e=>{
+  freeze=performance.now()+1200;
+  if(!e.isPrimary||e.button!==0||!el.setPointerCapture)return;
+  const box=el.getBoundingClientRect();
+  el.setPointerCapture(e.pointerId);
+  el.onpointermove=move=>{
+   if(move.pointerId!==e.pointerId)return;
+   const {clientX:x,clientY:y}=move;
+   if(x<box.left||x>box.right||y<box.top||y>box.bottom)el.releasePointerCapture(e.pointerId);
+  };
+  el.onlostpointercapture=()=>{el.onpointermove=null};
+ };
 }
 let greetingTimer;
 function announce(message,language=lang(),delay=2300){
