@@ -82,3 +82,9 @@ html[data-reading] .locale-picker summary{max-width:100%;white-space:normal}
  .lab-paper .study-intro h1{font-size:clamp(1.85rem,8vw,2.6rem)}
  .lab-paper .study-intro p{font-size:1rem}
 }
+
+@media(max-width:760px){
+ .lab-paper #paw-stage:has(.tools[hidden]) :is(.actor,.prop){margin-bottom:0!important;left:0!important}
+ .lab-paper #paw-stage:has(.tools[hidden]):not(.paw-focus-safe) .actor:not([hidden]){visibility:visible!important}
+ .lab-paper #paw-stage:has(.tools[hidden]) .talk{margin-bottom:0!important}
+}
