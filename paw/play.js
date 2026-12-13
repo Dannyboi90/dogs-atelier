@@ -165,7 +165,164 @@ menus.forEach(m=>m.addEventListener('toggle',()=>place(m)));
 addEventListener('resize',()=>menus.forEach(place));
 addEventListener('pointerdown',e=>menus.forEach(m=>{if(!m.contains(e.target))m.open=false}));
 addEventListener('keydown',e=>{if(e.key==='Escape')menus.filter(m=>m.open).forEach(m=>{m.open=false;m.querySelector('summary').focus()})});
-const lang=()=>document.documentElement.lang.split('-')[0], languages=Object.keys(copy);
+// Both types of language pages share the same greetings and controls.
+Object.assign(copy,{
+ "zh-Hans": [
+  "嗨，我是 Daniel！",
+  "再温柔的猫，被摸太久也会不开心。",
+  "摸几下才算太多？就算加上 AI，科学和数学也还没找到答案。Dog 拒绝帮人类解开谜团……至少目前如此……",
+  "向 Dog 道歉",
+  "打个招呼",
+  "摸摸 Dog",
+  "暂停",
+  "播放",
+  "声音",
+  "隐藏",
+  "显示",
+  "Dog 打起了呼噜。",
+  "Daniel 和 Dog 的互动控件"
+ ],
+ "zh-Hant": [
+  "嗨，我是 Daniel！",
+  "再溫柔的貓，被摸太久也會不開心。",
+  "摸幾下才算太多？就算加上 AI，科學和數學也還沒找到答案。Dog 拒絕幫人類解開謎團……至少目前如此……",
+  "向 Dog 道歉",
+  "打個招呼",
+  "摸摸 Dog",
+  "暫停",
+  "播放",
+  "聲音",
+  "隱藏",
+  "顯示",
+  "Dog 打起了呼嚕。",
+  "Daniel 和 Dog 的互動控制項"
+ ],
+ "ja": [
+  "こんにちは、Daniel です！",
+  "どんなに優しい猫でも、なですぎると嫌がります。",
+  "何回からがなですぎ？ 科学と数学に AI まで動員しても、まだ答えは出ていません。Dog は人類の調査に協力する気はないそうです…今のところは。",
+  "Dog に謝る",
+  "あいさつする",
+  "Dog をなでる",
+  "一時停止",
+  "再生",
+  "音",
+  "隠す",
+  "表示",
+  "Dog が喉をゴロゴロ鳴らしています。",
+  "Daniel と Dog の操作メニュー"
+ ],
+ "ko": [
+  "안녕하세요, Daniel이에요!",
+  "아무리 순한 고양이도 너무 많이 쓰다듬으면 싫어해요.",
+  "몇 번부터 너무 많은 걸까요? 과학과 수학에 AI까지 동원해도 아직 답을 못 찾았어요. Dog는 인류의 연구에 협조할 생각이 없대요… 아직은요.",
+  "Dog에게 사과하기",
+  "인사하기",
+  "Dog 쓰다듬기",
+  "일시 정지",
+  "재생",
+  "소리",
+  "숨기기",
+  "표시",
+  "Dog가 가르랑거려요.",
+  "Daniel과 Dog 조작 메뉴"
+ ],
+ "de": [
+  "Hallo, ich bin Daniel!",
+  "Auch der liebsten Katze wird es irgendwann zu viel mit dem Streicheln.",
+  "Wie viel ist zu viel? Selbst mit KI haben Wissenschaft und Mathematik darauf noch keine Antwort. Dog weigert sich, uns bei der Suche zu helfen. Vorerst.",
+  "Bei Dog entschuldigen",
+  "Hallo sagen",
+  "Dog streicheln",
+  "Pause",
+  "Abspielen",
+  "Ton",
+  "Ausblenden",
+  "Anzeigen",
+  "Dog schnurrt.",
+  "Einstellungen für Daniel und Dog"
+ ],
+ "tr": [
+  "Merhaba, ben Daniel!",
+  "Fazla sevilmek en tatlı kediyi bile kızdırır.",
+  "Peki ne kadarı fazla? Bilim ve matematik, yapay zekânın yardımıyla bile bu soruyu henüz çözemedi. Dog insanlığa yardım etmeyi reddediyor… şimdilik…",
+  "Dog’dan özür dile",
+  "Selam ver",
+  "Dog’u sev",
+  "Duraklat",
+  "Oynat",
+  "Ses",
+  "Gizle",
+  "Göster",
+  "Dog mırıldanıyor.",
+  "Daniel ve Dog ayarları"
+ ],
+ "fa": [
+  "سلام، من دنیلم!",
+  "نوازش بیش از حد حتی مهربان‌ترین گربه را هم کلافه می‌کند.",
+  "چقدرش زیادی است؟ علم و ریاضی حتی با کمک هوش مصنوعی هنوز جواب را پیدا نکرده‌اند. داگ هم فعلاً حاضر نیست برای پیدا کردن جواب به بشر کمک کند…",
+  "از داگ عذرخواهی کن",
+  "سلام کن",
+  "نوازش داگ",
+  "مکث",
+  "پخش",
+  "صدا",
+  "پنهان کردن",
+  "نمایش",
+  "داگ خرخر می‌کند.",
+  "تنظیمات دنیل و داگ"
+ ],
+ "eo": [
+  "Saluton, mi estas Daniel!",
+  "Tro da karesoj ĝenas eĉ la plej mildan katon.",
+  "Kiom da karesoj estas tro multaj? Eĉ helpe de AI, scienco kaj matematiko ankoraŭ ne trovis la respondon. Dog rifuzas helpi nin. Almenaŭ nun.",
+  "Petu pardonon de Dog",
+  "Salutu",
+  "Karesu Dog",
+  "Paŭzigu",
+  "Ludu",
+  "Sono",
+  "Kaŝu",
+  "Montru",
+  "Dog ronronas.",
+  "Agordoj por Daniel kaj Dog"
+ ],
+ "la": [
+  "Salve! Daniel sum.",
+  "Nimiae blanditiae etiam mitissimas feles vexant.",
+  "Quot sunt nimiae? Scientia et mathematica, etiam intellegentia artificiali adiuvante, adhuc nesciunt. Dog homines in hac re quaerenda adiuvare recusat… adhuc…",
+  "Veniam pete a fele Dog",
+  "Saluta",
+  "Demulce Dog",
+  "Siste",
+  "Perge",
+  "Sonus",
+  "Cela",
+  "Ostende",
+  "Dog murmurat.",
+  "Moderamina Danielis et felis Dog"
+ ],
+ "tok": [
+  "toki! mi jan Tanije!",
+  "luka li mute ike la soweli suwi mute kin li pilin ike.",
+  "mute seme li mute ike? sona en nanpa en ilo sona kin li ken ala pana e sona ni lon tenpo ni. soweli To li wile ala pona e jan lon alasa sona ni… lon tenpo ni…",
+  "o toki pona tawa soweli To",
+  "o toki",
+  "o luka suwi e soweli To",
+  "o awen",
+  "o open sin",
+  "kalama",
+  "o len",
+  "o pana",
+  "soweli To li kalama suwi.",
+  "ilo pi jan Tanije en soweli To"
+ ]
+});
+const languages=Object.keys(copy);
+function lang(){
+ const root=document.documentElement;
+ return [root.dataset.reading,root.lang,root.lang.split('-')[0]].find(k=>Object.hasOwn(copy,k))||'en';
+}
 let w=copy[lang()]||copy.en, next=languages.indexOf(lang());
 const stage=document.createElement('div'), dialog=document.createElement('dialog');
 stage.id='paw-stage'; dialog.id='paw-error';
@@ -206,6 +363,7 @@ function runFrame(now){
 const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
 function controls(){
  w=copy[lang()]||copy.en;
+ stage.lang=lang();dialog.lang=lang();tools.setAttribute('aria-label',w[12]);
  label(dan,w[4]);label(dog,w[5]);label(toggle,w[12]);
  label(pause,w[stopped?7:6]);pause.textContent=stopped?'▶':'Ⅱ';
  label(hide,w[hidden?10:9]);hide.textContent=hidden?'+':'−';
@@ -213,7 +371,7 @@ function controls(){
  dialog.querySelectorAll('p').forEach((p,i)=>p.textContent=w[i+1]);ok.textContent=w[3];
 }
 controls();
-new MutationObserver(()=>{next=languages.indexOf(lang());controls()}).observe(document.documentElement,{attributeFilter:['lang']});
+new MutationObserver(()=>{next=languages.indexOf(lang());controls()}).observe(document.documentElement,{attributeFilter:['lang','data-reading']});
 toggle.onclick=()=>{tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)pause.focus();else placeGear(true);scheduleDockCheck()};
 document.addEventListener('pointerdown',e=>{if(!tools.hidden&&!$('.gear').contains(e.target))toggle.click()});
 stage.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle.click();toggle.focus()}});
@@ -542,7 +700,19 @@ updateLoop();
 scheduleDockCheck();
 for(const el of [dog,dan]){
  el.onpointerenter=()=>{freeze=performance.now()+950};
- el.onpointerdown=()=>{freeze=performance.now()+1200};
+ // A focus change can move the character between press and release.
+ el.onpointerdown=e=>{
+  freeze=performance.now()+1200;
+  if(!e.isPrimary||e.button!==0||!el.setPointerCapture)return;
+  const box=el.getBoundingClientRect();
+  el.setPointerCapture(e.pointerId);
+  el.onpointermove=move=>{
+   if(move.pointerId!==e.pointerId)return;
+   const {clientX:x,clientY:y}=move;
+   if(x<box.left||x>box.right||y<box.top||y>box.bottom)el.releasePointerCapture(e.pointerId);
+  };
+  el.onlostpointercapture=()=>{el.onpointermove=null};
+ };
 }
 let greetingTimer;
 function announce(message,language=lang(),delay=2300){
@@ -624,4 +794,4 @@ dialog.addEventListener('close',updateLoop);
 })();
 
 // Load site preferences outside the companion animation.
-{const editionScript=document.createElement('script');editionScript.src='/locale/editions.js';document.head.append(editionScript)}
+{const editionScript=document.createElement('script');editionScript.src='/locale/editions.js?v=homes3';document.head.append(editionScript)}
