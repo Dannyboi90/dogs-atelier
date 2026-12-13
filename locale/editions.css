@@ -71,3 +71,14 @@ html[data-reading=fa] main{font-family:Tahoma,"Noto Sans Arabic",system-ui,sans-
 html[data-reading=fa] main :is(h1,h2,h3,h4,p,button,select,.kicker){letter-spacing:normal;line-height:1.65}
 html[data-reading] .locale-picker summary{max-width:100%;white-space:normal}
 @media(max-width:480px){.reading-note{font-size:.8rem;gap:.2rem .8rem;padding:.25rem .7rem}.reading-note a{min-height:2.3rem}}
+
+@media(max-width:760px){
+ body.lab-paper:has(#paw-stage){overflow:hidden}
+ body.lab-paper:has(#paw-stage)::after{display:none}
+ .lab-paper:has(#paw-stage) .lab-window{height:calc(100dvh - 108px - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;border-bottom:1px solid var(--cnd-line)}
+ .lab-paper #cnd-lab-page{margin-bottom:1.65rem}
+ .lab-paper #paw-stage .gear:has(.tools[hidden]){inset:auto 6px calc(5px + env(safe-area-inset-bottom,0px)) auto!important}
+ .lab-paper #cnd-extra-nav .cnd-nav{row-gap:.15rem}
+ .lab-paper .study-intro h1{font-size:clamp(1.85rem,8vw,2.6rem)}
+ .lab-paper .study-intro p{font-size:1rem}
+}
