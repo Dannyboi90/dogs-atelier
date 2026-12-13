@@ -88,3 +88,36 @@ html[data-reading] .locale-picker summary{max-width:100%;white-space:normal}
  .lab-paper #paw-stage:has(.tools[hidden]):not(.paw-focus-safe) .actor:not([hidden]){visibility:visible!important}
  .lab-paper #paw-stage:has(.tools[hidden]) .talk{margin-bottom:0!important}
 }
+
+/* Keep all twenty editions together and the two reading groups below them. */
+html .cnd-header .cnd-language-picker[open] .dog-options,
+html .mast .locale-picker[open] .dog-options{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+ column-gap:.35rem;scrollbar-gutter:stable;
+}
+html .dog-options>li{margin:0;min-width:0;padding:0}
+html .cnd-header .dog-options a,html .mast .dog-options a{
+ font-size:.93rem;line-height:1.35;padding:.38rem .55rem;white-space:normal;min-width:0;
+}
+html .dog-options .dog-option-group{padding:.48rem .55rem .25rem}
+html .cnd-header:has(.cnd-language-picker[open]),html .mast:has(.locale-picker[open]){z-index:1201}
+@media(min-width:761px){
+ html .cnd-header .cnd-language-picker[open] .dog-options,
+ html .mast .locale-picker[open] .dog-options{
+  inline-size:min(39rem,90vw);max-block-size:min(68dvh,36rem);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+ }
+}
+@media(max-width:760px){
+ html .cnd-header .cnd-language-picker[open] .dog-options,
+ html .mast .locale-picker[open] .dog-options{inset:6dvh 4vw auto!important;inline-size:92vw;max-width:92vw;max-inline-size:92vw;max-height:88dvh;max-block-size:88dvh}
+}
+@media(max-width:370px){
+ html .cnd-header .dog-options a,html .mast .dog-options a{font-size:.84rem;padding-inline:.3rem}
+}
+html[data-edition-home] .hero h1{font-size:clamp(2.65rem,7.3vw,6.8rem);line-height:1.08;letter-spacing:-.045em}
+html[data-edition-home] .hero :is(h1,p):is(:lang(zh),:lang(ja),:lang(ko),:lang(fa)){letter-spacing:normal;line-height:1.25}
+html[data-edition-home] .hero-copy{min-width:0}
+html[data-edition-home] main :is(h2,.button,.eyebrow){overflow-wrap:anywhere}
+html[data-edition-home] .reading-note{font-size:.82rem}
+html[data-edition-home][dir=rtl] .cnd-language-picker{direction:rtl}
