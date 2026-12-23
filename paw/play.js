@@ -2,7 +2,7 @@
 'use strict';
 const copy={
  "en": [
-  "Hi, I’m Daniel!",
+  "Hey, Dog. Where’d you get that sail?",
   "Too many pets upset even the sweetest of cats.",
   "How many is too many? Science and mathematics, even with AI, have yet to determine it. Dog refuses to help humanity find out… for now…",
   "Apologize to Dog",
@@ -17,7 +17,7 @@ const copy={
   "Daniel and Dog companion controls"
  ],
  "ar": [
-  "يا هلا، أنا دانيال!",
+  "يا هلا يا دوغ، من وين جبتي الشراع؟",
   "حتى أحنّ قطوّة بالدنيا تزعل من كثر التمليس.",
   "كم مرّة وتصير واجد؟ العلم والرياضيات، حتى بمساعدة الذكاء الاصطناعي، ما لقوا جواب. ودوغ رافضة تساعد البشريّة تكتشفه… إلى الحين…",
   "اعتذر لدوغ",
@@ -32,7 +32,7 @@ const copy={
   "أزرار دانيال ودوغ"
  ],
  "es": [
-  "¡Hola, soy Daniel!",
+  "¡Hola, Dog! ¿Quién te nombró capitana?",
   "Hasta la gata más dulce se enfada con tantas caricias.",
   "¿Cuántas son demasiadas? Ni la ciencia ni las matemáticas, incluso con IA, lo saben aún. Dog se niega a ayudar a la humanidad a averiguarlo… por ahora…",
   "Pedir perdón a Dog",
@@ -47,7 +47,7 @@ const copy={
   "Controles de Daniel y Dog"
  ],
  "fr": [
-  "Bonjour, moi c’est Daniel !",
+  "Salut, Dog ! Tu m’as gardé une place ?",
   "Trop de caresses agacent même la plus douce des chattes.",
   "Combien, c’est trop ? Les sciences et les maths, même avec l’IA, cherchent encore. Dog refuse d’aider l’humanité à le découvrir… pour le moment…",
   "Présenter ses excuses à Dog",
@@ -62,7 +62,7 @@ const copy={
   "Commandes de Daniel et Dog"
  ],
  "it": [
-  "Ciao, sono Daniel!",
+  "Ciao, Dog! Si salpa al tramonto?",
   "Troppe carezze irritano anche la gatta più dolce.",
   "Quante sono troppe? Scienza e matematica, anche con l’IA, non lo sanno ancora. Dog si rifiuta di aiutare l’umanità a scoprirlo… per ora…",
   "Chiedi scusa a Dog",
@@ -77,7 +77,7 @@ const copy={
   "Comandi di Daniel e Dog"
  ],
  "cs": [
-  "Ahoj, já jsem Daniel!",
+  "Ahoj, Dog! Kam dnes plujeme?",
   "I ta nejmilejší kočka se po přílišném hlazení rozzlobí.",
   "Kolik je příliš? Věda ani matematika to zatím nezjistily ani s pomocí AI. Dog odmítá lidstvu pomoci… prozatím…",
   "Omluvit se Dog",
@@ -92,7 +92,7 @@ const copy={
   "Ovládání Daniela a Dog"
  ],
  "hi": [
-  "नमस्ते, मैं डैनियल हूँ!",
+  "नमस्ते, डॉग! चाँद तक चलें?",
   "बहुत ज़्यादा सहलाने पर सबसे प्यारी बिल्ली भी नाराज़ हो जाती है।",
   "कितना ज़्यादा है? विज्ञान और गणित भी एआई की मदद से अब तक पता नहीं लगा पाए हैं। डॉग ने मानवता की मदद से इनकार कर दिया है… फ़िलहाल…",
   "डॉग से माफ़ी माँगें",
@@ -107,7 +107,7 @@ const copy={
   "डैनियल और डॉग के नियंत्रण"
  ],
  "ur": [
-  "آداب، میں ڈینیئل ہوں!",
+  "آداب، ڈاگ! کیا چاند تک چلیں؟",
   "زیادہ سہلانے سے پیاری سے پیاری بلی بھی خفا ہو جاتی ہے۔",
   "کتنا زیادہ ہے؟ سائنس اور ریاضی بھی مصنوعی ذہانت کی مدد سے اب تک معلوم نہ کر سکیں۔ ڈاگ انسانیت کی مدد سے انکاری ہے… فی الحال…",
   "ڈاگ سے معافی مانگیں",
@@ -122,7 +122,7 @@ const copy={
   "ڈینیئل اور ڈاگ کے کنٹرول"
  ],
  "ru": [
-  "Привет, я Даниэль!",
+  "Привет, Дог! А мишка с нами?",
   "От избытка ласки сердится даже самая милая кошка.",
   "Сколько это? Наука и математика даже с ИИ пока не выяснили. Дог отказывается помочь человечеству найти ответ… пока что…",
   "Извиниться перед Дог",
@@ -137,7 +137,7 @@ const copy={
   "Управление Даниэлем и Дог"
  ],
  "pt": [
-  "Oi, eu sou o Daniel!",
+  "Oi, Dog! Quem trouxe o mapa?",
   "Carinho demais irrita até a gata mais doce.",
   "Quanto é demais? Nem a ciência nem a matemática descobriram, mesmo com IA. A Dog se recusa a ajudar a humanidade a descobrir… por enquanto…",
   "Pedir desculpas à Dog",
@@ -168,7 +168,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menus.filter(m=>m.open).forEa
 // Both types of language pages share the same greetings and controls.
 Object.assign(copy,{
  "zh-Hans": [
-  "嗨，我是 Daniel！",
+  "你好，Dog！我们要去月亮吗？",
   "再温柔的猫，被摸太久也会不开心。",
   "摸几下才算太多？就算加上 AI，科学和数学也还没找到答案。Dog 拒绝帮人类解开谜团……至少目前如此……",
   "向 Dog 道歉",
@@ -183,7 +183,7 @@ Object.assign(copy,{
   "Daniel 和 Dog 的互动控件"
  ],
  "zh-Hant": [
-  "嗨，我是 Daniel！",
+  "哈囉，Dog！小熊也要上船嗎？",
   "再溫柔的貓，被摸太久也會不開心。",
   "摸幾下才算太多？就算加上 AI，科學和數學也還沒找到答案。Dog 拒絕幫人類解開謎團……至少目前如此……",
   "向 Dog 道歉",
@@ -198,7 +198,7 @@ Object.assign(copy,{
   "Daniel 和 Dog 的互動控制項"
  ],
  "ja": [
-  "こんにちは、Daniel です！",
+  "こんにちは、ドッグ！船長は君なの？",
   "どんなに優しい猫でも、なですぎると嫌がります。",
   "何回からがなですぎ？ 科学と数学に AI まで動員しても、まだ答えは出ていません。Dog は人類の調査に協力する気はないそうです…今のところは。",
   "Dog に謝る",
@@ -213,7 +213,7 @@ Object.assign(copy,{
   "Daniel と Dog の操作メニュー"
  ],
  "ko": [
-  "안녕하세요, Daniel이에요!",
+  "안녕, 도그! 달까지 갈까?",
   "아무리 순한 고양이도 너무 많이 쓰다듬으면 싫어해요.",
   "몇 번부터 너무 많은 걸까요? 과학과 수학에 AI까지 동원해도 아직 답을 못 찾았어요. Dog는 인류의 연구에 협조할 생각이 없대요… 아직은요.",
   "Dog에게 사과하기",
@@ -228,7 +228,7 @@ Object.assign(copy,{
   "Daniel과 Dog 조작 메뉴"
  ],
  "de": [
-  "Hallo, ich bin Daniel!",
+  "Hallo, Dog! Wer hat denn hier das Kommando?",
   "Auch der liebsten Katze wird es irgendwann zu viel mit dem Streicheln.",
   "Wie viel ist zu viel? Selbst mit KI haben Wissenschaft und Mathematik darauf noch keine Antwort. Dog weigert sich, uns bei der Suche zu helfen. Vorerst.",
   "Bei Dog entschuldigen",
@@ -243,7 +243,7 @@ Object.assign(copy,{
   "Einstellungen für Daniel und Dog"
  ],
  "tr": [
-  "Merhaba, ben Daniel!",
+  "Merhaba, Dog! Ay’a mı gidiyoruz?",
   "Fazla sevilmek en tatlı kediyi bile kızdırır.",
   "Peki ne kadarı fazla? Bilim ve matematik, yapay zekânın yardımıyla bile bu soruyu henüz çözemedi. Dog insanlığa yardım etmeyi reddediyor… şimdilik…",
   "Dog’dan özür dile",
@@ -258,7 +258,7 @@ Object.assign(copy,{
   "Daniel ve Dog ayarları"
  ],
  "fa": [
-  "سلام، من دنیلم!",
+  "سلام، داگ! خرس کوچولو هم میاد؟",
   "نوازش بیش از حد حتی مهربان‌ترین گربه را هم کلافه می‌کند.",
   "چقدرش زیادی است؟ علم و ریاضی حتی با کمک هوش مصنوعی هنوز جواب را پیدا نکرده‌اند. داگ هم فعلاً حاضر نیست برای پیدا کردن جواب به بشر کمک کند…",
   "از داگ عذرخواهی کن",
@@ -273,7 +273,7 @@ Object.assign(copy,{
   "تنظیمات دنیل و داگ"
  ],
  "eo": [
-  "Saluton, mi estas Daniel!",
+  "Saluton, Dog! Ĉu ni velu al la luno?",
   "Tro da karesoj ĝenas eĉ la plej mildan katon.",
   "Kiom da karesoj estas tro multaj? Eĉ helpe de AI, scienco kaj matematiko ankoraŭ ne trovis la respondon. Dog rifuzas helpi nin. Almenaŭ nun.",
   "Petu pardonon de Dog",
@@ -288,7 +288,7 @@ Object.assign(copy,{
   "Agordoj por Daniel kaj Dog"
  ],
  "la": [
-  "Salve! Daniel sum.",
+  "Salvē, Dog! Quō nāvigāmus?",
   "Nimiae blanditiae etiam mitissimas feles vexant.",
   "Quot sunt nimiae? Scientia et mathematica, etiam intellegentia artificiali adiuvante, adhuc nesciunt. Dog homines in hac re quaerenda adiuvare recusat… adhuc…",
   "Veniam pete a fele Dog",
@@ -303,7 +303,7 @@ Object.assign(copy,{
   "Moderamina Danielis et felis Dog"
  ],
  "tok": [
-  "toki! mi jan Tanije!",
+  "toki, soweli To! mi tu o tawa mun!",
   "luka li mute ike la soweli suwi mute kin li pilin ike.",
   "mute seme li mute ike? sona en nanpa en ilo sona kin li ken ala pana e sona ni lon tenpo ni. soweli To li wile ala pona e jan lon alasa sona ni… lon tenpo ni…",
   "o toki pona tawa soweli To",
@@ -331,6 +331,7 @@ dialog.innerHTML='<canvas aria-hidden="true"></canvas><section hidden class="scr
 dialog.setAttribute('aria-labelledby','paw-why');
 dialog.tabIndex=-1;
 document.body.append(stage,dialog);
+if(!document.body.hasAttribute('tabindex'))document.body.tabIndex=-1;
 const $=s=>stage.querySelector(s), dan=$('#paw-dan'), dog=$('#paw-dog'), talk=$('.talk'), live=$('.paw-live'), prop=$('.prop'), tools=$('.tools'), gear=$('.gear'), toggle=$('#paw-menu'), pause=$('#paw-pause'), mute=$('#paw-sound'), hide=$('#paw-hide'), screen=dialog.querySelector('section'), ok=dialog.querySelector('button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const preferenceKey='catnamed-dog:paw:v1';
@@ -357,7 +358,7 @@ function updateLoop(){
 }
 function runFrame(now){
  if(document.hidden||hidden||stopped||dialog.open){loop=0;return}
- if(now-last>=66)frame(now);
+ if(now-last>=30)frame(now);
  loop=requestAnimationFrame(runFrame);
 }
 const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
@@ -371,22 +372,22 @@ function controls(){
  dialog.querySelectorAll('p').forEach((p,i)=>p.textContent=w[i+1]);ok.textContent=w[3];
 }
 controls();
-new MutationObserver(()=>{next=languages.indexOf(lang());controls()}).observe(document.documentElement,{attributeFilter:['lang','data-reading']});
-toggle.onclick=()=>{tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)pause.focus();else placeGear(true);scheduleDockCheck()};
+new MutationObserver(()=>{next=languages.indexOf(lang());cancelPending();hintAt=performance.now()+8500;controls()}).observe(document.documentElement,{attributeFilter:['lang','data-reading']});
+toggle.onclick=()=>{dismissHint();tools.hidden=!tools.hidden;toggle.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)pause.focus({preventScroll:true});syncCompactDock()};
 document.addEventListener('pointerdown',e=>{if(!tools.hidden&&!$('.gear').contains(e.target))toggle.click()});
-stage.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle.click();toggle.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle.click();toggle.focus()}});
 pause.onclick=()=>{
  if(stopped){userPaused=false;if(reduced.matches)sessionMotionOverride=true}
  else{userPaused=true;sessionMotionOverride=false}
- stopped=userPaused||(reduced.matches&&!sessionMotionOverride);savePreferences();controls();updateLoop();
+ stopped=userPaused||(reduced.matches&&!sessionMotionOverride);if(stopped)dismissHint();savePreferences();controls();updateLoop();
 };
-reduced.onchange=()=>{sessionMotionOverride=false;stopped=userPaused||(reduced.matches&&!sessionMotionOverride);controls();updateLoop()};
+reduced.onchange=()=>{dismissHint();sessionMotionOverride=false;stopped=userPaused||(reduced.matches&&!sessionMotionOverride);controls();updateLoop()};
 hide.onclick=()=>{
- hidden=!hidden;
+ hidden=!hidden;cancelPending();scheduleDockCheck();
  for(const item of [dan,dog,prop])item.hidden=hidden;
  talk.hidden=true;toggle.click();toggle.focus();savePreferences();controls();updateLoop();
 };
-mute.onclick=()=>{silent=!silent;if(silent&&audio)audio.suspend();savePreferences();controls()};
+mute.onclick=()=>{silent=!silent;if(silent)quiet();if(silent&&audio)audio.suspend();savePreferences();controls()};
 let audio,previous;
 function voice(angry){
  if(silent)return;
@@ -543,163 +544,82 @@ function supplies(action,t){
 const scenes=['play','chase','return','treat','brush','bound','follow','water','wet','dry','cuddle'];
 const mix=(x,y,t)=>x+(y-x)*Math.min(1,Math.max(0,t));
 let petUntil=0;
-function draw(time){
- scale=Math.min(2.25,Math.max(innerWidth<540?1.5:1.8,innerWidth/320));
- const a=50,b=Math.max(164,innerWidth-90),mid=(a+b)/2;
- const scene=scenes[Math.floor(tick/5)%scenes.length],u=tick%5;
- const run=['chase','return','bound','follow'].includes(scene);
- const gap=scale*48;
- let x=mid-gap/2,y=mid+gap/2,df=1,cf=-1,jump=0;
- if(innerWidth<540){x=a;y=b}
- if(run){
-  const out=scene==='chase'||scene==='bound',fast=scene==='bound',left=scene==='return';
-  const start=out?mix(mid-gap/2,a,u<1?u:1):b-gap, end=out?b-gap:mid-gap/2;
-  x=mix(start,end,(u-(out?.45:0))/3.9);y=mix(start+gap,end+gap,(u-(out?0:.45))/3.9);
-  if(left){x=mix(b-gap,a,u/2.5);y=mix(b,a+gap,(u-.35)/2.5);
-    if(u>2.5){x=mix(a,mid-gap/2,(u-2.8)/2.2);y=mix(a+gap,mid+gap/2,(u-2.5)/2.2)}}
-  df=cf=out||left&&u>2.5?1:-1;
-  jump=scale*(fast?13:4)*Math.abs(Math.sin(u*(fast?5:6)));
- }else if(scene==='play'){
-  x-=Math.min(30,(x-a))*Math.sin(u*2)**2;
-  y+=Math.min(30,b-y)*Math.sin(u*2)**2;
-  jump=12*Math.max(0,Math.sin(u*5));
- }else if(scene==='brush'||scene==='cuddle')y-=scale*11;
- const acting=!run&&scene!=='play'&&u<3.2?scene:'';
- dx=x;cx=y;
- setCanvas(dan,x,df);human(tick,run,acting,time<greet);
- setCanvas(dog,y,cf,jump);cat(tick,run,['water','wet','dry'].includes(scene)&&u>2.3,time<petUntil||scene==='cuddle');
- setCanvas(prop,mid+scale*4,1);supplies(scene,u);
-}
-let drawn=false;
-let dockFrame=0;
+// The reserved strip keeps the entire scene clear of content without measuring each frame.
+let lane={left:8,right:innerWidth-60,lift:0}, dockFrame=0, lastPose=-1;
 function overlaps(a,b){
  return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
 }
-function syncCompactDock(){
- dockFrame=0;
- placeGear();
- if(hidden)return;
- const actors=[dan,dog,prop];
- const base=stage.getBoundingClientRect().bottom;
- const boxes=actors.map(el=>{
-  const r=el.getBoundingClientRect(),lift=parseFloat(el.style.marginBottom)||0;
-  const move=parseFloat(el.style.left)||0;return {left:r.left-move,right:r.right-move,top:r.top+lift,bottom:r.bottom+lift};
- });
- const controls=[...document.querySelectorAll('button,input,select,textarea,summary,a,[role=button],audio,footer')];
- const focused=document.activeElement;
- if(focused&&focused!==document.body&&!stage.contains(focused))controls.push(focused);
- // A directory may fill the whole screen with linked illustrations.
- const cards=controls.filter(x=>x.matches('#creations a,.paw-models a')&&x.querySelector('.paw-pic')&&x!==focused);
- const images=cards.map(x=>x.getBoundingClientRect());
- const targets=controls.flatMap(x=>cards.includes(x)?[...x.children].filter(c=>!c.matches('.paw-pic')):[x]);
- const obstacles=targets.filter(el=>!stage.contains(el)&&el.getClientRects().length)
-   .map(el=>el.getBoundingClientRect()).filter(r=>r.bottom>0&&r.top<base&&r.width&&r.height);
- if(focused&&focused!==document.body&&!stage.contains(focused)){
-  const f=focused.getBoundingClientRect();obstacles.push({left:f.left-7,right:f.right+7,top:f.top-7,bottom:f.bottom+7});
- }
- obstacles.push(gear.getBoundingClientRect());
- if(!tools.hidden)obstacles.push(tools.getBoundingClientRect());
- // Use the lowest free lane. Never conceal the pair because a link is underneath.
- const hits=(r,h)=>obstacles.filter(o=>overlaps({left:r.left-2,right:r.right+2,top:r.top-h-3,bottom:r.bottom-h+3},o));
- function lane(group){
-  let h=0;
-  while(group.every(r=>h<=r.top-1)){
-   const collisions=group.flatMap(r=>hits(r,h).map(o=>r.bottom-o.top+4));
-   if(!collisions.length)return h;
-   h=Math.ceil(Math.max(...collisions));
-  }
-  return null;
- }
- const together=lane(boxes);
- const shifts=[];
- actors.forEach((el,i)=>{
-  const r=boxes[i];
-  let lift=together??lane([r]),move=0;
-  if(lift===null){
-   // On a crowded screen, search sideways as well as up.
-   let cost=Infinity;
-   for(let x=2;x+r.right-r.left<innerWidth;x+=10){
-    const candidate={...r,left:x,right:x+r.right-r.left};
-    const h=lane([candidate]),distance=h+Math.abs(x-r.left);
-    if(h!==null&&distance<cost){cost=distance;move=x-r.left;lift=h}
-   }
-  }
-  const origin=parseFloat(el.style.transform.split('(')[1])||0;
-  move=Math.max(2-origin,Math.min(move,innerWidth-origin-el.offsetWidth-2));
-  el.style.left=move+'px';
-  el.style.marginBottom=(lift||0)+'px';
-  el.style.visibility=lift===null?'hidden':'visible';
-  if(i<2){
-   const b={left:r.left+move,right:r.right+move,top:r.top-lift,bottom:r.bottom-lift};
-   el.style.pointerEvents=images.some(o=>overlaps(o,b))?'none':'auto';
-  }
-  shifts.push(lift||0);
-  if(i<2&&lift!==null)obstacles.push({left:r.left+move,right:r.right+move,top:r.top-lift,bottom:r.bottom-lift});
- });
- talk.style.marginBottom=shifts[0]+'px';
+function draw(time){
+ const width=lane.right-lane.left;
+ scale=Math.min(innerHeight<540?1.12:innerWidth<=540?1.34:1.62,width/96);
+ const mid=(lane.left+lane.right)/2, scene=scenes[Math.floor(tick/5)%scenes.length],u=tick%5;
+ const reach=Math.min(305,Math.max(0,width/2-49*scale-4));
+ const run=['chase','return','bound','follow'].includes(scene);
+ const out=scene==='chase'||scene==='bound',back=scene==='return'||scene==='follow';
+ // Smooth position and velocity at scene boundaries, including the wrap to play.
+ const ease=p=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,p)));
+ const walk=out?ease(u/4.7):back?1-ease(u/4.7):0;
+ const excursion=out||back?reach*walk:0;
+ const close=(scene==='brush'||scene==='cuddle')?ease(u)*ease(5-u):0;
+ const spread=scene==='play'?Math.min(23,reach)*Math.sin(Math.PI*u/2.5)**2:0;
+ const gap=scale*(48-5*close)/2+spread;
+ const bob=Math.sin(Math.PI*u/5)**2;
+ const jump=(run?scale*(scene==='bound'?10:3):scene==='play'?9:0)*bob*Math.abs(Math.sin(u*5));
+ dx=mid+excursion-gap;cx=mid+excursion+gap;
+ const acting=!run&&scene!=='play'&&u<3.2?scene:'';
+ setCanvas(dan,dx,back?-1:1);human(tick,run,acting,time<greet);
+ setCanvas(dog,cx,out?1:-1,jump);cat(tick,run,['water','wet','dry'].includes(scene)&&u>2.3,time<petUntil||scene==='cuddle');
+ setCanvas(prop,mid+scale*4,1);supplies(scene,u);
+ lastPose=tick;
+ if(document.getElementById('human'))document.dispatchEvent(new Event('paw-drawn'));
 }
 function scheduleDockCheck(){if(!dockFrame)dockFrame=requestAnimationFrame(syncCompactDock)}
-function placeGear(force=false){
- if(!force&&stage.contains(document.activeElement)&&tools.hidden)return;
- const focused=document.activeElement;
- const blockers=[...document.querySelectorAll('button,input,select,summary,a')].flatMap(element=>{
-  if(stage.contains(element)||element.hidden||element.getClientRects().length===0)return [];
-  const rect=element.getBoundingClientRect();
-  return rect.bottom>0&&rect.top<innerHeight?[{left:rect.left-6,right:rect.right+6,top:rect.top-6,bottom:rect.bottom+6}]:[];
- });
- if(focused instanceof HTMLElement&&focused!==document.body&&focused!==document.documentElement&&!stage.contains(focused)&&focused.getClientRects().length){
-  const rect=focused.getBoundingClientRect();
-  blockers.push({left:rect.left-6,right:rect.right+6,top:rect.top-6,bottom:rect.bottom+6});
- }
- const dockWidth=tools.hidden?46:190,gearWidth=46,gearHeight=46;
- const xs=tools.hidden?[6,(innerWidth-gearWidth)/2,innerWidth-gearWidth-6]:[dockWidth-gearWidth+6,(innerWidth-gearWidth)/2,innerWidth-gearWidth-6];
- const ys=[6,(innerHeight-gearHeight)/2,innerHeight-gearHeight-6];
- const candidates=[];
- for(const x of xs)for(const y of ys)candidates.push([x,y]);
- for(let y=6;y<innerHeight-gearHeight;y+=24)for(const x of xs)candidates.push([x,y]);
- for(const [x,y] of candidates){
-  gear.style.position='fixed';gear.style.left=x+'px';gear.style.top=y+'px';gear.style.right='auto';gear.style.bottom='auto';
-  const boxes=[gear,...(tools.hidden?[]:[tools])].map(element=>element.getBoundingClientRect());
-  if(boxes.every(box=>box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight)&&boxes.every(box=>blockers.every(blocked=>!overlaps(box,blocked))))return;
- }
- if(!tools.hidden){tools.hidden=true;toggle.setAttribute('aria-expanded','false');if(stage.contains(document.activeElement))toggle.focus();placeGear(true);return}
- gear.style.position='fixed';gear.style.right='6px';gear.style.left='auto';gear.style.top='auto';gear.style.bottom='5px';
+function syncCompactDock(){
+ if(dockFrame)cancelAnimationFrame(dockFrame);
+ dockFrame=0;
+ if(document.hidden||dialog.open)return;
+ stage.classList.toggle('is-hidden',hidden);
+ if(document.getElementById('human'))document.dispatchEvent(new Event('paw-drawn'));
+ const wide=innerWidth>=610, end=wide||!tools.hidden?204:60;
+ lane={left:wide?152:tools.hidden?8:4,right:Math.max(115,innerWidth-end),lift:0};
+ if(hidden)return;
+ draw(performance.now());
+ if(!invite.hidden&&!position(invite))dismissHint();
+ if(!talk.hidden)position(talk);
 }
-function refitStage(){
- for(const el of [dan,dog,prop]){el.style.transition='none';el.style.left='0px';el.style.marginBottom='0px'}
- drawn=false;draw(performance.now());placeGear(true);syncCompactDock();
-}
-let resizeTimer;
-addEventListener('resize',()=>{
- clearTimeout(resizeTimer);refitStage();
- resizeTimer=setTimeout(refitStage,160);
-});
-addEventListener("scroll",()=>{placeGear(true);syncCompactDock()},{passive:true});
+function refitStage(){scheduleDockCheck()}
+addEventListener('resize',refitStage);
+window.visualViewport?.addEventListener('resize',refitStage);
+
+document.addEventListener('toggle',scheduleDockCheck,true);
+document.addEventListener('change',scheduleDockCheck,true);
+document.fonts?.ready.then(scheduleDockCheck);
+
 function frame(now){
  if(document.hidden||hidden||dialog.open){last=now;return}
- if(!stopped&&now>freeze&&!stage.querySelector('.actor:focus-visible'))tick+=Math.min(.09,(now-last)/1000);
+ hints(now);
+ if(invite.hidden&&!stopped&&now>freeze&&!stage.querySelector('.actor:focus-visible'))tick+=Math.min(.055,(now-last)/1000);
  last=now;
- if(!stopped||!drawn||now<Math.max(greet,petUntil)+130)draw(now);
- drawn=true;
- syncCompactDock();
+ if(tick!==lastPose||now<Math.max(greet,petUntil)+90)draw(now);
 }
 draw(0);
-document.addEventListener('focusin',syncCompactDock);
-document.addEventListener('focusout',event=>{
- if(stage.contains(event.relatedTarget))return;
- queueMicrotask(()=>{
- const focused=document.activeElement;
 
- if(!stage.contains(focused)){tools.hidden=true;toggle.setAttribute('aria-expanded','false');placeGear()}
- scheduleDockCheck();
- })
+// Safari may blur a menu button on pointer down. Wait for a new focus target
+// before closing the controls, so the pending click can still reach its button.
+document.addEventListener('focusin',event=>{
+ // WebKit temporarily focuses the scroll container before releasing a button.
+ if(event.target!==document.body&&!tools.hidden&&!gear.contains(event.target))toggle.click();
+});
+gear.addEventListener('pointerdown',event=>{
+ const button=event.target.closest('button');
+ if(button)button.focus({preventScroll:true});
 });
 document.addEventListener('visibilitychange',updateLoop);
 for(const item of [dan,dog,prop])item.hidden=hidden;
 updateLoop();
 scheduleDockCheck();
 for(const el of [dog,dan]){
- el.onpointerenter=()=>{freeze=performance.now()+950};
+ el.onpointerenter=()=>{freeze=Math.max(freeze,performance.now()+950)};
  // A focus change can move the character between press and release.
  el.onpointerdown=e=>{
   freeze=performance.now()+1200;
@@ -714,32 +634,228 @@ for(const el of [dog,dan]){
   el.onlostpointercapture=()=>{el.onpointermove=null};
  };
 }
-let greetingTimer;
-function announce(message,language=lang(),delay=2300){
+// Daniel's voice only. The caption stays available when sound is off or a clip cannot load.
+const salutations={
+ "en": [
+  "en-US",
+  "Hey, Dog. Where’d you get that sail?"
+ ],
+ "ar": [
+  "ar-SA",
+  "يا هلا يا دوغ، من وين جبتي الشراع؟"
+ ],
+ "es": [
+  "es-ES",
+  "¡Hola, Dog! ¿Quién te nombró capitana?"
+ ],
+ "fr": [
+  "fr-FR",
+  "Salut, Dog ! Tu m’as gardé une place ?"
+ ],
+ "it": [
+  "it-IT",
+  "Ciao, Dog! Si salpa al tramonto?"
+ ],
+ "cs": [
+  "cs-CZ",
+  "Ahoj, Dog! Kam dnes plujeme?"
+ ],
+ "hi": [
+  "hi-IN",
+  "नमस्ते, डॉग! चाँद तक चलें?"
+ ],
+ "ur": [
+  "ur-PK",
+  "آداب، ڈاگ! کیا چاند تک چلیں؟"
+ ],
+ "ru": [
+  "ru-RU",
+  "Привет, Дог! А мишка с нами?"
+ ],
+ "pt": [
+  "pt-BR",
+  "Oi, Dog! Quem trouxe o mapa?"
+ ],
+ "zh-Hans": [
+  "zh-CN",
+  "你好，Dog！我们要去月亮吗？"
+ ],
+ "zh-Hant": [
+  "zh-TW",
+  "哈囉，Dog！小熊也要上船嗎？"
+ ],
+ "ja": [
+  "ja-JP",
+  "こんにちは、ドッグ！船長は君なの？"
+ ],
+ "ko": [
+  "ko-KR",
+  "안녕, 도그! 달까지 갈까?"
+ ],
+ "de": [
+  "de-DE",
+  "Hallo, Dog! Wer hat denn hier das Kommando?"
+ ],
+ "tr": [
+  "tr-TR",
+  "Merhaba, Dog! Ay’a mı gidiyoruz?"
+ ],
+ "fa": [
+  "fa-IR",
+  "سلام، داگ! خرس کوچولو هم میاد؟"
+ ],
+ "eo": [
+  "eo",
+  "Saluton, Dog! Ĉu ni velu al la luno?"
+ ],
+ "la": [
+  "la",
+  "Salvē, Dog! Quō nāvigāmus?"
+ ],
+ "tok": [
+  "tok",
+  "toki, soweli To! mi tu o tawa mun!"
+ ]
+};
+let clip,serial=0,samples;
+function loadSamples(){
+ if(!samples)samples=new Promise((yes,no)=>{
+  const asset=document.createElement('script');
+  asset.src='/field/hello.js';asset.onload=()=>yes(window.cndHelloClips);
+  asset.onerror=()=>{samples=null;no(new Error('Greeting audio unavailable'))};
+  document.head.append(asset);
+ });
+ return samples;
+}
+function quiet(){
+ ++serial;
+ if(clip){try{clip.stop();clip.disconnect()}catch{}clip=null}
+}
+async function speak(l,allowHidden=false){
+ quiet();
+ if(silent||(hidden&&!allowHidden)||document.hidden||dialog.open)return;
+ const request=serial;
+ try{
+  audio ||= new (window.AudioContext||window.webkitAudioContext)();
+  const [bank]=await Promise.all([loadSamples(),audio.resume()]);
+  const bytes=Uint8Array.from(atob(bank[l]),v=>v.charCodeAt(0));
+  const wave=await audio.decodeAudioData(bytes.buffer);
+  if(request!==serial||silent||document.hidden||(hidden&&!allowHidden)||dialog.open)return;
+  const source=clip=audio.createBufferSource();
+  source.buffer=wave;source.connect(audio.destination);
+  source.onended=()=>{source.disconnect();if(clip===source)clip=null};
+  source.start();
+ }catch{/* Never substitute a system voice. Keep Daniel's words visible. */}
+}
+const invite=document.createElement('button');
+invite.type='button';invite.id='paw-invite';invite.hidden=true;invite.dir='auto';
+dan.after(invite);
+let hintAt=performance.now()+8500,expires=0,greetingTimer;
+function position(node){
+ const r=dan.getBoundingClientRect(),box=stage.getBoundingClientRect();
+ const edge=dog.getBoundingClientRect().right;
+ const width=node.offsetWidth;
+ const before=r.left-width-14,after=edge+14;
+ const inline=before>=8?before:after+width<innerWidth-62?after:null;
+ if(inline!==null&&node.offsetHeight<box.height-4){
+  node.style.left=Math.round(inline)+'px';node.style.bottom=Math.round((box.height-node.offsetHeight)/2)+'px';return true;
+ }
+ const top=box.top-node.offsetHeight-7;
+ const x=Math.max(6,Math.min(innerWidth-node.offsetWidth-6,r.left+(r.width-node.offsetWidth)/2));
+ node.style.left=Math.round(x)+'px';
+ node.style.bottom=Math.ceil(stage.getBoundingClientRect().bottom-Math.max(4,top)-node.offsetHeight)+'px';
+ return top>=4;
+}
+function dismissHint(){
+ const restore=document.activeElement===invite&&!dan.hidden;
+ invite.hidden=true;
+ if(restore)dan.focus({preventScroll:true});
+ hintAt=performance.now()+42000+Math.random()*23000;
+}
+function hints(now){
+ if(!invite.hidden){
+  if(now>expires&&!invite.matches(':focus,:hover'))dismissHint();
+  return;
+ }
+ if(now<hintAt||now<freeze||!talk.hidden||!tools.hidden||reduced.matches||stopped||hidden||
+    dialog.open||dan.style.visibility==='hidden'||document.querySelector('details[open] summary:focus,dialog[open],input:focus,textarea:focus,select:focus,.dog-options:hover'))return;
+ invite.textContent=w[5];invite.lang=lang();invite.hidden=false;
+ const fits=position(invite),r=invite.getBoundingClientRect();
+ const blocked=!fits||[...document.querySelectorAll('button,a,summary,select,input,textarea,audio,[role=button]')]
+   .some(e=>e!==invite&&e.getClientRects().length&&(!stage.contains(e)?r.bottom<=stage.getBoundingClientRect().top:true)&&overlaps(r,e.getBoundingClientRect()));
+ if(blocked){invite.hidden=true;hintAt=now+5000;return}
+ expires=now+6200;
+}
+invite.addEventListener('keydown',e=>{if(e.key==='Escape'){dismissHint();e.preventDefault()}});
+invite.addEventListener('blur',()=>{if(!invite.hidden&&expires<performance.now())dismissHint()});
+function announce(message,language=lang(),delay=2600){
  talk.lang=language;talk.dir='auto';talk.hidden=false;talk.textContent=message;
  live.lang=language;live.textContent='';
  queueMicrotask(()=>{live.textContent=message});
- talk.style.left=Math.max(6,Math.min(innerWidth-talk.offsetWidth-6,dx-talk.offsetWidth/2))+'px';
+ position(talk);
  clearTimeout(greetingTimer);greetingTimer=setTimeout(()=>talk.hidden=true,delay);
 }
-dan.onclick=()=>{
+function caption(l){
+ const text=salutations[l][1];
+ const label=document.querySelector('.field-answer,.study-greeting');
+ if(label){
+  label.lang=l;label.dir='auto';label.textContent=text;
+  const names=document.querySelectorAll('.dog-options a');
+  const option=[...names].find(a=>a.dataset.reading===l||a.lang===l||a.lang.startsWith(l+'-'));
+  if(option)label.dataset.language=option.textContent.trim();
+  if(hidden)label.setAttribute('role','status');
+ }
+ return text;
+}
+document.addEventListener('cnd-hello',e=>{
+ const id=e.detail?.id;
+ if(!Object.hasOwn(salutations,id)||!e.target.matches('button.listen'))return;
+ caption(id);if(!hidden)announce(salutations[id][1],id,4450);
+ speak(id,true);
+});
+function hello(){
  const l=languages[next];next=(next+1)%languages.length;
- greet=freeze=performance.now()+1800;
- announce(copy[l][0],l);
-};
+ greet=performance.now()+2200;freeze=greet+2300;
+ const greeting=caption(l);
+ if(!hidden)announce(greeting,l,4450);
+ speak(l,true);
+}
+dan.onclick=()=>{dismissHint();hello()};
+invite.onclick=()=>dog.click();
+function cancelPending(){
+ quiet();dismissHint();talk.hidden=true;clearTimeout(greetingTimer);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPending()});
+addEventListener('pagehide',cancelPending);
 const patience=()=>6+Math.floor(Math.random()*9);
 let left=patience(),lastPet=0,sequence=0;
 let lastPurrAnnouncement=-Infinity;
-dog.onclick=()=>{
+dog.onclick=()=>petDog(!invite.hidden);
+const storyPet=document.querySelector('[data-field-pet]');
+if(storyPet){storyPet.hidden=false;storyPet.addEventListener('click',()=>{
+ petDog(true);
+ // On small screens an extra speech bubble can obscure the invitation itself.
+ // Keep the permanent caption in view while the live region announces the same line.
+ const caption=document.querySelector('.field-answer');
+ if(caption&&matchMedia('(max-width:780px)').matches){
+  talk.hidden=true;
+  const bottom=caption.getBoundingClientRect().bottom;
+  const edge=document.body.getBoundingClientRect().bottom;
+  if(bottom>edge-12)document.body.scrollBy({top:bottom-edge+12,behavior:'instant'});
+ }
+})}
+function petDog(invited){
+ if(hidden){hello();return}
+ dismissHint();
  const now=performance.now();
  if(now-lastPet>14000)left=patience();
  lastPet=now;petUntil=freeze=now+1250;
- if(--left===0){voice(true);swat();return}
- voice(false);
- if(now-lastPurrAnnouncement>2500){lastPurrAnnouncement=now;announce(w[11])}
+ if(!invited&&--left===0){quiet();voice(true);swat();return}
+ if(invited)hello();else{quiet();voice(false)}
+ if(!invited&&now-lastPurrAnnouncement>2500){lastPurrAnnouncement=now;announce(w[11])}
  for(let i=-1;i<=1;i++){
   const h=document.createElement('span');h.className='hearts';h.setAttribute('aria-hidden','true');
-  h.textContent='♥';h.style.left=(cx+12*i-10)+'px';stage.append(h);
+  h.textContent='♥';h.style.left=(cx+12*i-10)+'px';h.style.marginBottom=lane.lift+'px';stage.append(h);
   if(!reduced.matches)h.animate([{transform:'translateY(0)',opacity:1},{transform:'translate('+i*24+'px,-75px)',opacity:0}],{duration:850+i*90,fill:'forwards'});
   setTimeout(()=>h.remove(),1000);
  }
@@ -794,4 +910,4 @@ dialog.addEventListener('close',updateLoop);
 })();
 
 // Load site preferences outside the companion animation.
-{const editionScript=document.createElement('script');editionScript.src='/locale/editions.js?v=homes3';document.head.append(editionScript)}
+{const editionScript=document.createElement('script');editionScript.src='/locale/editions.js?v=field2';document.head.append(editionScript)}

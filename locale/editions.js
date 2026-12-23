@@ -69,17 +69,553 @@ const find=id=>entries.find(e=>e[0]===id);
 const labLink=(l,id)=>labURL+'?lang='+encodeURIComponent(l)+(id?'&sample='+encodeURIComponent(id):'');
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
- if(x.origin===site&&x.pathname==='/'&&Object.hasOwn(translatedNav,id)){
+ if(x.origin===site&&x.pathname.endsWith('/whats-in-a-name/')&&Object.hasOwn(words,id)){
+  x.pathname='/'+(id==='en'?'':id.toLowerCase()+'/')+'whats-in-a-name/';
+  x.searchParams.delete('reading');
+ }else if(x.origin===site&&x.pathname==='/'&&Object.hasOwn(translatedNav,id)){
   x.pathname='/'+id.toLowerCase()+'/';x.searchParams.delete('reading');
  }else x.searchParams.set('reading',id);
  return x.href;
 };
 function link(text,href,cls){const a=el('a',text,cls);a.href=href;return a}
+const fieldText={
+ "en": [
+  "She’s a cat. I gave her a box. She added a sail.",
+  "“You’re on the night shift.”",
+  "Dog reaches for the moon from a cardboard boat. A teddy bear keeps watch.",
+  "Tap Daniel to hear a hello. Pet Dog and see how many pats she’ll allow.",
+  "Use the three dots to pause, mute or hide them.",
+  "Reading",
+  "Section",
+  "Review",
+  "Find",
+  "Previous",
+  "Next",
+  "All",
+  "AI-assisted",
+  "Machine draft",
+  "Unchanged",
+  "Missing",
+  "Compare the English originals with ten draft translations. Names, formulas and language examples keep their original spelling.",
+  "No matches",
+  "English"
+ ],
+ "ar": [
+  "هي قطوة. عطيتها كرتون، وركّبت له شراع.",
+  "«عليك خفارة الليل.»",
+  "دوغ تمدّ كفّها للقمر من قارب كرتون، والدبدوب يراقب.",
+  "اضغط على دانيال عشان تسمع التحية. ملّس على دوغ وشف متى تقول بس.",
+  "من الثلاث نقاط تقدر توقف الحركة أو تكتم الصوت أو تخفيهم.",
+  "القراءة",
+  "القسم",
+  "المراجعة",
+  "بحث",
+  "السابق",
+  "التالي",
+  "الكل",
+  "بمساعدة الذكاء الاصطناعي",
+  "مسودة آلية",
+  "بدون تغيير",
+  "ناقص",
+  "قارن الأصل الإنجليزي بمسودات الترجمة العشر. تبقى الأسماء والمعادلات والأمثلة اللغوية بصيغتها الأصلية.",
+  "ما لقينا نتيجة",
+  "الإنجليزية"
+ ],
+ "es": [
+  "Es una gata. Le di una caja y ella le puso una vela.",
+  "«Te toca la guardia de noche».",
+  "Dog intenta tocar la luna desde un barco de cartón. Un osito hace guardia.",
+  "Toca a Daniel para oír un saludo. Acaricia a Dog y descubre cuándo dice basta.",
+  "Usa los tres puntos para pausar, silenciar u ocultarlos.",
+  "Lectura",
+  "Sección",
+  "Revisión",
+  "Buscar",
+  "Anterior",
+  "Siguiente",
+  "Todo",
+  "Con ayuda de IA",
+  "Borrador automático",
+  "Sin cambios",
+  "Falta",
+  "Compara el original en inglés con diez traducciones provisionales. Se conservan los nombres, las fórmulas y los ejemplos lingüísticos.",
+  "Sin resultados",
+  "Inglés"
+ ],
+ "fr": [
+  "C’est une chatte. Je lui ai donné un carton. Elle y a mis une voile.",
+  "« À toi le quart de nuit. »",
+  "Sur un bateau en carton, Dog tend la patte vers la lune. Un ourson monte la garde.",
+  "Touche Daniel pour entendre un bonjour. Caresse Dog et vois quand elle en a assez.",
+  "Les trois points permettent de les mettre en pause, de couper le son ou de les masquer.",
+  "Lecture",
+  "Section",
+  "Révision",
+  "Rechercher",
+  "Précédent",
+  "Suivant",
+  "Tout",
+  "Avec IA",
+  "Traduction automatique",
+  "Identique",
+  "Manquant",
+  "Compare l’original anglais à dix traductions provisoires. Les noms, formules et exemples linguistiques restent dans leur langue d’origine.",
+  "Aucun résultat",
+  "Anglais"
+ ],
+ "it": [
+  "È una gatta. Le ho dato una scatola. Lei ci ha messo una vela.",
+  "«Stasera fai tu la guardia.»",
+  "Dog cerca di toccare la luna da una barca di cartone. Un orsetto fa la guardia.",
+  "Tocca Daniel per sentire un saluto. Accarezza Dog e scopri quando ne ha abbastanza.",
+  "Usa i tre puntini per mettere in pausa, togliere l’audio o nasconderli.",
+  "Lettura",
+  "Sezione",
+  "Revisione",
+  "Cerca",
+  "Indietro",
+  "Avanti",
+  "Tutto",
+  "Con IA",
+  "Bozza automatica",
+  "Invariato",
+  "Mancante",
+  "Confronta l’originale inglese con dieci traduzioni provvisorie. Nomi, formule ed esempi linguistici restano nella forma originale.",
+  "Nessun risultato",
+  "Inglese"
+ ],
+ "cs": [
+  "Je to kočka. Dal jsem jí krabici. Přidala k ní plachtu.",
+  "„Ty máš noční hlídku.“",
+  "Dog natahuje tlapku z papírové lodi k měsíci. Medvídek drží hlídku.",
+  "Klepni na Daniela a uslyšíš pozdrav. Pohlaď Dog a zjisti, kolik toho snese.",
+  "Tři tečky umožňují pozastavit pohyb, vypnout zvuk nebo obě postavičky skrýt.",
+  "Čtení",
+  "Oddíl",
+  "Kontrola",
+  "Hledat",
+  "Předchozí",
+  "Další",
+  "Vše",
+  "S pomocí AI",
+  "Strojový překlad",
+  "Beze změny",
+  "Chybí",
+  "Porovnej anglický originál s deseti návrhy překladů. Jména, vzorce a jazykové ukázky zůstávají v původním znění.",
+  "Bez výsledků",
+  "Angličtina"
+ ],
+ "hi": [
+  "वह एक बिल्ली है। मैंने उसे एक डिब्बा दिया। उसने उस पर पाल लगा दिया।",
+  "“रात का पहरा आपका है।”",
+  "डॉग गत्ते की नाव से चाँद की ओर पंजा बढ़ाती है। एक टेडी बियर पहरा देता है।",
+  "अभिवादन सुनने के लिए डैनियल पर टैप करें। डॉग को सहलाएँ और देखें कि वह कब रुकने को कहती है।",
+  "तीन बिंदुओं से आप हरकत रोक सकते हैं, आवाज़ बंद कर सकते हैं या दोनों को छिपा सकते हैं।",
+  "पाठ",
+  "खंड",
+  "समीक्षा",
+  "खोजें",
+  "पिछला",
+  "अगला",
+  "सभी",
+  "एआई की मदद से",
+  "मशीनी मसौदा",
+  "अपरिवर्तित",
+  "अनुपलब्ध",
+  "अंग्रेज़ी मूल की तुलना दस अनुवादों के मसौदों से करें। नाम, सूत्र और भाषाओं के उदाहरण मूल रूप में हैं।",
+  "कोई नतीजा नहीं",
+  "अंग्रेज़ी"
+ ],
+ "ur": [
+  "وہ ایک بلی ہے۔ میں نے اسے ڈبا دیا۔ اس نے اس پر بادبان لگا دیا۔",
+  "«رات کا پہرہ آپ کا ہے۔»",
+  "ڈاگ گتے کی کشتی سے چاند کی طرف پنجہ بڑھاتی ہے۔ کھلونا ریچھ پہرہ دے رہا ہے۔",
+  "سلام سننے کے لیے ڈینیئل پر ٹیپ کریں۔ ڈاگ کو سہلائیں اور دیکھیں وہ کب منع کرتی ہے۔",
+  "تین نقطوں سے حرکت روکیں، آواز بند کریں یا دونوں کو چھپائیں۔",
+  "پڑھائی",
+  "حصہ",
+  "جائزہ",
+  "تلاش",
+  "پچھلا",
+  "اگلا",
+  "سب",
+  "مصنوعی ذہانت کی مدد سے",
+  "مشینی مسودہ",
+  "بغیر تبدیلی",
+  "غائب",
+  "انگریزی اصل کا دس تراجم کے مسودوں سے موازنہ کریں۔ نام، فارمولے اور زبانوں کی مثالیں اصل صورت میں ہیں۔",
+  "کوئی نتیجہ نہیں",
+  "انگریزی"
+ ],
+ "ru": [
+  "Она кошка. Я дал ей коробку. Она подняла парус.",
+  "«Ночная вахта за тобой».",
+  "Дог тянется лапой к луне из картонной лодки. Плюшевый мишка стоит на вахте.",
+  "Нажми на Даниэля, чтобы услышать приветствие. Погладь Дог и узнай, когда она скажет «хватит».",
+  "Нажми на три точки, чтобы остановить движение, выключить звук или скрыть обоих.",
+  "Чтение",
+  "Раздел",
+  "Проверка",
+  "Поиск",
+  "Назад",
+  "Вперёд",
+  "Все",
+  "С помощью ИИ",
+  "Машинный перевод",
+  "Без изменений",
+  "Нет перевода",
+  "Сравни английский оригинал с десятью черновыми переводами. Имена, формулы и языковые примеры сохранены в исходном виде.",
+  "Ничего не найдено",
+  "Английский"
+ ],
+ "pt": [
+  "Ela é uma gata. Dei uma caixa a ela. Ela colocou uma vela.",
+  "“O turno da noite é seu.”",
+  "Dog estica a pata em direção à lua em um barco de papelão. Um ursinho fica de vigia.",
+  "Toque no Daniel para ouvir um olá. Faça carinho na Dog e veja quando ela diz chega.",
+  "Use os três pontos para pausar, silenciar ou esconder os dois.",
+  "Leitura",
+  "Seção",
+  "Revisão",
+  "Buscar",
+  "Anterior",
+  "Próximo",
+  "Tudo",
+  "Com ajuda de IA",
+  "Rascunho automático",
+  "Sem alteração",
+  "Faltando",
+  "Compare o original em inglês com dez traduções preliminares. Nomes, fórmulas e exemplos de idiomas mantêm a forma original.",
+  "Nenhum resultado",
+  "Inglês"
+ ],
+ "zh-Hans": [
+  "她是只猫。我给了她一个纸箱。她给纸箱装上了帆。",
+  "“今晚你值班。”",
+  "Dog 在纸箱船上伸爪去够月亮。小熊在放哨。",
+  "点一下 Daniel，听听他怎么打招呼。摸摸 Dog，看看她什么时候喊停。",
+  "点三个圆点可暂停、静音或隐藏他们。",
+  "读法",
+  "章节",
+  "审校",
+  "查找",
+  "上一页",
+  "下一页",
+  "全部",
+  "AI 辅助",
+  "机器初译",
+  "未改动",
+  "缺失",
+  "将英语原文与十种译文初稿进行对照。名称、公式和语言示例保留原文。",
+  "没有匹配项",
+  "英语"
+ ],
+ "zh-Hant": [
+  "她是隻貓。我給了她一個紙箱。她替紙箱裝上了帆。",
+  "「今晚你值班。」",
+  "Dog 在紙箱船上伸爪去搆月亮。小熊在站崗。",
+  "點一下 Daniel，聽聽他怎麼打招呼。摸摸 Dog，看看她什麼時候喊停。",
+  "點三個圓點可暫停、靜音或隱藏他們。",
+  "讀法",
+  "章節",
+  "校對",
+  "搜尋",
+  "上一頁",
+  "下一頁",
+  "全部",
+  "AI 輔助",
+  "機器初譯",
+  "未變更",
+  "缺少",
+  "將英語原文與十種翻譯初稿對照。名稱、公式和語言範例保留原文。",
+  "找不到符合的項目",
+  "英語"
+ ],
+ "ja": [
+  "ドッグは猫です。箱をあげたら、帆をつけました。",
+  "「今夜の見張りはよろしくね。」",
+  "段ボールの船から月に手を伸ばすドッグ。クマのぬいぐるみが見張りをしています。",
+  "ダニエルをタップして挨拶を聞こう。ドッグは何回までなでさせてくれるかな。",
+  "三つの点から動きや音を止めたり、二人を隠したりできます。",
+  "読み方",
+  "セクション",
+  "確認",
+  "検索",
+  "前へ",
+  "次へ",
+  "すべて",
+  "AI 補助",
+  "機械翻訳",
+  "変更なし",
+  "未翻訳",
+  "英語の原文と10種類の下訳を比較できます。名前や数式、言語の例は元のままです。",
+  "一致する項目なし",
+  "英語"
+ ],
+ "ko": [
+  "도그는 고양이예요. 상자를 줬더니 돛을 달았어요.",
+  "“오늘 밤 당직은 네 차례야.”",
+  "도그가 종이 상자 배에서 달을 향해 앞발을 뻗어요. 곰 인형이 망을 봐요.",
+  "다니엘을 누르면 인사를 들을 수 있어요. 도그를 몇 번까지 쓰다듬을 수 있을까요?",
+  "점 세 개를 눌러 움직임이나 소리를 멈추거나 둘 다 숨기세요.",
+  "읽기",
+  "섹션",
+  "검토",
+  "검색",
+  "이전",
+  "다음",
+  "전체",
+  "AI 지원",
+  "기계 번역 초안",
+  "변경 없음",
+  "누락",
+  "영어 원문과 10가지 번역 초안을 비교해 보세요. 이름과 수식, 언어 예시는 원문을 유지합니다.",
+  "검색 결과 없음",
+  "영어"
+ ],
+ "de": [
+  "Sie ist eine Katze. Ich gab ihr einen Karton. Sie setzte ein Segel.",
+  "„Du hast heute Nacht Wache.“",
+  "Dog streckt die Pfote aus einem Pappboot zum Mond. Ein Teddybär hält Wache.",
+  "Tippe auf Daniel, um einen Gruß zu hören. Streichle Dog und finde heraus, wann es ihr reicht.",
+  "Über die drei Punkte kannst du die beiden anhalten, stummschalten oder ausblenden.",
+  "Lesart",
+  "Abschnitt",
+  "Prüfung",
+  "Suchen",
+  "Zurück",
+  "Weiter",
+  "Alle",
+  "Mit KI",
+  "Maschinenübersetzung",
+  "Unverändert",
+  "Fehlt",
+  "Vergleiche das englische Original mit zehn Übersetzungsentwürfen. Namen, Formeln und Sprachbeispiele bleiben im Original.",
+  "Keine Treffer",
+  "Englisch"
+ ],
+ "tr": [
+  "O bir kedi. Ona bir kutu verdim. O da bir yelken taktı.",
+  "“Gece nöbeti sende.”",
+  "Dog karton tekneden aya uzanıyor. Oyuncak ayı nöbet tutuyor.",
+  "Bir selam duymak için Daniel’e dokun. Dog’u okşa ve ne zaman yeter diyeceğini gör.",
+  "Üç noktadan hareketi durdurabilir, sesi kapatabilir veya ikisini gizleyebilirsin.",
+  "Okuma",
+  "Bölüm",
+  "İnceleme",
+  "Ara",
+  "Önceki",
+  "Sonraki",
+  "Tümü",
+  "Yapay zekâ destekli",
+  "Makine taslağı",
+  "Değişmedi",
+  "Eksik",
+  "İngilizce aslı on taslak çeviriyle karşılaştır. Adlar, formüller ve dil örnekleri özgün haliyle kalır.",
+  "Sonuç yok",
+  "İngilizce"
+ ],
+ "fa": [
+  "او یک گربه است. به او یک جعبه دادم. برایش بادبان گذاشت.",
+  "«امشب نگهبانی با توست.»",
+  "داگ از قایق مقوایی پنجه‌اش را به سوی ماه دراز می‌کند. خرس عروسکی نگهبانی می‌دهد.",
+  "برای شنیدن سلام روی دنیل بزن. داگ را نوازش کن و ببین کی می‌گوید بس است.",
+  "با سه نقطه می‌توانی حرکت یا صدا را متوقف کنی یا هر دو را پنهان کنی.",
+  "خوانش",
+  "بخش",
+  "بازبینی",
+  "جست‌وجو",
+  "قبلی",
+  "بعدی",
+  "همه",
+  "با کمک هوش مصنوعی",
+  "پیش‌نویس ماشینی",
+  "بدون تغییر",
+  "ناقص",
+  "اصل انگلیسی را با ده پیش‌نویس ترجمه مقایسه کن. نام‌ها، فرمول‌ها و نمونه‌های زبانی به شکل اصلی می‌مانند.",
+  "نتیجه‌ای پیدا نشد",
+  "انگلیسی"
+ ],
+ "eo": [
+  "Ŝi estas kato. Mi donis al ŝi skatolon. Ŝi aldonis velon.",
+  "«Vi gardos ĉi-nokte.»",
+  "Dog etendas piedon al la luno el kartona boato. Ludurso gardas.",
+  "Tuŝu Daniel por aŭdi saluton. Karesu Dog kaj vidu, kiam ŝi diras sufiĉe.",
+  "Per la tri punktoj vi povas paŭzigi, silentigi aŭ kaŝi ilin.",
+  "Legaĵo",
+  "Sekcio",
+  "Kontrolo",
+  "Serĉi",
+  "Antaŭa",
+  "Sekva",
+  "Ĉiuj",
+  "Kun helpo de AI",
+  "Maŝina malneto",
+  "Senŝanĝa",
+  "Mankas",
+  "Komparu la anglan originalon kun dek provizoraj tradukoj. Nomoj, formuloj kaj lingvaj ekzemploj restas en la originala formo.",
+  "Neniu rezulto",
+  "Angla"
+ ],
+ "la": [
+  "Feles est. Capsam ei dedi. Illa velum addidit.",
+  "«Tu noctu vigilabis.»",
+  "Dog e navicula chartacea ad lunam pedem tendit. Ursulus vigilat.",
+  "Tange Danielem ut salutationem audias. Demulce Dog dum patitur.",
+  "Tribus punctis motum sistere, sonum tollere aut ambos celare potes.",
+  "Lectio",
+  "Pars",
+  "Recognitio",
+  "Quaere",
+  "Retro",
+  "Porro",
+  "Omnia",
+  "Arte adiuta",
+  "Versio machinalis",
+  "Immutata",
+  "Deest",
+  "Confer textum Anglicum cum decem versionibus nondum perfectis. Nomina, formulae et exempla linguarum manent.",
+  "Nihil inventum",
+  "Anglice"
+ ],
+ "tok": [
+  "ona li soweli suwi. mi pana e poki tawa ona. ona li pana e len kon.",
+  "“sina o awen lukin lon tenpo pimeja.”",
+  "soweli To li lon tomo tawa telo pi lipu kiwen li wile luka e mun. soweli musi li awen lukin.",
+  "o luka e jan Tanije la sina kute e toki pona. o luka suwi e soweli To. tenpo seme la ona li wile ala?",
+  "o luka e sike lili tu wan la sina ken pini e tawa e kalama e lukin.",
+  "toki",
+  "kipisi",
+  "lukin",
+  "o alasa",
+  "monsi",
+  "sinpin",
+  "ale",
+  "ilo sona li pona e ni",
+  "ilo li ante",
+  "sama",
+  "ala",
+  "o lukin e toki Inli e toki ante luka luka. nimi en nasin nanpa en sitelen pi toki ante li awen.",
+  "ijo ala",
+  "toki Inli"
+ ]
+};
+const editionId=annex?locale:find(reading)&&Object.hasOwn(words,reading)?reading:locale;
+const labelsForPage=fieldText[editionId]||fieldText.en;
+const isEdition=Object.hasOwn(translatedNav,editionId);
+const special=/^\/(language-lab|companions|translations)\//;
+const homeFor=id=>site+'/'+(id==='en'?'':id.toLowerCase()+'/');
+const rtl=id=>['ar','fa','ur'].includes(id);
+function setLanguage(id){
+ if(root.lang!==id)root.lang=id;
+ root.dir=rtl(id)?'rtl':'ltr';
+}
+function updateAnnex(){
+ if(!annex)return;
+ setLanguage(locale);
+ const a=labelsForPage;
+ const body=document.querySelector('main');
+ const intro=document.querySelector('body>header,body>.lab-window>header');
+ const human=document.getElementById('human');
+ if(!labRoot){
+  const title=human?copy[11]:copy[10];
+  document.title=title+' | catnamed.dog';
+  const h=(human?body:intro)?.querySelector('h1')||document.querySelector('h1');
+  if(h)h.textContent=title;
+  const parent=h?.parentElement;
+  const small=parent?.querySelector('small');
+  if(small)small.textContent='catnamed.dog / '+copy[0];
+  const back=parent?.querySelector('a[href="/"]');
+  if(back){back.textContent=copy[14];back.href=homeFor(locale)}
+  if(human){
+   const paragraphs=body.querySelectorAll('p');
+   paragraphs[0].textContent=a[3];paragraphs[1].textContent=a[4];
+   for(const [id,key] of [['human','paw-dan'],['cat','paw-dog']]){
+    const actor=document.getElementById(key);
+    const link=document.getElementById(id);
+    const label=()=>link.setAttribute('aria-label',actor.getAttribute('aria-label'));
+    label();new MutationObserver(label).observe(actor,{attributeFilter:['aria-label']});
+   }
+  }else if(document.getElementById('filter')){
+   parent.querySelector('p').textContent=a[16];
+   const field=k=>document.getElementById(k);
+   for(const [i,k] of ['lang','section','filter','search'].entries()){
+    field(k).closest('label').firstChild.textContent=a[5+i]+' ';
+   }
+   field('prev').textContent=a[9];field('next').textContent=a[10];
+   field('section').options[0].textContent=a[11];
+   [...field('filter').options].forEach((o,i)=>o.textContent=a[11+i]);
+   const footer=document.querySelector('footer');
+   if(footer&&locale!=='en'){
+    const source=el('details'),summary=el('summary',a[18]+' · NLLB-200');
+    const original=el('p',footer.textContent);original.lang='en';original.dir='ltr';
+    source.append(summary,original);footer.replaceChildren(source);
+   }
+   const status={'AI-assisted':a[12],draft:a[13],literal:a[14],'needs translation':a[15],'playful rendering':copy[4],edited:a[7]};
+   window.cndDesk={status,empty:a[17],missing:a[15]};
+   if(!location.hash&&isEdition)field('lang').value=locale;
+   field('lang').dispatchEvent(new Event('input'));
+  }
+ }
+}
+// Keep locale and activity independent. Only the three first-party hosts take locale routes.
+function sameActivity(id){
+ const u=new URL(location.href);u.searchParams.set('lang',id);
+ const sample=document.getElementById('study-choice')?.value;
+ if(sample)u.searchParams.set('sample',sample);
+ const readingChoice=document.getElementById('lang')?.value;
+ if(readingChoice&&u.pathname==='/translations/')u.hash=readingChoice;
+ return u.href;
+}
+function preserve(a,base,id){
+ const source=new URL(base,location.href);
+ const current=new URL(location.href);
+ const params=new URLSearchParams(source.search);
+ const nativeState=document.querySelector('.locale-options a[lang^="en"]');
+ if(nativeState){
+  const link=new URL(nativeState.href);
+  for(const key of ['scene','compare','en','ar','tokens','context']){
+    if(link.searchParams.has(key))params.set(key,link.searchParams.get(key));else params.delete(key);
+  }
+ }
+ params.delete('reading');
+ if(id)params.set('reading',id);
+ source.search=params.toString();
+ if(current.hash)source.hash=current.hash;
+ if(a.href!==source.href)a.href=source.href;
+}
+function routePage(){
+ const active=annex?locale:reading;
+ if(!isEdition&&!annex)return;
+ const hosts=['catnamed.dog','room.catnamed.dog','studio.catnamed.dog'];
+ function fix(a){
+  const raw=a.getAttribute('href');
+  if(!raw||raw.startsWith('#')||a.closest('.dog-options,.cnd-language-picker,.locale-picker,.reading-note,.study-actions,.lab-destination'))return;
+  const u=new URL(a.href,location.href);
+  if(!hosts.includes(u.hostname)||!u.pathname.endsWith('/')||u.protocol!=='https:')return;
+  if(special.test(u.pathname))u.searchParams.set('lang',active);
+  else if(isEdition){
+   if(u.origin===site&&u.pathname==='/'+active.toLowerCase()+'/')return;
+   const updated=visit(u,active);if(a.href!==updated)a.href=updated;return;
+  }
+  if(a.href!==u.href)a.href=u.href;
+ }
+ const repair=node=>{
+  if(node.nodeType!==1)return;
+  if(node.matches('a[href]'))fix(node);
+  node.querySelectorAll('a[href]').forEach(fix);
+ };
+ repair(document.body);
+ new MutationObserver(rs=>{
+  for(const r of rs)if(r.type==='attributes')fix(r.target);else r.addedNodes.forEach(repair);
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+}
+
 if(annex){
  const holder=document.getElementById('cnd-extra-nav');
  const navLang=Object.hasOwn(window.dogHeaders,locale)?locale:'en';
  holder.innerHTML=window.dogHeaders[navLang];
- if(labRoot&&Object.hasOwn(translatedNav,locale)){
+ if(Object.hasOwn(translatedNav,locale)){
   const texts=translatedNav[locale],nav=holder.querySelector('nav');
   const menu=holder.querySelector('.cnd-language-picker');
   menu.lang=locale;menu.dir=locale==='fa'?'rtl':'ltr';
@@ -116,13 +652,25 @@ if(annex){
    note.textContent=kind===5?(['wak','aure'].includes(id)?copy[13]:copy[12]):copy[kind];
    jump.hidden=false;
    jump.href=kind===1?site+'/'+(id==='en'?'':id+'/'):visit(site+'/',id);
-   desk.href=site+'/translations/'+([1,5].includes(kind)?'':'#'+id);
+   desk.href=site+'/translations/?lang='+locale+([1,5].includes(kind)?'':'#'+id);
+   pair.href=site+'/companions/?lang='+locale;
+   if(kind===5)jump.hidden=true;
   };
   const chosen=url.searchParams.get('sample');
-  select.value=options.some(o=>o[0]===chosen)?chosen:'tr';
+  select.value=options.some(o=>o[0]===chosen)?chosen:locale;
   select.onchange=()=>{render();url.searchParams.set('sample',select.value);history.replaceState(null,'',url)};
-  const actions=el('div',null,'study-actions');actions.append(jump,desk,pair);
-  sheet.append(source,choose,select,output,note,actions);labRoot.replaceChildren(intro,sheet);render();
+  const listen=el('button',document.getElementById('paw-dan')?.getAttribute('aria-label')||copy[11],'study-go listen');
+  listen.type='button';
+  const spoken=el('bdi',null,'study-greeting');spoken.dir='auto';
+  const syncListen=()=>{
+   listen.hidden=!Object.hasOwn(words,select.value);
+   listen.textContent=document.getElementById('paw-dan')?.getAttribute('aria-label')||copy[11];
+   spoken.textContent='';
+  };
+  listen.onclick=()=>{listen.dispatchEvent(new CustomEvent('cnd-hello',{bubbles:true,detail:{id:select.value}}))};
+  select.addEventListener('change',syncListen);
+  const actions=el('div',null,'study-actions');actions.append(listen,spoken,jump,desk,pair);
+  sheet.append(source,choose,select,output,note,actions);labRoot.replaceChildren(intro,sheet);render();syncListen();
  }
 }
 function install(header){
@@ -135,23 +683,37 @@ function install(header){
  if(!native.length)return;
  const base=native.find(a=>a.lang.startsWith('en'))?.href||location.href;
  const ui=annex?locale:(find(reading)&&Object.hasOwn(words,reading)?reading:(picker.lang||root.lang).split('-')[0]),labels=(words[ui]||words.en).split('|');
- const dest=link(labels[0],labLink(ui,find(reading)?reading:null),'cnd-link lab-destination');
+ const dest=link(labels[0],labLink(ui,find(reading)?reading:labRoot?document.getElementById('study-choice')?.value:null),'cnd-link lab-destination');
  dest.lang=ui;if(labRoot)dest.setAttribute('aria-current','page');nav.append(dest);
  menu.classList.add('dog-options');
  function row(a){
   if(menu.tagName==='UL'){const li=el('li');li.append(a);return li}return a;
  }
- if(labRoot)for(const a of native){a.href=labLink(a.lang.split('-')[0],url.searchParams.get('sample'))}
- if(annex&&!labRoot)for(const a of native)a.removeAttribute('aria-current');
+ const refreshLinks=()=>{
+  for(const a of native){
+   if(annex)a.href=sameActivity(a.lang.split('-')[0]);
+   else preserve(a,a.href,null);
+  }
+  for(const a of menu.querySelectorAll('a[data-reading]')){
+   const id=a.dataset.reading;
+   if(split(id)!==2)continue;
+   if(annex)a.href=sameActivity(id);
+   else preserve(a,visit(base,id),new URL(visit(base,id)).searchParams.get('reading'));
+  }
+ };
+ picker.addEventListener('toggle',refreshLinks);
+ picker.addEventListener('focusin',refreshLinks);
+ addEventListener('hashchange',refreshLinks);
+ document.addEventListener('change',()=>queueMicrotask(refreshLinks));
  const label=n=>{const title=el('span',labels[n],'dog-option-group');const wrap=row(title);wrap.classList.add('dog-group-row');return wrap};
  menu.prepend(label(1));
  for(const n of [2,4,5]){
   menu.append(label(n));
   for(const [id,name] of entries.filter(e=>split(e[0])===n)){
-   const href=labRoot?labLink(n===2?id:ui,id):visit(base,id);
+   const href=n>2?labLink(ui,id):annex?sameActivity(id):visit(base,id);
    const a=link(name,href,'dog-option');a.dataset.reading=id;a.dir='auto';
    if(n<4)a.lang=id;
-   if((reading===id&&!labRoot)||(labRoot&&locale===id)){
+   if((reading===id&&!labRoot)||(annex&&locale===id)){
     native.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');
     const summary=picker.querySelector('summary'),nameNode=summary.querySelector('bdi,span');
     if(nameNode){nameNode.textContent=name;nameNode.lang=id}
@@ -160,12 +722,16 @@ function install(header){
    menu.append(row(a));
   }
  }
+ refreshLinks();
  picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus()}});
  picker.addEventListener('toggle',()=>{if(picker.open)menu.scrollTop=0});
  document.addEventListener('pointerdown',e=>{if(picker.open&&!picker.contains(e.target))picker.open=false});
  if(reading&&location.hostname==='studio.catnamed.dog')for(const a of native){const fresh=a.cloneNode(true);fresh.removeAttribute('data-lang');a.replaceWith(fresh)}
 }
 document.querySelectorAll('.cnd-header,header.mast').forEach(install);
+updateAnnex();
+routePage();
+if(labRoot){const listen=labRoot.querySelector('.listen');const dan=document.getElementById('paw-dan');if(dan&&listen)new MutationObserver(()=>{listen.textContent=dan.getAttribute('aria-label')}).observe(dan,{attributeFilter:['aria-label']})}
 function refitCompanions(){
  if(document.getElementById('paw-stage'))window.dispatchEvent(new Event('scroll'));
 }
@@ -196,7 +762,7 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
  if(header)header.after(notice);
  const stars=new Set(['catnamed.dog','room.catnamed.dog','studio.catnamed.dog']);
  for(const a of document.querySelectorAll('a[href]')){
-  if(a===back||a.closest('details.cnd-language-picker,details.locale-picker,.lab-destination,.reading-note')||a.getAttribute('href').startsWith('#'))continue;
+  if(kind===2||a===back||a.closest('details.cnd-language-picker,details.locale-picker,.lab-destination,.reading-note')||a.getAttribute('href').startsWith('#'))continue;
   const target=new URL(a.href,location.href);
   if(stars.has(target.hostname)&&target.pathname.endsWith('/')&&!/^\/(language-lab|translations|companions)\//.test(target.pathname))a.href=visit(target,id);
  }
@@ -206,6 +772,7 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
  });
  function start(data){
   const table=new Map();
+  if(data)setLanguage(id);
   if(data)data.src.forEach((s,i)=>{const text=data.dict[id][i];if(text)table.set(s,text)});
   if(data){
    const canonical=document.querySelector('link[rel=canonical]');
@@ -219,9 +786,31 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
    }
   }
   const additions=[["140 pieces ready. Choose a portrait angle, then try an item.","Silky, moderately long; pointed with or without white","A plural address suits Dog’s imaginary staff. يا زين sounds admiring; the accusation makes it pointed.","وش له asks why. The line is a Qasimi/Najdi-style rendering, not a marker exclusive to Qasim or a phonetic transcription."],{"zh-Hans":["140 件单品已就绪。选择肖像角度，再试穿一件。","丝滑、中长，重点色，可有或没有白斑","用复数称呼 Dog 想象中的工作人员很合适。يا زين 听起来像赞美，配上指责就带了讽刺。","وش له 是问原因。这句话模仿卡西姆和内志的说法，并非当地独有的标记或音标。"],"zh-Hant":["140 件單品已備妥。請選擇肖像角度，然後試穿。","絲滑、中長，重點色，可有或沒有白斑","複數稱呼很適合 Dog 想像中的員工。يا زين 聽來像讚美，配上指責就帶了諷刺。","وش له 是問原因。這句話模仿卡西姆與內志的說法，並非當地獨有的標記或音標。"],"ja":["アイテムは140点。顔の向きを選んで、試着してみましょう。","絹のような中長毛。ポイントカラーで、白い斑の有無はさまざま","Dogの想像上のスタッフには複数形で呼びかけます。يا زين は褒め言葉に聞こえますが、非難と合わせると皮肉になります。","وش له は理由を尋ねます。カスィームやナジュド風の表現例で、カスィーム特有の特徴でも発音記号でもありません。"],"ko":["아이템 140개가 준비됐어요. 얼굴 방향을 고른 뒤 하나씩 입혀 보세요.","비단처럼 부드러운 중장모, 흰 무늬가 있거나 없는 포인트 무늬","도그의 상상 속 직원들에게는 복수형이 어울려요. يا زين 은 칭찬처럼 들리지만 비난과 함께 쓰면 빈정거리는 말이 돼요.","وش له 는 이유를 물어요. 카심과 나지드식 표현의 예로, 카심만의 특징이나 발음 표기는 아니에요."],"de":["140 Teile stehen bereit. Wähle die Blickrichtung und probiere ein Teil an.","Seidig, mittellang, mit dunklen Abzeichen und optionalen weißen Flecken","Der Plural passt zu Dogs imaginärem Personal. يا زين klingt wie ein Lob, wird aber durch den Vorwurf zur Spitze.","وش له fragt nach dem Grund. Das Beispiel orientiert sich an Qasim und Nadschd. Es ist weder eine Lautschrift noch ein eindeutiges Merkmal für Qasim."],"tr":["140 parça hazır. Bir portre açısı seçip bir parçayı dene.","İpeksi, orta uzunlukta, beyaz lekeli veya lekesiz koyu uçlu tüyler","Dog’un hayali çalışanlarına çoğul hitap yakışıyor. يا زين övgü gibi duyulsa da suçlamayla birleşince iğneleyici oluyor.","وش له nedenini sorar. Bu, Kasım ve Necid ağızlarını örnekleyen bir söyleyiş. Yalnızca Kasım’a özgü bir işaret ya da sesçil yazım değil."],"fa":["۱۴۰ مورد آماده است. زاویهٔ چهره را انتخاب کنید و یک مورد را امتحان کنید.","ابریشمی و نیمه‌بلند، با انتهای تیره، با یا بدون لکه‌های سفید","برای کارکنان خیالی داگ خطاب جمع مناسب است. يا زين شبیه تحسین است، اما کنار گلایه کنایه‌آمیز می‌شود.","وش له یعنی چرا. این جمله نمونه‌ای از سبک گفتار قصیم و نجد است و ویژگی انحصاری قصیم یا آوانویسی نیست."],"eo":["140 eroj pretas. Elektu la angulon de la portreto kaj provu eron.","Silkeca, mezlonga, kun malhelaj ekstremaĵoj kaj eventuale blankaj makuloj","Dog imagas tutan personaron, do taŭgas pluralo. يا زين sonas laŭde, sed la akuzo faras ĝin pika.","وش له demandas kial. La ekzemplo sekvas la stilon de Kasimo kaj Naĝdo. Ĝi estas nek apartaĵo nur de Kasimo nek fonetika transskribo."],"la":["140 res paratae sunt. Elige quo vultus spectet, deinde unam proba.","Pili sericei, modice longi, extremis obscuris, cum albo vel sine eo","Dog multos sibi ministros fingit, ideo plurali utitur. يا زين laudem sonat, sed cum crimine mordet.","وش له causam quaerit. Exemplum more regionum Qasim et Najd scriptum est. Nec proprium est solius Qasim nec sonos ad litteram reddit."],"tok":["ijo 140 li awen. o pana e nasin lukin. o kepeken ijo wan.","linja li suwi li suli lili. open ona li pimeja. walo li ken lon.","soweli To li toki tawa jan pali mute pi insa lawa ona. يا زين li sama toki pona. toki ike poka li ante e ona.","وش له li toki e ni: tan seme? ni li nasin toki pi ma Kasimi pi ma Nasi. ma ante kin li ken toki sama. ni li sitelen pi kalama ale ala."]}];
-   if(data)additions[0].forEach((key,i)=>table.set(key,additions[1][id][i]));
+   if(data){
+    additions[0].forEach((key,i)=>table.set(key,additions[1][id][i]));
+    const qasimiNote={
+     "de": "Qasimi ist eine der Mundarten des Nadschd. Die Menschen in Qassim sprechen einige Konsonanten unterschiedlich aus. Studien belegen sowohl lokale Affrikaten als auch weiter verbreitete Verschlusslaute. An der Schreibweise وش allein lässt sich die Aussprache nicht erkennen.",
+     "tr": "Kasım ağzı, Necid ağızlarından biridir. Araştırmalara göre Kasım’da bazı ünsüzlerin söylenişi değişir. Yerel kapantılı sürtünmeli sesler de daha yaygın olan patlamalı sesler de duyulur. Birinin nasıl söyleyeceğini yalnızca وش yazısına bakarak anlayamayız.",
+     "zh-Hans": "卡西姆方言只是内志阿拉伯语的一个分支。研究发现，说卡西姆方言的人对一些辅音有不同的读法，有人读成当地的塞擦音，有人读成较常见的塞音。只看写下来的 وش，无法判断说话的人会怎么读。",
+     "zh-Hant": "卡西姆方言只是內志阿拉伯語的一個分支。研究發現，說卡西姆方言的人對某些子音有不同的讀法，有人唸成當地的塞擦音，有人唸成較常見的塞音。只看寫下來的 وش，無法判斷說話的人會怎麼唸。",
+     "ko": "카심 방언은 나지드 지역의 여러 방언 중 하나예요. 연구에 따르면 카심 방언 화자들은 일부 자음을 지역 특유의 파찰음으로 발음하기도 하고 더 널리 쓰이는 파열음으로 발음하기도 해요. وش라는 글자만 봐서는 어떤 소리를 낼지 알 수 없어요.",
+     "ja": "カスィーム方言はナジュド地方の方言の一つです。研究によると、一部の子音は話し手によって、地元特有の破擦音にも、より広く使われる破裂音にもなります。وش という表記だけでは、実際にどう発音するかは分かりません。",
+     "fa": "گویش قصیم یکی از گویش‌های نجد است. پژوهش‌ها نشان می‌دهد که گویشوران قصیم بعضی همخوان‌ها را گاهی به صورت انسایشی محلی و گاهی به صورت انسدادی رایج‌تر تلفظ می‌کنند. از روی شکل نوشتاری «وش» به تنهایی نمی‌توان فهمید گوینده کدام صدا را به کار می‌برد.",
+     "eo": "La dialekto de Kasimo estas unu el la dialektoj de Naĝdo. Esploroj montras, ke por kelkaj konsonantoj parolantoj en Kasimo uzas jen lokajn afrikatojn, jen pli disvastigitajn plozivojn. La skriba formo وش sola ne malkaŝas la prononcon.",
+     "la": "Sermo regionis Qasim unus est ex variis sermonibus regionis Najd. Ut investigatores docuerunt, incolae regionis Qasim quasdam consonantes modo ut affricatas loci proprias, modo ut occlusivas latius usitatas pronuntiant. Ex sola scriptura وش intellegi nequit quo sono quis usurus sit.",
+     "tok": "toki ma Kasimi li toki wan tan kulupu toki pi ma Nasi. jan sona li kute e ni: jan pi ma Kasimi li kalama e sitelen sama kepeken nasin ante. jan li ken kepeken kalama pi ma ona taso anu kalama pi ma mute. sina lukin e sitelen وش taso la sina ken ala sona e kalama."
+};
+    table.set("Qasimi is a Najdi variety, not a synonym for all Najdi speech. Research documents variation in how Qasimi speakers pronounce particular consonants, including local affricates and more widely used stops. A written line with وش can’t tell you which sound a speaker will use.",qasimiNote[id]);
+    const roomLabels=['Cat tree: Dog climbs to the top','Her red playpen: nap time inside','Blanket on the sofa: kneading time','Laptop: she takes over the keyboard','TV: watch the singer with her','Her blue cube house: she claims the roof','Dining chair: she races up it'];
+    const localizedRoom={"zh-Hans":"爬猫树|在红色围栏里打盹|在沙发毯子上踩奶|占领笔记本电脑键盘|一起看电视里的歌手|爬上蓝色小屋的屋顶|跳上餐椅","zh-Hant":"爬貓樹|在紅色圍欄裡打盹|在沙發毯子上踩奶|佔領筆記電腦鍵盤|一起看電視上的歌手|爬上藍色小屋的屋頂|跳上餐椅","ja":"キャットタワーに登る|赤いサークルで昼寝|ソファの毛布をふみふみ|ノートパソコンのキーボードを占領|テレビの歌手を一緒に見る|青いハウスの屋根に乗る|食卓の椅子に飛び乗る","ko":"캣타워 오르기|빨간 울타리 안에서 낮잠 자기|소파 담요에 꾹꾹이 하기|노트북 키보드 차지하기|텔레비전에서 가수 함께 보기|파란 집 지붕 오르기|식탁 의자로 뛰어오르기","de":"Den Kratzbaum erklimmen|Im roten Laufstall schlafen|Die Sofadecke kneten|Die Laptoptastatur besetzen|Der Sängerin im Fernsehen zusehen|Auf das blaue Häuschen klettern|Auf den Esszimmerstuhl springen","tr":"Kedi ağacına tırman|Kırmızı oyun parkında uyu|Koltuk örtüsünü yoğur|Dizüstü bilgisayarın klavyesine yerleş|Televizyondaki şarkıcıyı izle|Mavi evin çatısına çık|Yemek sandalyesine atla","fa":"بالا رفتن از درخت گربه|چرت زدن در محوطهٔ قرمز|ورز دادن پتوی مبل|نشستن روی صفحه‌کلید لپ‌تاپ|تماشای خواننده در تلویزیون|رفتن روی سقف خانهٔ آبی|پریدن روی صندلی غذاخوری","eo":"Grimpi la katarbon|Dormi en la ruĝa ludejo|Knedi la kovrilon sur la sofo|Okupi la tekokomputilan klavaron|Spekti la kantiston en televido|Grimpi sur la bluan dometon|Salti sur la manĝoseĝon","la":"Arborem ascende|In saepto rubro dormi|Stragulum in lecto preme|Claves computatri occupa|Cantantem in televisione specta|Tectum caeruleum ascende|In sellam sali","tok":"o tawa sewi kasi|o lape lon tomo loje|o noka e len supa|o lon ilo sitelen|o lukin e jan kalama|o lon sewi tomo laso|o tawa sewi supa moku"};
+    roomLabels.forEach((key,i)=>table.set(key,localizedRoom[id].split('|')[i]));
+    table.set("Poke Dog's tail",table.get('Poke Dog’s tail'));
+    back.lang='en';back.dir='ltr';
+    const meta=document.querySelector('meta[name=description]');
+    if(meta&&table.has(meta.content))meta.content=table.get(meta.content);
+   }
   const playful=kind===4,code=id==='binary'||id==='morse';
-  const exclude='script,style,pre code,template,textarea,[contenteditable],input,.dog-options,.cnd-lang,.locale-picker,.reading-note,.lab-destination,.cnd-wordmark,#paw-stage,#paw-error,.token-list,svg,[translate=no],#nav-ar';
+  const exclude='script,style,pre code,template,textarea,[contenteditable],input,.dog-options,.cnd-lang,.locale-picker,.reading-note,.lab-destination,.cnd-wordmark,#paw-stage,#paw-error,.token-list,svg,[translate=no],#nav-ar,.card .quote[lang],.arabic-intro,.field-story';
   const done=new WeakMap(),clean=s=>s.replace(/\s+/g,' ').trim();
   function translated(s){
    if(table.has(s))return table.get(s);
@@ -248,13 +837,24 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
    if(!v||v===s)return;
    if(parent.tagName!=='PRE')v=node.data.replace(node.data.trim(),()=>v);
    done.set(node,v);node.data=v;
-   if(!playful&&parent.childElementCount===0){parent.lang=id;if(id==='fa')parent.dir='rtl'}
+   if(!playful&&parent.childElementCount===0&&!parent.closest('[lang]:not([lang^=en]):not([lang="'+id+'"])')){parent.lang=id;if(id==='fa'&&!parent.hasAttribute('dir'))parent.dir='rtl'}
    if(code)parent.classList.add('reading-code');
    if(playful&&!parent.title)parent.title=s;
   }
+  const attrs=['aria-label','aria-description','aria-valuetext','title','alt','placeholder','data-label-resume','data-label-pause'];
+  function translateAttributes(e){
+   if(playful||e.closest('#paw-stage,#paw-error,.reading-note,.dog-options,.locale-picker,#nav-ar,svg,[translate=no]'))return;
+   for(const k of attrs){
+    const val=e.getAttribute(k);if(!val)continue;
+    const value=translated(clean(val));
+    if(value&&value!==val)e.setAttribute(k,value);
+   }
+  }
   function scan(el){
    if(el.nodeType===3){translate(el);return}
-   if(el.nodeType!==1||el.closest(exclude))return;
+   if(el.nodeType!==1)return;
+   if(!playful){translateAttributes(el);el.querySelectorAll(attrs.map(a=>'['+a+']').join(',')).forEach(translateAttributes)}
+   if(el.closest(exclude))return;
    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
    while(w.nextNode())translate(w.currentNode);
   }
@@ -263,15 +863,11 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
    if(h&&table.has('Her name is Dog.')){h.textContent=table.get('Her name is Dog.');h.lang=id}
    if(table.has(document.title))document.title=table.get(document.title);
    if(id==='fa'){const main=document.querySelector('main');if(main)main.dir='rtl'}
-   for(const a of document.querySelectorAll('[alt],[aria-label],[placeholder]')){
-    if(a.closest(exclude))continue;
-    for(const k of ['alt','aria-label','placeholder']){const val=a.getAttribute(k),v=val&&translated(val);if(v)a.setAttribute(k,v)}
-   }
   }
   scan(document.body);root.dataset.reading=id;requestAnimationFrame(refitCompanions);
   new MutationObserver(records=>{
-   for(const r of records){if(r.type==='characterData')translate(r.target);else r.addedNodes.forEach(scan)}
-  }).observe(document.body,{subtree:true,childList:true,characterData:true});
+   for(const r of records){if(r.type==='characterData')translate(r.target);else if(r.type==='attributes')translateAttributes(r.target);else r.addedNodes.forEach(scan)}
+  }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:!playful,...(playful?{}:{attributeFilter:attrs})});
  }
  if(kind===5)return;
  if(kind===4)start(null);

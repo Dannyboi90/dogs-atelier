@@ -228,13 +228,16 @@ try {
       const page = await routeContext.newPage();
       await page.setViewportSize(viewport);
       await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      const height = await page.evaluate(() => document.body.scrollHeight - document.body.clientHeight);
       for (const expanded of [false, true]) {
         if (expanded) await page.locator("#paw-menu").click();
         for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
-          await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, (height - viewport.height) * progress));
+          await page.evaluate((y) => document.body.scrollTo(0, y), Math.max(0, height * progress));
           await page.waitForTimeout(120);
           const collisions = await page.evaluate(() => {
+            const edge = document.body.getBoundingClientRect().bottom;
+            const strip = document.getElementById("paw-stage").getBoundingClientRect();
+            if (edge > strip.top + 1) return ["Companions overlap the scroll viewport"];
             const pageControls = [...document.querySelectorAll("button,input,select,summary,a")].filter((element) => {
               if (document.querySelector("#paw-stage").contains(element) || element.getClientRects().length === 0) return false;
               const rect = element.getBoundingClientRect();
@@ -248,7 +251,7 @@ try {
               const a = pageControl.getBoundingClientRect();
               return pawControls.flatMap((pawControl) => {
                 const b = pawControl.getBoundingClientRect();
-                return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+                return a.left < b.right && a.right > b.left && a.top < b.bottom && Math.min(a.bottom, edge) > b.top
                   ? [{ page: pageControl.id || pageControl.textContent?.trim().slice(0, 20), paw: pawControl.id || pawControl.className }]
                   : [];
               });
@@ -286,7 +289,7 @@ try {
       const status = document.querySelector("#paw-stage .talk");
       return status && !status.hidden && status.textContent.trim().length > 0;
     });
-    assert.match(await page.locator("#paw-stage .paw-live").textContent(), /Hi, I’m Daniel/);
+    assert.match(await page.locator("#paw-stage .paw-live").textContent(), /Hey, Dog\. Where’d you get that sail\?/);
     await page.locator("#paw-dog").click();
     await page.waitForFunction(() => document.querySelector("#paw-stage .paw-live")?.textContent.includes("Dog purrs"));
     assert.match(await page.locator("#paw-stage .paw-live").textContent(), /Dog purrs/);
