@@ -1,0 +1,18 @@
+:root {
+  --dog-fig: #24142E;
+  --dog-ivory: #FFF9EC;
+  --dog-sapphire: #3154BE;
+  --dog-dusk: #533175;
+  --dog-starlight: #F2BF56;
+  --dog-ice: #B8E3F8;
+  --dog-ruff: #FBE4BE;
+  --dog-caramel: #CF9F75;
+  --dog-seal: #43231A;
+  --dog-amber: #AF600F;
+  --dog-title: "Fraunces", Georgia, serif;
+  --dog-copy: "Inter", Arial, sans-serif;
+}
+:lang(ar){--dog-title:"Noto Kufi Arabic",Tahoma,sans-serif;--dog-copy:"Noto Sans Arabic",Tahoma,sans-serif}
+.dog-domain{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.dog-control:focus-visible{outline:3px solid var(--dog-sapphire);outline-offset:4px;box-shadow:0 0 0 4px var(--dog-ivory)}
+@media(prefers-reduced-motion:reduce){.dog-animated{animation:none!important;transition:none!important}}
