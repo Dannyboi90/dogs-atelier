@@ -631,6 +631,8 @@ try {
       });
       await page.locator("#eraseCut").waitFor({ state: "visible" });
       await page.waitForFunction(() => !document.querySelector("#eraseCut").disabled);
+      // monitorFile finalizes the input on the next animation frame after the editor is enabled.
+      await page.waitForFunction(() => document.querySelector("#petfile").getAttribute("aria-invalid") !== "false");
       assert.equal(await page.locator("#petfile").getAttribute("aria-invalid"), null, route);
       await page.locator("#eraseCut").click();
       await page.waitForFunction(() => document.activeElement?.id === "art");

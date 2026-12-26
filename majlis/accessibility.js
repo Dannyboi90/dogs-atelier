@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const art=$('art'),summary=$('art-summary'),message=$('message'),stageTitle=$('stageTitle'),cutbar=$('cutbar');
 if(!art||!summary||!message||!stageTitle||!cutbar)return;
 const locale={
- en:{camera:'Camera preview',photo:'Selfie ready. Arrange the portrait or download the signed JPEG.',cut:'Use arrow keys to move the brush. Hold Shift with an arrow, or press Enter or Space, to apply. Control or Command plus Z undoes. Escape finishes.',signature:'Dog’s signature and paw print',position:'Brush position',percent:'percent',preview:'Fitting preview',saveError:'The portrait could not be kept for the language change. Your current page is unchanged; download the JPEG before continuing.',restoreError:'The saved portrait could not be restored. The page remains private and no photo was sent anywhere.'},
+ en:{camera:'Camera preview',photo:'Selfie ready. Arrange everyone, then download your signed JPEG.',cut:'Use arrow keys to move the brush. Hold Shift with an arrow, or press Enter or Space, to apply. Control or Command plus Z undoes. Escape finishes.',signature:'Dog’s signature and paw print',position:'Brush position',percent:'percent',preview:'Fitting preview',saveError:'The portrait could not be kept for the language change. Your current page is unchanged; download the JPEG before continuing.',restoreError:'The saved portrait could not be restored. The page remains private and no photo was sent anywhere.'},
  ar:{camera:'معاينة الكاميرا',photo:'السيلفي جاهز. رتّب الصورة أو نزّل الـ JPEG الموقّع.',cut:'استخدم الأسهم لتحريك الفرشاة. اضغط Shift مع سهم أو Enter أو Space للتطبيق. Control أو Command مع Z للتراجع، وEscape للإنهاء.',signature:'توقيع دوغ وأثر مخلبها',position:'مكان الفرشاة',percent:'بالمئة',preview:'معاينة الصورة',saveError:'ما قدرنا نحفظ الصورة لتبديل اللغة. صفحتك ما تغيّرت؛ نزّل صورة JPEG قبل ما تكمل.',restoreError:'ما رجعت الصورة المحفوظة. الصفحة خاصّة وما انرسل أي ملف.'},
  cs:{camera:'Náhled kamery',photo:'Selfie je připravená. Upravte portrét nebo stáhněte podepsaný JPEG.',cut:'Šipkami posuňte štětec. Shift se šipkou nebo Enter či mezerník nanesou úpravu. Control nebo Command plus Z vrací, Escape dokončí.',signature:'Podpis a otisk tlapky Dog',position:'Poloha štětce',percent:'procent',preview:'Náhled zkoušky',saveError:'Portrét se před změnou jazyka nepodařilo zachovat. Stránka zůstala beze změny; nejdřív si stáhněte JPEG.',restoreError:'Uložený portrét se nepodařilo obnovit. Nic nebylo odesláno ani veřejně uloženo.'},
  es:{camera:'Vista previa de la cámara',photo:'Selfie listo. Organiza el retrato o descarga el JPEG firmado.',cut:'Usa las flechas para mover el pincel. Mayús con una flecha, o Intro o Espacio, aplica. Control o Comando más Z deshace y Escape termina.',signature:'Firma y huella de Dog',position:'Posición del pincel',percent:'por ciento',preview:'Vista previa del retrato',saveError:'No se pudo conservar el retrato al cambiar de idioma. La página no ha cambiado; descarga primero el JPEG.',restoreError:'No se pudo restaurar el retrato guardado. Nada se envió ni se publicó.'},
@@ -19,14 +19,14 @@ function strings(){return locale[document.documentElement.lang.split('-')[0]]||l
 const fictionCopy={
  en:'Digital fiction: Dog’s makeup, clothes, perfume and signature effects are imaginary; nothing is applied to her.',
  ar:'خيال رقمي: مكياج دوغ ولبسها وعطرها والتوقيع كلها افتراضية؛ ما نطبّق عليها شي حقيقي.',
- cs:'Digitální fikce: líčení, oblečení, parfémy i podpisové efekty Dog jsou jen smyšlené. Na Dog se nic skutečného nepoužívá.',
- es:'Ficción digital: el maquillaje, la ropa, los perfumes y las firmas de Dog son imaginarios; no se le aplica nada real.',
- fr:'Fiction numérique : maquillage, vêtements, parfums et effets de signature de Dog sont imaginaires ; rien de réel ne lui est appliqué.',
- hi:'डिजिटल कल्पना: डॉग के मेकअप, कपड़े, इत्र और हस्ताक्षर सब काल्पनिक हैं; उस पर कुछ भी असली नहीं लगाया जाता।',
- it:'Finzione digitale: trucco, abiti, profumi ed effetti di firma di Dog sono immaginari; non le viene applicato nulla di reale.',
- pt:'Ficção digital: a maquiagem, as roupas, os perfumes e os efeitos da assinatura da Dog são imaginários; nada real é aplicado nela.',
- ru:'Цифровая выдумка: макияж, одежда, духи и подпись Дог существуют только на экране; ничего настоящего на неё не наносят.',
- ur:'ڈیجیٹل افسانہ: ڈاگ کا میک اپ، کپڑے، عطر اور دستخط سب فرضی ہیں؛ اس پر کوئی حقیقی چیز نہیں لگائی جاتی۔'
+ cs:'Líčení, oblečení, parfémy i podpisy jsou jen na obrazovce. Skutečná kočka Dog má zatím svůj klid.',
+ es:'Todo ocurre en la pantalla. El maquillaje, la ropa, los perfumes y las firmas de Dog son de ficción. A la gata de verdad la dejamos tranquila.',
+ fr:'Tout se passe à l’écran. Maquillage, tenues, parfums et signatures sont imaginaires. Pendant ce temps, la vraie Dog a la paix.',
+ hi:'मेकअप, कपड़े, इत्र और दस्तख़त सिर्फ़ स्क्रीन पर हैं। असली डॉग को इनमें से कुछ भी नहीं लगाया या पहनाया गया है।',
+ it:'Trucco, abiti, profumi e firme di Dog esistono solo sullo schermo. La vera Dog se ne sta in pace.',
+ pt:'Tudo acontece na tela. A maquiagem, as roupas, os perfumes e as assinaturas são de faz de conta. A Dog de verdade fica sossegada.',
+ ru:'Наряды, макияж, духи и подпись существуют только на экране. Настоящую Дог никто не красил и не наряжал.',
+ ur:'میک اپ، کپڑے، عطر اور دستخط صرف اسکرین پر ہیں۔ اصل ڈاگ کو ان میں سے کچھ بھی لگایا یا پہنایا نہیں گیا۔'
 };
 function updateLocalizedCopy(){
  $('cameraView').setAttribute('aria-label',strings().camera);
