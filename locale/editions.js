@@ -67,10 +67,10 @@ const copy=(words[locale]||words.en).split('|');
 const split=id=>['egy','non','tlh','sjn','hvy','aure','wak'].includes(id)?5:['meow','emoji','pirate','morse','binary','lol','bard'].includes(id)?4:2;
 const find=id=>entries.find(e=>e[0]===id);
 const labLink=(l,id)=>labURL+'?lang='+encodeURIComponent(l)+(id?'&sample='+encodeURIComponent(id):'');
-const boxNav={"zh-hans":["玩一玩","彩绘盒","口袋世界"],"zh-hant":["玩一玩","彩繪盒","口袋世界"],"ja":["遊ぶ","絵の具箱","ポケットワールド"],"ko":["놀기","물감 상자","주머니 속 세상"],"de":["Spielen","Malkasten","Taschenwelten"],"tr":["Oyunlar","Boya kutusu","Cep dünyaları"],"fa":["بازی","جعبهٔ رنگ","دنیاهای جیبی"],"la":["Ludi","Capsa colorum","Mundi parvi"],"eo":["Ludoj","Farbujo","Poŝmondoj"],"tok":["musi","poki kule","ma lili"]};
+const boxNav={"zh-hans":["玩一玩","和 Dog 一起画画","和 Dog 一起搭建"],"zh-hant":["玩一玩","和 Dog 一起畫畫","和 Dog 一起搭建"],"ja":["遊ぶ","ドッグとお絵かき","ドッグと世界づくり"],"ko":["놀기","도그와 그림 그리기","도그와 세계 만들기"],"de":["Spielen","Male mit Dog","Baue mit Dog"],"tr":["Oyunlar","Dog ile boya","Dog ile inşa et"],"fa":["بازی","با داگ رنگ کن","با داگ بساز"],"la":["Ludi","Pinge cum fele Dog","Aedifica cum fele Dog"],"eo":["Ludoj","Pentru kun Dog","Konstruu kun Dog"],"tok":["musi","o kule lon poka pi soweli To","o pali lon poka pi soweli To"]};
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
- const game=x.origin===site&&x.pathname.match(/^\/(?:[a-z-]+\/)?(paintbox|pocket-worlds)\/$/);
+ const game=x.origin===site&&x.pathname.match(/^\/(?:[a-z-]+\/)?(paint-with-dog|build-with-dog)\/$/);
  if(game&&boxNav[id.toLowerCase()]){
   x.pathname='/'+id.toLowerCase()+'/'+game[1]+'/';
   x.searchParams.delete('reading');
