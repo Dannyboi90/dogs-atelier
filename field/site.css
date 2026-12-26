@@ -180,3 +180,10 @@ html .field-home .field-answer[data-language]::before,html .study-greeting[data-
 html .study-greeting{max-width:100%;overflow-wrap:anywhere}
 html body :is(.cnd-header,.mast) .dog-options [aria-current]{color:var(--field-ink)}
 @media(max-width:980px){html .field-home .hero-copy .field-answer{margin-bottom:-1.9rem}}
+
+/* Keep both game destinations reachable when the hero creates a stacking context. */
+html :is(.cnd-header,.mast):has(.box-menu[open]){z-index:10010}
+@media(max-width:1090px){html :is(.cnd-header,.mast):has(.box-menu[open]){position:relative}}
+html nav .box-menu>div>a+a:before{content:none}
+html nav .box-menu>div>a+a{padding-inline-start:.85rem}
+html nav .box-menu>div>a{overflow-wrap:anywhere}

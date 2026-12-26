@@ -67,9 +67,14 @@ const copy=(words[locale]||words.en).split('|');
 const split=id=>['egy','non','tlh','sjn','hvy','aure','wak'].includes(id)?5:['meow','emoji','pirate','morse','binary','lol','bard'].includes(id)?4:2;
 const find=id=>entries.find(e=>e[0]===id);
 const labLink=(l,id)=>labURL+'?lang='+encodeURIComponent(l)+(id?'&sample='+encodeURIComponent(id):'');
+const boxNav={"zh-hans":["玩一玩","彩绘盒","口袋世界"],"zh-hant":["玩一玩","彩繪盒","口袋世界"],"ja":["遊ぶ","絵の具箱","ポケットワールド"],"ko":["놀기","물감 상자","주머니 속 세상"],"de":["Spielen","Malkasten","Taschenwelten"],"tr":["Oyunlar","Boya kutusu","Cep dünyaları"],"fa":["بازی","جعبهٔ رنگ","دنیاهای جیبی"],"la":["Ludi","Capsa colorum","Mundi parvi"],"eo":["Ludoj","Farbujo","Poŝmondoj"],"tok":["musi","poki kule","ma lili"]};
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
- if(x.origin===site&&x.pathname.endsWith('/whats-in-a-name/')&&Object.hasOwn(words,id)){
+ const game=x.origin===site&&x.pathname.match(/^\/(?:[a-z-]+\/)?(paintbox|pocket-worlds)\/$/);
+ if(game&&boxNav[id.toLowerCase()]){
+  x.pathname='/'+id.toLowerCase()+'/'+game[1]+'/';
+  x.searchParams.delete('reading');
+ }else if(x.origin===site&&x.pathname.endsWith('/whats-in-a-name/')&&Object.hasOwn(words,id)){
   x.pathname='/'+(id==='en'?'':id.toLowerCase()+'/')+'whats-in-a-name/';
   x.searchParams.delete('reading');
  }else if(x.origin===site&&x.pathname==='/'&&Object.hasOwn(translatedNav,id)){
@@ -587,6 +592,10 @@ function preserve(a,base,id){
 function routePage(){
  const active=annex?locale:reading;
  if(!isEdition&&!annex)return;
+ const labels=boxNav[active?.toLowerCase()];
+ if(labels)for(const menu of document.querySelectorAll('nav .box-menu')){
+  menu.querySelectorAll('summary,a').forEach((node,i)=>node.textContent=labels[i]);
+ }
  const hosts=['catnamed.dog','room.catnamed.dog','studio.catnamed.dog'];
  function fix(a){
   const raw=a.getAttribute('href');
