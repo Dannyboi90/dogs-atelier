@@ -1,0 +1,38 @@
+.cnd-structured-nav,.cnd-footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;max-width:100%;min-width:0;font:inherit;line-height:1.5}
+.cnd-structured-group{position:relative;max-width:100%;margin:0;color:inherit}
+.cnd-structured-group>summary{cursor:pointer;display:flex;align-items:center;gap:.35rem;padding:.4rem .15rem;min-height:44px;box-sizing:border-box;font-weight:600;list-style:none;overflow-wrap:anywhere}
+.cnd-structured-group>summary::after{content:"▾";font-size:.8em}.cnd-structured-group[open]>summary::after{content:"▴"}
+.cnd-structured-group>summary::-webkit-details-marker{display:none}
+.cnd-structured-group>div{display:none}
+.cnd-structured-group[open]>div{display:grid;gap:.15rem;min-width:11rem;max-width:min(19rem,85vw);position:absolute;inset-inline-start:0;top:100%;z-index:10020;padding:.45rem;background:var(--field-surface,var(--cnd-page,#f5f1e8));color:var(--field-ink,var(--cnd-ink,#17233c));border:1px solid currentColor;border-radius:.6rem;box-shadow:0 8px 24px #0002;max-height:50vh;overflow:auto}
+.cnd-structured-group>div>a{display:block;padding:.6rem;min-height:44px;box-sizing:border-box;text-decoration:underline;overflow-wrap:anywhere;color:inherit;white-space:normal}
+.cnd-structured-group>div>a:hover,.cnd-structured-group>div>a:focus-visible,.cnd-structured-group>div>a[aria-current]{background:#8998b133}
+.cnd-structured-nav a:focus-visible,.cnd-structured-group summary:focus-visible,.cnd-footer-nav a:focus-visible,#paw-lab-link:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.cnd-footer-directory{display:block;flex:0 0 100%;width:100%;box-sizing:border-box;padding:.65rem 0}
+.cnd-footer-nav{justify-content:center;font-size:.9rem}.cnd-footer-nav .cnd-structured-group[open]>div{top:auto;bottom:100%}
+.cnd-special-nav{padding:.5rem 1rem;position:relative;z-index:11;max-width:100%;box-sizing:border-box}
+.cnd-special-nav .paw-menu,.cnd-footer-nav .paw-menu{display:none}
+.cnd-generated-footer{padding:.75rem 1rem;border-block-start:1px solid currentColor}
+#paw-stage .tools #paw-lab-link{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:44px;min-width:44px;padding:0 .5rem;text-decoration:underline;font:600 .82rem/1.2 system-ui;max-width:7rem;overflow-wrap:anywhere;text-align:center}
+@media(max-width:540px){.cnd-structured-group[open]>div{position:static;max-width:100%;width:min(85vw,19rem);min-width:0;box-shadow:none}.cnd-structured-nav,.cnd-footer-nav{align-items:flex-start}#paw-stage .tools #paw-lab-link{max-width:4rem;font-size:.7rem;padding:.1rem}.cnd-footer-nav .cnd-structured-group[open]>div{position:static}}
+@media(prefers-color-scheme:dark){.cnd-structured-group[open]>div{background:var(--field-surface,var(--cnd-page,#17233c));color:var(--field-ink,var(--cnd-ink,#fff9ed))}}
+
+#paw-stage .tools #paw-lab-link{pointer-events:auto;touch-action:manipulation}
+
+/* Match the project card elevation to the existing rounded artwork. */
+html #creations a { border-radius: 1rem; overflow: hidden; }
+
+/* Gallery focus: colour follows deliberate hover or keyboard focus, never touch alone. */
+html #creations>div>a{transition:filter .24s ease,box-shadow .2s ease;}
+@media(hover:hover) and (pointer:fine){html #creations>div:has(>a:hover)>a:not(:hover){filter:grayscale(1)}}
+html #creations>div:not(:has(>a:hover)):has(>a:focus-visible)>a:not(:focus-visible){filter:grayscale(1)}
+@media(prefers-reduced-motion:reduce){html #creations>div>a{transition:none}}
+
+html #creations a:is(:hover,:focus-visible){background-color:var(--field-paper,var(--page));}
+
+/* Subdomain header/footer integration; original chrome remains unchanged. */
+.cnd-subdomain-footer-directory{display:block;width:100%;max-width:72rem;margin:0 auto;padding:.6rem 1rem;min-width:0}.cnd-footer-nav .cnd-structured-group[data-cnd-group=notes]{display:block}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div{width:auto}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a:before{content:none}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a{padding-inline-start:.6rem}.cnd-lab-fallback[hidden]{display:none!important}.cnd-structured-nav .cnd-link{white-space:normal}.cnd-structured-group summary{white-space:normal}.cnd-structured-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-footer-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-structured-group[data-cnd-group=notes]>div{max-height:50vh}.cnd-structured-group[data-cnd-group=notes]>div>a{border:none;padding:.6rem}
+/* Keep the original companion controls at accessible 44px targets even with Language Lab. */
+#paw-stage .gear .tools{width:max-content;max-width:calc(100vw - 65px);flex-wrap:wrap;box-sizing:border-box}
+#paw-stage .gear .tools>button{flex:0 0 44px;min-width:44px;min-height:44px;box-sizing:border-box}
+#paw-stage .gear .tools>#paw-lab-link{flex:0 0 auto;box-sizing:border-box}
