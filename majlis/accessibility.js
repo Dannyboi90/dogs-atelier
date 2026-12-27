@@ -263,17 +263,33 @@ document.addEventListener('click',async event=>{
  }
 });
 async function restoreNavigationState(){
- let token=null;
+ let token=null,interrupted=false;
+ // A failed restore is an accessible status, not a modal. Never steal focus
+ // if the visitor has already interacted or left while private state was loading.
+ const interrupt=()=>{interrupted=true};
+ const events=['pointerdown','keydown','pagehide'];
+ const unwatch=()=>events.forEach(type=>window.removeEventListener(type,interrupt,true));
  try{
   token=sessionStorage.getItem(stateKey);
   if(!token)return;
+  events.forEach(type=>window.addEventListener(type,interrupt,{capture:true,once:true}));
   sessionStorage.removeItem(stateKey);
   await window.CoutureAtelierState.restore(await takeSnapshot(token));
   syncEditing();updateDescription();
  }catch(error){
   console.warn('Atelier state could not be restored.',error);
-  message.textContent=strings().restoreError;message.focus();
- }
+  message.textContent=strings().restoreError;
+  if(!interrupted){
+   message.focus();
+   // IndexedDB can finish before navigation has settled. A browser's initial
+   // focus restoration may override that early focus; retry after page load
+   // and its event task, but only if the visitor has not interacted.
+   if(document.readyState!=='complete')await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+   await new Promise(resolve=>setTimeout(resolve,0));
+   const active=document.activeElement;
+   if(!interrupted&&(!active||active===document.body||active===document.documentElement))message.focus();
+  }
+ }finally{unwatch()}
 }
 void restoreNavigationState();
 })();

@@ -574,6 +574,40 @@ try {
     await page.close();
   });
 
+  await check("failed locale-state recovery retries dropped initial focus without stealing new interaction", async () => {
+    for (const simulateInteraction of [null, "pointerdown", "keydown", "pagehide", "focus-only"]) {
+      const page = await routeContext.newPage();
+      await page.addInitScript((interact) => {
+        const focus = HTMLElement.prototype.focus;
+        let dropped = false;
+        HTMLElement.prototype.focus = function (...args) {
+          if (this.id === "message" && !dropped && this.textContent.includes("could not be restored")) {
+            dropped = true;
+            window.restoreFocusDropped = true;
+            if (interact) {
+              // Model an interaction occurring while the browser settles focus.
+              document.getElementById("dog").focus();
+              if (interact !== "focus-only") window.dispatchEvent(interact === "pointerdown" ? new PointerEvent(interact) : interact === "keydown" ? new KeyboardEvent(interact) : new PageTransitionEvent(interact));
+            }
+            return;
+          }
+          return focus.apply(this, args);
+        };
+      }, simulateInteraction);
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      await page.evaluate(() => {
+        localStorage.setItem("catnamed-dog:paw:v1", JSON.stringify({ stopped: false, silent: false, hidden: true }));
+        sessionStorage.setItem("catnamed-dog:atelier-navigation:v2", "missing-snapshot");
+      });
+      await page.reload({ waitUntil: "networkidle" });
+      await page.waitForFunction(() => window.restoreFocusDropped === true);
+      await page.waitForFunction((target) => document.activeElement?.id === target, simulateInteraction ? "dog" : "message");
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+      assert.match(await page.locator("#message").textContent(), /could not be restored/);
+      await page.close();
+    }
+  });
+
   await check("invalid photos are rejected without opening external requests", async () => {
     for (const route of atelierRoutes) {
       const page = await routeContext.newPage();
