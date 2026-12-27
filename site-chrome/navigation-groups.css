@@ -32,3 +32,7 @@ html #creations a:is(:hover,:focus-visible){background-color:var(--field-paper,v
 
 /* Subdomain header/footer integration; original chrome remains unchanged. */
 .cnd-subdomain-footer-directory{display:block;width:100%;max-width:72rem;margin:0 auto;padding:.6rem 1rem;min-width:0}.cnd-footer-nav .cnd-structured-group[data-cnd-group=notes]{display:block}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div{width:auto}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a:before{content:none}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a{padding-inline-start:.6rem}.cnd-lab-fallback[hidden]{display:none!important}.cnd-structured-nav .cnd-link{white-space:normal}.cnd-structured-group summary{white-space:normal}.cnd-structured-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-footer-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-structured-group[data-cnd-group=notes]>div{max-height:50vh}.cnd-structured-group[data-cnd-group=notes]>div>a{border:none;padding:.6rem}
+/* Keep the original companion controls at accessible 44px targets even with Language Lab. */
+#paw-stage .gear .tools{width:max-content;max-width:calc(100vw - 65px);flex-wrap:wrap;box-sizing:border-box}
+#paw-stage .gear .tools>button{flex:0 0 44px;min-width:44px;min-height:44px;box-sizing:border-box}
+#paw-stage .gear .tools>#paw-lab-link{flex:0 0 auto;box-sizing:border-box}
