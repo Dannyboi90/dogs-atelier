@@ -277,3 +277,184 @@ async function restoreNavigationState(){
 }
 void restoreNavigationState();
 })();
+/* Direct positioning draft. Append to majlis/accessibility.js at da9a4afd. */
+(()=>{
+'use strict';
+const art=document.getElementById('art'),$=id=>document.getElementById(id);
+if(!art||!$('pick')||!$('poseTarget')||art.dataset.directPositioning==='true')return;
+art.dataset.directPositioning='true';
+const copy={
+en:['Touch drag','Done dragging','Drag a visible piece or portrait subject. On touchscreens, turn on Touch drag first. The sliders also work with a keyboard.','Touch dragging is on. Turn it off to scroll over the portrait.'],
+ar:['حرّك بالسحب','خلصت التحريك','اسحب القطعة الظاهرة أو أحد عناصر الصورة. بالجوال شغّل التحريك بالسحب أول. وتقدر تستخدم المؤشرات بلوحة المفاتيح.','التحريك بالسحب شغّال. طفّه إذا تبي تمرّر الصفحة فوق الصورة.'],
+cs:['Přesouvat dotykem','Dokončit přesouvání','Přetáhněte viditelný doplněk nebo postavu. Na dotykové obrazovce nejprve zapněte přesouvání. Posuvníky fungují i s klávesnicí.','Přesouvání dotykem je zapnuté. Vypněte je, chcete-li přes portrét posouvat stránku.'],
+es:['Arrastrar con el dedo','Terminar de arrastrar','Arrastra una pieza visible o a un participante del retrato. En pantallas táctiles, activa primero el arrastre. También puedes usar los deslizadores con el teclado.','Arrastre táctil activado. Desactívalo para desplazarte por la página sobre el retrato.'],
+fr:['Déplacer au toucher','Terminer le déplacement','Faites glisser une pièce visible ou un sujet du portrait. Sur écran tactile, activez d’abord le déplacement. Les curseurs sont également utilisables au clavier.','Déplacement tactile activé. Désactivez-le pour faire défiler la page sur le portrait.'],
+hi:['छूकर खिसकाएँ','खिसकाना पूरा','दिख रहे कपड़े, गहने या व्यक्ति को खींचें। टचस्क्रीन पर पहले यह मोड चालू करें। स्लाइडर कीबोर्ड से भी चलते हैं।','छूकर खिसकाने का मोड चालू है। चित्र के ऊपर से पेज स्क्रॉल करने के लिए इसे बंद करें।'],
+it:['Sposta con il tocco','Termina lo spostamento','Trascina un accessorio visibile o un soggetto del ritratto. Sul touchscreen attiva prima lo spostamento. I cursori funzionano anche con la tastiera.','Spostamento tattile attivo. Disattivalo per scorrere la pagina sopra il ritratto.'],
+pt:['Arrastar com o dedo','Concluir arraste','Arraste uma peça visível ou um participante do retrato. Na tela sensível ao toque, ative primeiro o arraste. Os controles deslizantes também funcionam pelo teclado.','Arraste por toque ativo. Desative para rolar a página sobre o retrato.'],
+ru:['Перемещение касанием','Завершить перемещение','Перетащите видимый аксессуар или участника портрета. На сенсорном экране сначала включите этот режим. Ползунки доступны и с клавиатуры.','Перемещение касанием включено. Отключите его, чтобы прокручивать страницу над портретом.'],
+ur:['چھو کر کھینچیں','کھینچنا مکمل','نظر آنے والی چیز یا تصویر کے کسی کردار کو کھینچیں۔ ٹچ اسکرین پر پہلے یہ موڈ فعال کریں۔ سلائیڈر کی بورڈ سے بھی کام کرتے ہیں۔','چھو کر کھینچنے کا موڈ فعال ہے۔ تصویر کے اوپر سے صفحہ اسکرول کرنے کے لیے اسے بند کریں۔'],
+tr:['Dokunarak sürükle','Sürüklemeyi bitir','Görünen bir aksesuarı veya portredeki bir kişiyi sürükleyin. Dokunmatik ekranda önce bu modu açın. Kaydırıcılar klavyeyle de çalışır.','Dokunarak sürükleme açık. Portre üzerinde sayfayı kaydırmak için kapatın.'],
+'zh-hans':['触摸拖动','结束拖动','拖动可见的饰品或肖像中的对象。使用触摸屏时，请先开启触摸拖动。滑块也支持键盘操作。','触摸拖动已开启。若要在肖像上滚动页面，请关闭此模式。'],
+'zh-hant':['觸控拖曳','結束拖曳','拖曳可見的配件或肖像中的對象。使用觸控螢幕時，請先開啟觸控拖曳。滑桿也支援鍵盤操作。','觸控拖曳已開啟。若要在肖像上捲動頁面，請關閉此模式。'],
+ja:['タッチで移動','移動を終了','表示中の小物や人物をドラッグします。タッチ画面では先に移動モードをオンにしてください。スライダーはキーボードでも操作できます。','タッチ移動がオンです。絵の上でページをスクロールするにはオフにします。'],
+ko:['터치로 이동','이동 마치기','보이는 장식이나 초상화 속 대상을 끌어 이동하세요. 터치 화면에서는 먼저 이동 모드를 켜세요. 슬라이더는 키보드로도 조작할 수 있습니다.','터치 이동 모드가 켜져 있습니다. 그림 위에서 페이지를 스크롤하려면 끄세요.'],
+de:['Per Berührung ziehen','Ziehen beenden','Ziehen Sie ein sichtbares Accessoire oder eine Person im Porträt. Auf Touchscreens zuerst den Ziehmodus aktivieren. Die Regler lassen sich auch per Tastatur bedienen.','Touch-Ziehen ist aktiv. Zum Scrollen über dem Porträt ausschalten.'],
+fa:['جابه‌جایی با لمس','پایان جابه‌جایی','یک اکسسوری یا سوژهٔ قابل مشاهده در تصویر را بکشید. روی صفحهٔ لمسی ابتدا حالت جابه‌جایی را فعال کنید. لغزنده‌ها با صفحه‌کلید هم کار می‌کنند.','حالت جابه‌جایی لمسی فعال است. برای پیمایش صفحه روی تصویر آن را خاموش کنید.'],
+la:['Trahe tactu','Trahere desine','Ornamentum visibile aut figuram in imagine trahe. Si velum tactu regitur, hunc modum prius elige. Regulae etiam clavibus moventur.','Modus tactus valet. Eum claude ut pagina supra imaginem volvatur.'],
+eo:['Treni per tuŝo','Fini trenadon','Trenu videblan akcesoraĵon aŭ figuron en la portreto. Sur tuŝekrano unue aktivigu la trenadon. La glitiloj ankaŭ funkcias per klavaro.','Tuŝa trenado estas aktiva. Malaktivigu ĝin por rulumi la paĝon super la portreto.'],
+tok:['o tawa e ijo kepeken luka','o pini e tawa','o tawa e len anu e sijelo lon sitelen. ilo lukin li jo e luka la o open e nasin ni. ilo sitelen kin li ken tawa e ijo.','nasin tawa luka li open. o pini ona tawa ni: sina ken tawa e lipu.']
+};
+const lang=()=>{const root=document.documentElement;const reading=(root.dataset.reading||'').toLowerCase(),native=root.lang.toLowerCase();return Object.hasOwn(copy,reading)?reading:Object.hasOwn(copy,native)?native:Object.hasOwn(copy,native.split('-')[0])?native.split('-')[0]:'en'};
+const words=()=>copy[lang()];
+const button=document.createElement('button');button.type='button';button.id='touch-drag';button.setAttribute('aria-controls','art');button.setAttribute('aria-describedby','direct-drag-help');button.setAttribute('aria-pressed','false');
+const help=document.createElement('p');help.id='direct-drag-help';help.className='muted';
+const stage=art.closest('.stage');stage.querySelector('.stage-tools').append(button);art.after(help);
+let touchMode=false,drag=null,ignoreClickUntil=0,pendingFrame=0;
+function scheduleRefresh(){if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;refresh()})}
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const roundedValue=(v)=>Math.round(v);
+function available(){return !crop&&!marks&&!pinMode&&!!assets.catalog&&!!assets.dog&&(mode==='both'||(!(mode==='dog'&&classic)&&!!anchorTarget&&(mode!=='guest'||!!subjects())))}
+function cancelIfUnavailable(){if(drag&&(!available()||mode!==drag.mode||(drag.kind==='piece'&&current()!==drag.fit)))finish(true)}
+function sync(){
+ cancelIfUnavailable();
+ const enabled=available();
+ if(!enabled)touchMode=false;
+ button.disabled=!enabled;button.hidden=mode==='dog'&&classic;
+ button.setAttribute('aria-pressed',String(touchMode));
+ button.textContent=words()[touchMode?1:0];
+ const code=lang(),tag=code==='zh-hans'?'zh-Hans':code==='zh-hant'?'zh-Hant':code;
+ for(const el of [button,help]){el.lang=tag;el.dir=['ar','ur','fa'].includes(code)?'rtl':'ltr'}
+ help.hidden=!enabled||button.hidden;help.textContent=words()[touchMode?3:2];
+ art.dataset.directAvailable=String(enabled);
+ art.dataset.directDrag=String(enabled&&touchMode);
+}
+button.addEventListener('click',()=>{if(!available())return;touchMode=!touchMode;sync()});
+function canvasPoint(e){
+ const b=art.getBoundingClientRect(),sx=b.width/(art.offsetWidth||b.width),sy=b.height/(art.offsetHeight||b.height);
+ const rw=art.clientWidth*sx,rh=art.clientHeight*sy;
+ if(!rw||!rh)return null;
+ return [(e.clientX-b.left-art.clientLeft*sx)*W/rw,(e.clientY-b.top-art.clientTop*sy)*H/rh];
+}
+const rotate=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function boxContains(pt,cx,cy,width,height,angle,pad=0){
+ const [x,y]=rotate(pt[0]-cx,pt[1]-cy,-angle);
+ return Math.abs(x)<=width/2+pad&&Math.abs(y)<=height/2+pad;
+}
+function pieceAt(pt,f,box){
+ const [x,y,w,h]=box;
+ const side=f.angle!=='front';
+ for(const k of ['kohl','tiara','pearls','cape']){
+  if(!f.on[k])continue;
+  const [u,v,s,r]=f.fit[k],cx=x+w*u/100,cy=y+h*v/100,p=piece(k,f);
+  if(!p||!p.width||!p.height)continue;
+  if(k==='kohl'){
+   const reference=presetFor(f,f===fitDog?'cat':guestKind).kohl;
+   const radius=reference[2]*.32*w/100;
+   const single=side&&mode==='guest'&&guestKind==='upload'&&!f.landmarks?.paired;
+   const nominal=clamp(reference[2],5,119);
+   const factor=s<=nominal?.16+.84*s/nominal:1+.48*(s-nominal)/(120-nominal);
+   const ww=radius*(single?1.6:1.25)*factor;
+   const src=f.selected.kohl<6?eyePair(p):[p,p],axis=reference[3]*Math.PI/180;
+   const halo=f.selected.kohl>=15&&f.selected.kohl<20;
+   for(const sign of single?[0]:[-1,1]){
+    const im=src[sign===1||(sign===0&&f.angle==='right')?1:0];
+    const hh=ww*im.height/im.width*(halo?1:.85),shift=rotate(0,-(halo?radius*.28:h*.01),r*Math.PI/180);
+    if(boxContains(pt,cx+sign*radius*Math.cos(axis)+shift[0],cy+sign*radius*Math.sin(axis)+shift[1],ww,hh,r*Math.PI/180,18))return k;
+   }
+  }else{
+   const stretch=k==='cape'?(f.drape||1):k==='pearls'?(f.selected.pearls>=10?(side?.45:.58):(side?.65:1)):(side?.91:1);
+   const ww=w*s/100,hh=ww*p.height/p.width*stretch;
+   if(k==='cape'&&(pt[0]<x||pt[0]>x+w||pt[1]<y||pt[1]>y+h))continue;
+   if(boxContains(pt,cx,cy,ww,hh,r*Math.PI/180,12))return k;
+  }
+ }
+ return null;
+}
+function boothAt(pt){
+ if(pt[0]<32||pt[0]>1168||pt[1]<104||pt[1]>1296)return null;
+ for(const [key,im,rect,cover] of [
+  ['dog',catImage(classic?'front':fitDog.angle,true),[-256,-349,512,698],false],
+  ['guest',includeGuest?subjects(true):null,[-270,-345,540,690],false],
+  ['self',self,[-568,-596,1136,1192],true]
+ ]){
+  if(!im)continue;
+  const p=pose[key],scale=p.s/100;
+  const [bx,by,bw,bh]=frame(im,...rect,cover);
+  const center=rotate((bx+bw/2)*scale,(by+bh/2)*scale,p.r*Math.PI/180);
+  if(boxContains(pt,W*p.x/100+center[0],104+1192*p.y/100+center[1],bw*scale,bh*scale,p.r*Math.PI/180))return key;
+ }
+ return null;
+}
+function reflect(d){
+ if(d.kind==='piece'){$('x').value=d.values[0];$('y').value=d.values[1]}
+ else{$('px').value=d.values.x;$('py').value=d.values.y}
+}
+function finish(cancel=false){
+ if(!drag)return;
+ const d=drag;drag=null;
+ if(pendingFrame){cancelAnimationFrame(pendingFrame);pendingFrame=0}
+ const same=mode===d.mode&&(d.kind==='booth'||current()===d.fit);
+ if(cancel&&same){
+  if(d.kind==='piece'){d.values[0]=d.startX;d.values[1]=d.startY}
+  else{d.values.x=d.startX;d.values.y=d.startY}
+ }
+ if(same){reflect(d);refresh()}
+ if(d.changed)ignoreClickUntil=performance.now()+500;
+ if(art.hasPointerCapture?.(d.id))art.releasePointerCapture(d.id);
+ delete art.dataset.dragging;
+}
+art.addEventListener('pointerdown',e=>{
+ if(drag||!e.isPrimary||e.button!==0||!available()||(e.pointerType==='touch'&&!touchMode))return;
+ const pt=canvasPoint(e);if(!pt)return;
+ if(mode==='both'){
+  const key=boothAt(pt);if(!key)return;
+  $('poseTarget').value=key;defaultPose();
+  const v=pose[key];drag={kind:'booth',mode,key,values:v,startX:v.x,startY:v.y,pt,w:W,h:1192,id:e.pointerId};
+ }else{
+  const fit=current(),box=anchorTarget.slice(),key=pieceAt(pt,fit,box);if(!key)return;
+  $('pick').value=key;controls();
+  const v=fit.fit[key];drag={kind:'piece',mode,key,fit,values:v,startX:v[0],startY:v[1],pt,w:box[2],h:box[3],id:e.pointerId};
+ }
+ e.preventDefault();art.setPointerCapture(e.pointerId);art.dataset.dragging='true';
+});
+art.addEventListener('pointermove',e=>{
+ const d=drag;if(!d||e.pointerId!==d.id)return;
+ cancelIfUnavailable();if(!drag)return;
+ const pt=canvasPoint(e);if(!pt)return;
+ e.preventDefault();
+ const dx=(pt[0]-d.pt[0])*100/d.w,dy=(pt[1]-d.pt[1])*100/d.h;
+ if(!d.changed&&Math.hypot(dx,dy)<.5)return;
+ d.changed=true;
+ const x=roundedValue(clamp(d.startX+dx,0,100)),y=roundedValue(clamp(d.startY+dy,0,d.kind==='booth'?110:100));
+ if(d.kind==='piece'){d.values[0]=x;d.values[1]=y}else{d.values.x=x;d.values.y=y}
+ reflect(d);scheduleRefresh();
+});
+art.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId)finish()});
+art.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)finish(true)});
+art.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)finish(true)});
+art.addEventListener('click',e=>{if(performance.now()<ignoreClickUntil){e.preventDefault();e.stopImmediatePropagation();ignoreClickUntil=0}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.preventDefault();finish(true)}});
+document.addEventListener('click',e=>{if(e.target!==art&&drag)finish(true);},true);
+document.addEventListener('click',e=>{if(e.target!==art)queueMicrotask(sync)});
+document.addEventListener('change',()=>{if(drag)finish(true)},true);
+document.addEventListener('change',()=>queueMicrotask(sync));
+new MutationObserver(sync).observe(document.documentElement,{attributeFilter:['lang','data-reading']});
+new MutationObserver(sync).observe($('swatches'),{childList:true,subtree:true});
+window.addEventListener('pagehide',()=>finish(true));
+sync();
+})();
+
+
+/* Optional original Atelier background music. Explicit playback only; no storage or remote requests. */
+(()=>{
+'use strict';
+const art=document.getElementById('art'),stage=art?.closest('.stage');if(!stage||document.getElementById('atelier-music'))return;
+const copy={"en":["Background music (optional)","Off when the page opens. Play or pause as you like while styling."],"ar":["موسيقى خلفية (اختياري)","تكون مطفّية أول ما تفتح الصفحة. شغّلها ووقّفها على راحتك وأنت تنسّق."],"es":["Música de fondo (opcional)","Está desactivada al abrir la página. Reprodúcela o páusala cuando quieras mientras diseñas."],"fr":["Musique de fond (facultative)","Désactivée à l’ouverture de la page. Lancez-la ou mettez-la en pause pendant vos créations."],"it":["Musica di sottofondo (facoltativa)","È disattivata all’apertura della pagina. Riproducila o mettila in pausa mentre crei."],"pt":["Música de fundo (opcional)","Começa desligada. Reproduza ou pause à vontade enquanto cria."],"de":["Hintergrundmusik (optional)","Beim Öffnen der Seite ausgeschaltet. Beim Gestalten nach Belieben abspielen oder pausieren."],"cs":["Hudba na pozadí (volitelné)","Při otevření stránky je vypnutá. Při úpravách ji kdykoli spusťte nebo pozastavte."],"hi":["पृष्ठभूमि संगीत (वैकल्पिक)","पेज खुलने पर संगीत बंद रहता है। सजाते समय जब चाहें चलाएँ या रोकें।"],"ur":["پس منظر کی موسیقی (اختیاری)","صفحہ کھولنے پر موسیقی بند رہتی ہے۔ سجاتے وقت جب چاہیں چلائیں یا روک دیں۔"],"ru":["Фоновая музыка (необязательно)","При открытии страницы выключена. Включайте и ставьте на паузу во время примерки."],"tr":["Arka plan müziği (isteğe bağlı)","Sayfa açıldığında kapalıdır. Tasarım yaparken dilediğiniz zaman oynatın veya duraklatın."],"fa":["موسیقی پس‌زمینه (اختیاری)","با باز کردن صفحه خاموش است. هنگام طراحی هر وقت خواستید آن را پخش یا متوقف کنید."],"ja":["BGM（任意）","最初はオフです。スタイリング中にお好きなタイミングで再生・一時停止できます。"],"ko":["배경 음악(선택 사항)","페이지를 열면 꺼져 있습니다. 꾸미는 동안 원하는 때에 재생하거나 일시 정지하세요."],"zh-hans":["背景音乐（可选）","打开页面时默认关闭。搭配造型时，可以随时播放或暂停。"],"zh-hant":["背景音樂（選用）","開啟頁面時預設關閉。搭配造型時，可以隨時播放或暫停。"],"eo":["Fona muziko (laŭvola)","Komence ĝi estas malŝaltita. Ludigu aŭ paŭzigu ĝin laŭvole dum vi ornamas."],"la":["Musica submissa (ad libitum)","In principio tacet. Dum ornas, musicam pro libitu incipe vel siste."],"tok":["kalama musi (sina wile la)","sina open e lipu la, kalama musi li ala. sina pona e sitelen la, sina ken open e kalama musi anu pini e ona."]};
+const language=()=>{const root=document.documentElement,reading=(root.dataset.reading||'').toLowerCase(),native=root.lang.toLowerCase();return Object.hasOwn(copy,reading)?reading:Object.hasOwn(copy,native)?native:Object.hasOwn(copy,native.split('-')[0])?native.split('-')[0]:'en'};
+const group=document.createElement('div'),title=document.createElement('p'),help=document.createElement('p'),audio=document.createElement('audio');
+group.id='atelier-music';group.className='atelier-music';group.setAttribute('role','group');group.setAttribute('aria-labelledby','atelier-music-title');title.id='atelier-music-title';title.className='atelier-music-title';help.id='atelier-music-help';help.className='muted';audio.id='atelier-music-player';audio.controls=true;audio.preload='none';audio.loop=true;audio.volume=.25;audio.src='/assets/atelier/a-visit-to-her-ladyship.mp3';audio.setAttribute('aria-labelledby',title.id);audio.setAttribute('aria-describedby',help.id);
+group.append(title,audio,help);stage.append(group);
+let currentLanguage='';function sync(){const code=language();if(currentLanguage&&code!==currentLanguage)audio.pause();currentLanguage=code;group.lang=code==='zh-hans'?'zh-Hans':code==='zh-hant'?'zh-Hant':code;group.dir=['ar','ur','fa'].includes(code)?'rtl':'ltr';title.textContent=copy[code][0];help.textContent=copy[code][1]}
+new MutationObserver(sync).observe(document.documentElement,{attributeFilter:['lang','data-reading']});window.addEventListener('pagehide',()=>audio.pause());document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});sync();
+})();
