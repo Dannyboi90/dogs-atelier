@@ -55,3 +55,6 @@ html #creations>div:not(:has(>a:hover)):has(>a:focus-visible)>a:not(:focus-visib
 
 html #creations a:is(:hover,:focus-visible){background-color:var(--field-paper,var(--page));}
 
+
+/* Keep every visible primary navigation target at least 44 by 44 CSS pixels. */
+html .cnd-structured-nav>a,html .cnd-footer-nav>a,html .cnd-structured-nav>details>summary,html .cnd-footer-nav>details>summary{min-inline-size:44px;min-block-size:44px;box-sizing:border-box}
