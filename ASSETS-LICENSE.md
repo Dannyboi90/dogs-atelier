@@ -24,3 +24,5 @@ The Inter font in `site-chrome/` is not Daniel's work. It is © The Inter Projec
 - The song was generated with Suno.
 
 Daniel confirmed his plans with ChatGPT, Magnific and Suno give him full commercial rights to publish the outputs.
+
+- assets/atelier/a-visit-to-her-ladyship.mp3 — original instrumental *A Visit to Her Ladyship*, generated with Suno, clip ID d410503a-ba79-4b5e-963d-b3c86bcaebbd. Optional local playback; no autoplay. SHA256 d68294519206c85baaefa71d6d1b5b48383758af1837d53d3e699c63f335da75. This source record does not make a separate copyright-eligibility determination.

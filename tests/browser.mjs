@@ -75,6 +75,73 @@ async function check(name, task) {
   }
 }
 
+// Use a fresh context for tests that deliberately clear storage or inject a
+// missing snapshot. On a failure, emit synthetic-fixture state rather than
+// only the final 30-second timeout; never log a private portrait or token.
+async function withRecoveryFixture(name, task) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const messages = [];
+  const note = (kind, value) => { if (messages.length < 40) messages.push({ kind, value }); };
+  page.on("pageerror", (error) => note("pageerror", error.message));
+  page.on("console", (message) => {
+    if (["warning", "error"].includes(message.type())) note(message.type(), message.text());
+  });
+  page.on("requestfailed", (request) => note("requestfailed", { url: request.url(), error: request.failure()?.errorText }));
+  page.on("response", (response) => {
+    if (response.status() >= 400) note("response", { url: response.url(), status: response.status() });
+  });
+  try {
+    await page.bringToFront();
+    await task(page);
+  } catch (error) {
+    let state = null;
+    try {
+      state = await page.evaluate(() => ({
+        url: location.href,
+        readyState: document.readyState,
+        visibilityState: document.visibilityState,
+        documentHasFocus: document.hasFocus(),
+        activeElement: { id: document.activeElement?.id, tagName: document.activeElement?.tagName },
+        language: document.documentElement.lang,
+        hasPawLive: !!document.querySelector(".paw-live"),
+        hasAtelierState: !!window.CoutureAtelierState,
+        directPositioning: document.querySelector("#art")?.dataset.directPositioning,
+        hasMusic: !!document.getElementById("atelier-music"),
+        hasNavigationMarker: sessionStorage.getItem("catnamed-dog:atelier-navigation:v2") !== null,
+        message: document.getElementById("message")?.textContent,
+        restoreFocusDropped: window.restoreFocusDropped === true,
+        scripts: [...document.scripts].map((script) => script.src),
+      }));
+    } catch (readError) {
+      note("diagnostic-read", String(readError));
+    }
+    console.error("RECOVERY FIXTURE DIAGNOSTIC " + name + " " + JSON.stringify({ state, messages }));
+    throw error;
+  } finally {
+    await context.close();
+  }
+}
+
+async function requireAtelierReady(page) {
+  // Poll by elapsed time rather than animation frames; Chromium may throttle
+  // animation frames during a reload or inactive-tab transition in Linux CI.
+  await page.waitForFunction(() => document.readyState === "complete" &&
+    !!window.CoutureAtelierState &&
+    document.getElementById("art")?.dataset.directPositioning === "true" &&
+    !!document.getElementById("atelier-music"), null, { polling: 100 });
+}
+async function requireFailedRestoration(page, expectedFocus) {
+  await requireAtelierReady(page);
+  // Preserve both original privacy and accessible-focus expectations.
+  // Separate waits distinguish missing cleanup, absent status, and focus.
+  await page.waitForFunction(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2") === null, null, { polling: 100 });
+  await page.waitForFunction(() => document.getElementById("message")?.textContent.includes("could not be restored"), null, { polling: 100 });
+  await page.waitForFunction((target) => document.activeElement?.id === target, expectedFocus, { polling: 100 });
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
+  assert.match(await page.locator("#message").textContent(), /could not be restored/);
+}
+
 try {
   const routeContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await check("all published routes load without page errors or failed local resources", async () => {
@@ -336,19 +403,21 @@ try {
   });
 
   await check("repeated petting throttles duplicate live announcements", async () => {
-    const page = await routeContext.newPage();
-    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
-    await page.evaluate(() => localStorage.clear());
-    await page.reload({ waitUntil: "networkidle" });
-    await page.evaluate(() => {
-      window.purrUpdates = 0;
-      new MutationObserver(() => { window.purrUpdates += 1; })
-        .observe(document.querySelector(".paw-live"), { childList: true, characterData: true, subtree: true });
+    await withRecoveryFixture("petting", async (page) => {
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      await page.locator(".paw-live").waitFor({ state: "attached" });
+      await page.evaluate(() => localStorage.clear());
+      await page.reload({ waitUntil: "networkidle" });
+      await page.locator(".paw-live").waitFor({ state: "attached" });
+      await page.evaluate(() => {
+        window.purrUpdates = 0;
+        new MutationObserver(() => { window.purrUpdates += 1; })
+          .observe(document.querySelector(".paw-live"), { childList: true, characterData: true, subtree: true });
+      });
+      await page.locator("#paw-dog").click();
+      await page.locator("#paw-dog").click();
+      assert.ok((await page.evaluate(() => window.purrUpdates)) <= 2);
     });
-    await page.locator("#paw-dog").click();
-    await page.locator("#paw-dog").click();
-    assert.ok((await page.evaluate(() => window.purrUpdates)) <= 2);
-    await page.close();
   });
 
   await check("canvas description follows the selected look and names", async () => {
@@ -563,15 +632,51 @@ try {
   });
 
   await check("failed locale-state restoration removes private temporary data", async () => {
-    const page = await routeContext.newPage();
-    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
-    await page.evaluate(() => localStorage.setItem("catnamed-dog:paw:v1", JSON.stringify({ stopped: false, silent: false, hidden: true })));
-    await page.reload({ waitUntil: "networkidle" });
-    await page.evaluate(() => sessionStorage.setItem("catnamed-dog:atelier-navigation:v2", "missing-snapshot"));
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => document.activeElement?.id === "message");
-    assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
-    await page.close();
+    await withRecoveryFixture("missing snapshot", async (page) => {
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      await requireAtelierReady(page);
+      await page.evaluate(() => localStorage.setItem("catnamed-dog:paw:v1", JSON.stringify({ stopped: false, silent: false, hidden: true })));
+      await page.reload({ waitUntil: "networkidle" });
+      await requireAtelierReady(page);
+      await page.evaluate(() => sessionStorage.setItem("catnamed-dog:atelier-navigation:v2", "missing-snapshot"));
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), "missing-snapshot");
+      await page.reload({ waitUntil: "networkidle" });
+      await requireFailedRestoration(page, "message");
+    });
+  });
+
+  await check("failed locale-state recovery retries dropped initial focus without stealing new interaction", async () => {
+    for (const simulateInteraction of [null, "pointerdown", "keydown", "pagehide", "focus-only"]) {
+      await withRecoveryFixture("dropped focus (" + (simulateInteraction || "no interaction") + ")", async (page) => {
+      await page.addInitScript((interact) => {
+        const focus = HTMLElement.prototype.focus;
+        let dropped = false;
+        HTMLElement.prototype.focus = function (...args) {
+          if (this.id === "message" && !dropped && this.textContent.includes("could not be restored")) {
+            dropped = true;
+            window.restoreFocusDropped = true;
+            if (interact) {
+              // Model an interaction occurring while the browser settles focus.
+              document.getElementById("dog").focus();
+              if (interact !== "focus-only") window.dispatchEvent(interact === "pointerdown" ? new PointerEvent(interact) : interact === "keydown" ? new KeyboardEvent(interact) : new PageTransitionEvent(interact));
+            }
+            return;
+          }
+          return focus.apply(this, args);
+        };
+      }, simulateInteraction);
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      await requireAtelierReady(page);
+      await page.evaluate(() => {
+        localStorage.setItem("catnamed-dog:paw:v1", JSON.stringify({ stopped: false, silent: false, hidden: true }));
+        sessionStorage.setItem("catnamed-dog:atelier-navigation:v2", "missing-snapshot");
+      });
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), "missing-snapshot");
+      await page.reload({ waitUntil: "networkidle" });
+      await requireFailedRestoration(page, simulateInteraction ? "dog" : "message");
+      await page.waitForFunction(() => window.restoreFocusDropped === true, null, { polling: 100 });
+      });
+    }
   });
 
   await check("invalid photos are rejected without opening external requests", async () => {
