@@ -298,6 +298,83 @@ try {
     }
   });
 
+  await check("Atelier navigation footer stays in bounds and readable in both writing directions", async () => {
+    const footerRoutes = ["/", "/ar/", "/dress-your-pet/", "/ar/dress-your-pet/", "/lyrics/", "/ar/lyrics/"];
+    const footerWidths = [320, 375, 390, 430, 768, 1024, 1090, 1091, 1280, 1363, 1440, 1920];
+    const groups = ["meet", "notes", "play", "learn"];
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await newContext(browser, { viewport: { width: 1363, height: 900 }, colorScheme, reducedMotion: "reduce" });
+      try {
+        for (const route of footerRoutes) {
+          const page = await context.newPage();
+          await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+          const footer = page.locator("footer .cnd-subdomain-footer-directory");
+          assert.equal(await footer.count(), 1, route);
+          await footer.waitFor({ state: "visible" });
+          for (const width of footerWidths) {
+            await page.setViewportSize({ width, height: 900 });
+            const verify = async (state) => {
+              const data = await footer.evaluate((directory) => {
+                const host = directory.parentElement;
+                const bounds = directory.getBoundingClientRect(), frame = host.getBoundingClientRect();
+                const luminance = (color) => {
+                  const rgb = color.match(/[\d.]+/g).slice(0, 3).map(Number).map((channel) => channel / 255)
+                    .map((channel) => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+                  return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+                };
+                const background = (element) => {
+                  for (let node = element; node; node = node.parentElement) {
+                    const color = getComputedStyle(node).backgroundColor;
+                    if (color !== "rgba(0, 0, 0, 0)" && color !== "transparent") return color;
+                  }
+                  return "rgb(255, 255, 255)";
+                };
+                const contrast = [...directory.querySelectorAll(".cnd-footer-nav>a,.cnd-footer-nav>details>summary,.cnd-footer-nav>details[open]>div>a")]
+                  .filter((element) => element.getClientRects().length).map((element) => {
+                    const a = luminance(getComputedStyle(element).color), b = luminance(background(element));
+                    return { label: element.textContent.trim(), ratio: (Math.max(a,b) + .05) / (Math.min(a,b) + .05) };
+                  });
+                const panels = [...directory.querySelectorAll("details[open]>div")].map((element) => {
+                  const rect = element.getBoundingClientRect();
+                  return { left: rect.left, right: rect.right };
+                });
+                return {
+                  body: [document.body.scrollWidth, document.body.clientWidth],
+                  root: [document.documentElement.scrollWidth, document.documentElement.clientWidth],
+                  directory: [bounds.left, bounds.right], frame: [frame.left, frame.right],
+                  panels, contrast, direction: document.documentElement.dir || "ltr"
+                };
+              });
+              const label = `${route} ${colorScheme} ${width}px ${state}`;
+              assert.equal(data.direction, route.startsWith("/ar/") ? "rtl" : "ltr", label);
+              assert.ok(data.body[0] <= data.body[1] + 1, `${label}: body overflow ${data.body}`);
+              assert.ok(data.root[0] <= data.root[1] + 1, `${label}: root overflow ${data.root}`);
+              assert.ok(data.directory[0] >= data.frame[0] - 1 && data.directory[1] <= data.frame[1] + 1, `${label}: directory outside footer`);
+              assert.ok(data.panels.every(({left,right}) => left >= -1 && right <= width + 1), `${label}: panel outside viewport`);
+              assert.ok(data.contrast.length >= 7, `${label}: missing primary links`);
+              assert.ok(data.contrast.every(({ratio}) => ratio >= 4.5), `${label}: insufficient footer contrast ${JSON.stringify(data.contrast.filter(({ratio}) => ratio < 4.5))}`);
+            };
+            await verify("closed");
+            for (const name of groups) {
+              const group = footer.locator(`[data-cnd-group="${name}"]`);
+              const summary = group.locator("summary");
+              await summary.press("Enter");
+              assert.equal(await group.evaluate((element) => element.open), true, `${route} ${width}px ${name} open`);
+              await verify(name);
+              await group.locator("div>a").first().hover();
+              await verify(name + " hover");
+              await summary.press("Escape");
+              assert.equal(await group.evaluate((element) => element.open), false, `${route} ${width}px ${name} closed`);
+            }
+          }
+          await page.close();
+        }
+      } finally {
+        await bounded(context.close(), "close footer regression context");
+      }
+    }
+  });
+
   await check("desktop content reflows at a 200 percent equivalent viewport", async () => {
     for (const route of representative) {
       const page = await routeContext.newPage();
