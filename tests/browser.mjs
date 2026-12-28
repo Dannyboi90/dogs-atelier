@@ -6,6 +6,72 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, firefox, webkit } from "playwright";
 
+// Explicit deadlines are required when running Playwright directly rather than
+// through Playwright Test. A stuck call must fail, never silently skip a check.
+const WAIT_MS = 30_000;
+const SUITE_MS = 24 * 60 * 1000;
+let activeCheck = "initialization";
+const suiteWatchdog = setTimeout(() => {
+  console.error(`FAIL browser suite deadline exceeded while running: ${activeCheck}`);
+  process.exit(1);
+}, SUITE_MS);
+suiteWatchdog.unref();
+
+async function bounded(promise, label, timeout = WAIT_MS) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${label} did not finish within ${timeout}ms`)), timeout);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function newContext(engine, options) {
+  const context = await bounded(engine.newContext(options), "create browser context");
+  context.setDefaultTimeout(WAIT_MS);
+  context.setDefaultNavigationTimeout(WAIT_MS);
+  return context;
+}
+
+// Count temporary snapshots without an indefinite IndexedDB request. A failed,
+// blocked or timed-out request rejects the existing assertion rather than
+// returning a fabricated count. Close the connection on every outcome.
+async function snapshotCount(page) {
+  return bounded(page.evaluate((timeout) => new Promise((resolve, reject) => {
+    let db;
+    let finished = false;
+    const finish = (error, value) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      db?.close();
+      if (error) reject(error);
+      else resolve(value);
+    };
+    const timer = setTimeout(() => finish(new Error("IndexedDB snapshot count timed out")), timeout);
+    const request = indexedDB.open("catnamed-dog-atelier-state");
+    request.onerror = () => finish(request.error || new Error("IndexedDB open failed"));
+    request.onblocked = () => finish(new Error("IndexedDB open was blocked"));
+    request.onsuccess = () => {
+      db = request.result;
+      if (finished) { db.close(); return; }
+      try {
+        const transaction = db.transaction("snapshots");
+        transaction.onabort = () => finish(transaction.error || new Error("IndexedDB count transaction aborted"));
+        transaction.onerror = () => finish(transaction.error || new Error("IndexedDB count transaction failed"));
+        const count = transaction.objectStore("snapshots").count();
+        count.onerror = () => finish(count.error || new Error("IndexedDB count failed"));
+        count.onsuccess = () => finish(null, count.result);
+      } catch (error) { finish(error); }
+    };
+  }), WAIT_MS), "IndexedDB snapshot count", WAIT_MS + 5_000);
+}
+
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const locales = ["", "ar", "cs", "es", "fr", "hi", "it", "pt", "ru", "ur"];
 const pages = ["", "dress-your-pet", "lyrics"];
@@ -59,13 +125,18 @@ const server = createServer(async (request, response) => {
   }
 });
 
-await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+await bounded(new Promise((resolveListen, rejectListen) => {
+  server.once("error", rejectListen);
+  server.listen(0, "127.0.0.1", resolveListen);
+}), "start test HTTP server");
 const address = server.address();
 const baseUrl = `http://127.0.0.1:${address.port}`;
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, timeout: WAIT_MS });
 let failures = 0;
 
 async function check(name, task) {
+  activeCheck = name;
+  console.log(`START ${name}`);
   try {
     await task();
     console.log(`PASS ${name}`);
@@ -79,7 +150,7 @@ async function check(name, task) {
 // missing snapshot. On a failure, emit synthetic-fixture state rather than
 // only the final 30-second timeout; never log a private portrait or token.
 async function withRecoveryFixture(name, task) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   const messages = [];
   const note = (kind, value) => { if (messages.length < 40) messages.push({ kind, value }); };
@@ -143,7 +214,7 @@ async function requireFailedRestoration(page, expectedFocus) {
 }
 
 try {
-  const routeContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const routeContext = await newContext(browser, { viewport: { width: 1280, height: 900 } });
   await check("all published routes load without page errors or failed local resources", async () => {
     for (const route of routes) {
       const page = await routeContext.newPage();
@@ -545,15 +616,7 @@ try {
     for (let index = 0; index < 5; index += 1) await page.locator("#undoCut").click();
     assert.equal(await page.locator("#undoCut").isDisabled(), true);
     assert.equal(await page.evaluate(() => sessionStorage.getItem("catnamed-dog:atelier-navigation:v2")), null);
-    assert.equal(await page.evaluate(() => new Promise((resolve, reject) => {
-      const request = indexedDB.open("catnamed-dog-atelier-state");
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-        const count = request.result.transaction("snapshots").objectStore("snapshots").count();
-        count.onerror = () => reject(count.error);
-        count.onsuccess = () => resolve(count.result);
-      };
-    })), 0);
+    assert.equal(await snapshotCount(page), 0);
     await page.close();
   });
 
@@ -618,15 +681,7 @@ try {
     });
     await page.waitForURL("**/es/");
     await page.waitForFunction(() => !sessionStorage.getItem("catnamed-dog:atelier-navigation:v2"));
-    const records = await page.evaluate(() => new Promise((resolve, reject) => {
-      const request = indexedDB.open("catnamed-dog-atelier-state");
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-        const count = request.result.transaction("snapshots").objectStore("snapshots").count();
-        count.onerror = () => reject(count.error);
-        count.onsuccess = () => resolve(count.result);
-      };
-    }));
+    const records = await snapshotCount(page);
     assert.equal(records, 0);
     await page.close();
   });
@@ -704,7 +759,7 @@ try {
   });
 
   await check("camera denial announces the error and focuses the recovery control", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
     await context.addInitScript(() => {
       Object.defineProperty(navigator, "mediaDevices", {
         configurable: true,
@@ -765,7 +820,7 @@ try {
   });
 
   await check("canvas keyboard focus remains visible in forced colors", async () => {
-    const context = await browser.newContext({
+    const context = await newContext(browser, {
       forcedColors: "active",
       viewport: { width: 320, height: 800 },
     });
@@ -794,7 +849,7 @@ try {
     for (const [name, engine] of [["Firefox", firefox], ["WebKit", webkit]]) {
       let secondary;
       try {
-        secondary = await engine.launch({ headless: true });
+        secondary = await engine.launch({ headless: true, timeout: WAIT_MS });
       } catch (error) {
         if (process.env.CI) throw error;
         console.log(`SKIP ${name}: ${error.message.split("\n")[0]}`);
@@ -802,7 +857,7 @@ try {
       }
       for (const route of ["/", "/ar/dress-your-pet/", "/ur/lyrics/"]) {
         for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
-          const context = await secondary.newContext({ viewport });
+          const context = await newContext(secondary, { viewport });
           const page = await context.newPage();
           const errors = [];
           page.on("pageerror", (error) => errors.push(error.message));
@@ -817,10 +872,22 @@ try {
       await secondary.close();
     }
   });
-  await routeContext.close();
+  activeCheck = "browser context cleanup";
+  await bounded(routeContext.close(), "close route context");
 } finally {
-  await browser.close();
-  await new Promise((resolveClose) => server.close(resolveClose));
+  activeCheck = "browser and HTTP server cleanup";
+  try {
+    await bounded(browser.close(), "close Chromium");
+  } finally {
+    try {
+      await bounded(new Promise((resolveClose, rejectClose) => {
+        server.close((error) => error ? rejectClose(error) : resolveClose());
+      }), "close test HTTP server");
+    } catch (error) {
+      server.closeAllConnections();
+      throw error;
+    }
+  }
 }
 
 if (failures) process.exitCode = 1;

@@ -1,23 +1,48 @@
-.cnd-structured-nav,.cnd-footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;max-width:100%;min-width:0;font:inherit;line-height:1.5}
-.cnd-structured-group{position:relative;max-width:100%;margin:0;color:inherit}
-.cnd-structured-group>summary{cursor:pointer;display:flex;align-items:center;gap:.35rem;padding:.4rem .15rem;min-height:44px;box-sizing:border-box;font-weight:600;list-style:none;overflow-wrap:anywhere}
-.cnd-structured-group>summary::after{content:"▾";font-size:.8em}.cnd-structured-group[open]>summary::after{content:"▴"}
+/* Brand-aligned navigation, isolated from app-local details elements.
+   Keep field/site.css, shared chrome, and companion control code unchanged. */
+.cnd-structured-nav,.cnd-footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;max-width:100%;min-width:0;line-height:1.4}
+html .cnd-header .cnd-structured-nav{font:600 .9rem/1.4 var(--dog-copy,var(--cnd-font,system-ui));}
+.cnd-footer-nav{justify-content:center;font:600 .9rem/1.4 var(--dog-copy,var(--cnd-font,system-ui));}
+.cnd-structured-group,.cnd-structured-nav>.paw-menu{position:relative;max-width:100%;margin:0;color:var(--field-link,var(--cnd-blue-dark,#3154be));font:inherit}
+/* Atelier uses a generic details rule, including a dark-mode app selector.
+   Reset only site chrome details, never dress-room controls or content. */
+html body .cnd-structured-nav>details:is(.cnd-structured-group,.paw-menu),html body .cnd-footer-nav>details.cnd-structured-group,html body:has(.majlis-nav) .cnd-structured-nav>details.cnd-structured-group,html body:has(.majlis-nav) .cnd-footer-nav>details.cnd-structured-group{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--field-link,var(--cnd-blue-dark,#3154be));font:inherit}
+html .cnd-structured-nav .cnd-link{white-space:normal}
+html .cnd-structured-nav>details>summary,html .cnd-footer-nav>details>summary{display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem 0;box-sizing:border-box;cursor:pointer;list-style:none;font:inherit;font-weight:600;color:inherit;white-space:normal;overflow-wrap:anywhere}
+html .cnd-structured-nav>details>summary:is(:hover,:focus-visible),html .cnd-footer-nav>details>summary:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.24em}
+.cnd-structured-group>summary::after{content:"▾";font-size:.8em;color:var(--field-link,var(--cnd-blue-dark,#3154be))}
+.cnd-structured-group[open]>summary::after{content:"▴"}
 .cnd-structured-group>summary::-webkit-details-marker{display:none}
 .cnd-structured-group>div{display:none}
-.cnd-structured-group[open]>div{display:grid;gap:.15rem;min-width:11rem;max-width:min(19rem,85vw);position:absolute;inset-inline-start:0;top:100%;z-index:10020;padding:.45rem;background:var(--field-surface,var(--cnd-page,#f5f1e8));color:var(--field-ink,var(--cnd-ink,#17233c));border:1px solid currentColor;border-radius:.6rem;box-shadow:0 8px 24px #0002;max-height:50vh;overflow:auto}
-.cnd-structured-group>div>a{display:block;padding:.6rem;min-height:44px;box-sizing:border-box;text-decoration:underline;overflow-wrap:anywhere;color:inherit;white-space:normal}
-.cnd-structured-group>div>a:hover,.cnd-structured-group>div>a:focus-visible,.cnd-structured-group>div>a[aria-current]{background:#8998b133}
+html .cnd-structured-group[open]>div{display:grid;gap:.12rem;position:absolute;inset-inline:auto 0;top:100%;z-index:10020;width:min(19rem,calc(100vw - 2rem));min-width:0;max-width:calc(100vw - 2rem);padding:.35rem;box-sizing:border-box;background:var(--field-paper,var(--cnd-page,#fff9ec));color:var(--field-link,var(--cnd-blue-dark,#3154be));border:1px solid var(--field-dim,var(--cnd-muted,#533175));border-radius:10px;box-shadow:0 12px 28px #0b172630;max-height:min(50vh,24rem);overflow:auto;overscroll-behavior:contain}
+html .cnd-structured-nav .cnd-structured-group[data-cnd-group=meet][open]>div{inset-inline:0 auto}
+html .cnd-structured-group>div>a{display:flex;align-items:center;min-height:44px;padding:.85rem;box-sizing:border-box;border:0;border-radius:6px;font:inherit;font-weight:600;text-decoration:none;color:inherit;overflow-wrap:anywhere;white-space:normal;text-align:start}
+html .cnd-structured-group>div>a+a{padding-inline-start:.85rem;border:0}
+html .cnd-structured-group>div>a+a::before{content:none}
+html .cnd-structured-group>div>a:is(:hover,:focus-visible,[aria-current=page]){background:var(--field-wash,var(--cnd-wash,#f7ecd9));color:var(--field-ink,var(--cnd-ink,#24142e));text-decoration:underline;text-underline-offset:.18em}
 .cnd-structured-nav a:focus-visible,.cnd-structured-group summary:focus-visible,.cnd-footer-nav a:focus-visible,#paw-lab-link:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.cnd-footer-directory{display:block;flex:0 0 100%;width:100%;box-sizing:border-box;padding:.65rem 0}
-.cnd-footer-nav{justify-content:center;font-size:.9rem}.cnd-footer-nav .cnd-structured-group[open]>div{top:auto;bottom:100%}
+.cnd-footer-directory,.cnd-subdomain-footer-directory{display:block;flex:0 0 100%;width:100%;max-width:var(--cnd-width,76rem);min-width:0;box-sizing:border-box;margin-inline:auto;padding:.35rem 1rem}
+.cnd-footer-nav>a{display:inline-flex;align-items:center;min-height:44px;color:var(--field-link,var(--cnd-blue-dark,#3154be));text-decoration:none}
+.cnd-footer-nav>a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
+html .cnd-footer-nav .cnd-structured-group[data-cnd-group=notes]{display:block}
+html .cnd-footer-nav .cnd-structured-group[open]>div{top:auto;bottom:100%;inset-inline:auto 0}
+html .cnd-footer-nav .cnd-structured-group[data-cnd-group=meet][open]>div{inset-inline:0 auto}
 .cnd-special-nav{padding:.5rem 1rem;position:relative;z-index:11;max-width:100%;box-sizing:border-box}
-.cnd-special-nav .paw-menu,.cnd-footer-nav .paw-menu{display:none}
-.cnd-generated-footer{padding:.75rem 1rem;border-block-start:1px solid currentColor}
-#paw-stage .tools #paw-lab-link{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:44px;min-width:44px;padding:0 .5rem;text-decoration:underline;font:600 .82rem/1.2 system-ui;max-width:7rem;overflow-wrap:anywhere;text-align:center}
-@media(max-width:540px){.cnd-structured-group[open]>div{position:static;max-width:100%;width:min(85vw,19rem);min-width:0;box-shadow:none}.cnd-structured-nav,.cnd-footer-nav{align-items:flex-start}#paw-stage .tools #paw-lab-link{max-width:4rem;font-size:.7rem;padding:.1rem}.cnd-footer-nav .cnd-structured-group[open]>div{position:static}}
-@media(prefers-color-scheme:dark){.cnd-structured-group[open]>div{background:var(--field-surface,var(--cnd-page,#17233c));color:var(--field-ink,var(--cnd-ink,#fff9ed))}}
-
-#paw-stage .tools #paw-lab-link{pointer-events:auto;touch-action:manipulation}
+.cnd-generated-footer{padding:.75rem 1rem;border-block-start:1px solid var(--field-rule,var(--cnd-line))}
+.cnd-lab-fallback[hidden]{display:none!important}
+@media(max-width:1090px){
+ html body .cnd-header:has(.cnd-structured-group[open]){position:relative}
+ html .cnd-structured-group[open]>div,html .cnd-footer-nav .cnd-structured-group[open]>div{position:static!important;inset-inline:auto!important;top:auto!important;bottom:auto!important;width:min(19rem,calc(100vw - 2rem))!important;max-width:100%!important;box-shadow:none}
+ .cnd-structured-nav,.cnd-footer-nav{align-items:flex-start}
+}
+@media(max-width:780px){html .cnd-header .cnd-structured-nav{font-size:.85rem}}
+/* Keep the previously verified companion dock geometry and keyboard link. */
+#paw-stage .tools #paw-lab-link{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:44px;min-width:44px;padding:0 .5rem;text-decoration:underline;font:600 .82rem/1.2 system-ui;max-width:7rem;overflow-wrap:anywhere;text-align:center;pointer-events:auto;touch-action:manipulation}
+@media(max-width:540px){#paw-stage .tools #paw-lab-link{max-width:4rem;font-size:.7rem;padding:.1rem}}
+#paw-stage .gear .tools{width:max-content;max-width:calc(100vw - 65px);flex-wrap:wrap;box-sizing:border-box}
+#paw-stage .gear .tools>button{flex:0 0 44px;min-width:44px;min-height:44px;box-sizing:border-box}
+#paw-stage .gear .tools>#paw-lab-link{flex:0 0 auto;box-sizing:border-box}
+@media(forced-colors:active){html .cnd-structured-group[open]>div{border-color:CanvasText}html .cnd-structured-group>div>a:focus-visible{outline:2px solid Highlight}}
 
 /* Match the project card elevation to the existing rounded artwork. */
 html #creations a { border-radius: 1rem; overflow: hidden; }
@@ -30,9 +55,6 @@ html #creations>div:not(:has(>a:hover)):has(>a:focus-visible)>a:not(:focus-visib
 
 html #creations a:is(:hover,:focus-visible){background-color:var(--field-paper,var(--page));}
 
-/* Subdomain header/footer integration; original chrome remains unchanged. */
-.cnd-subdomain-footer-directory{display:block;width:100%;max-width:72rem;margin:0 auto;padding:.6rem 1rem;min-width:0}.cnd-footer-nav .cnd-structured-group[data-cnd-group=notes]{display:block}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div{width:auto}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a:before{content:none}.cnd-structured-nav .cnd-structured-group[data-cnd-group=notes]>div>a+a{padding-inline-start:.6rem}.cnd-lab-fallback[hidden]{display:none!important}.cnd-structured-nav .cnd-link{white-space:normal}.cnd-structured-group summary{white-space:normal}.cnd-structured-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-footer-nav .cnd-structured-group>div{box-sizing:border-box}.cnd-structured-group[data-cnd-group=notes]>div{max-height:50vh}.cnd-structured-group[data-cnd-group=notes]>div>a{border:none;padding:.6rem}
-/* Keep the original companion controls at accessible 44px targets even with Language Lab. */
-#paw-stage .gear .tools{width:max-content;max-width:calc(100vw - 65px);flex-wrap:wrap;box-sizing:border-box}
-#paw-stage .gear .tools>button{flex:0 0 44px;min-width:44px;min-height:44px;box-sizing:border-box}
-#paw-stage .gear .tools>#paw-lab-link{flex:0 0 auto;box-sizing:border-box}
+
+/* Keep every visible primary navigation target at least 44 by 44 CSS pixels. */
+html body .cnd-structured-nav>a.cnd-link,html body .cnd-footer-nav>a,html body .cnd-structured-nav>details>summary,html body .cnd-footer-nav>details>summary{min-width:44px;min-height:44px;box-sizing:border-box}
