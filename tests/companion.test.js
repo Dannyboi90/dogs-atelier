@@ -39,3 +39,19 @@ test("shared companion bytes match the canonical SHA manifest", async () => {
     assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, relative);
   }
 });
+
+test("brand assets are the approved Dog head artwork", async () => {
+  const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+  const expected = {
+    "field/light.svg": "8bdc579d210ed9020f0dadf9f57fe33c1b1549000f75afbf78d06e6d2c6dfb97",
+    "field/dark.svg": "286a1b3f2683b41a1cfb36b4408e7da9bfad7aa9167d7307a2216f192ce4110c",
+    "favicon.svg": "4e82c6212797084ba0e40db66399e0bb35b1596dd8a23fec8bba03f2c537e7a1",
+  };
+  for (const [file, hash] of Object.entries(expected)) {
+    assert.equal(createHash("sha256").update(await read(file)).digest("hex"), hash, file);
+  }
+  const missing = await read("404.html");
+  assert.match(missing, /<link rel="icon"[^>]*href="\/favicon\.svg">/);
+  assert.match(missing, /\.cnd-header \.cnd-wordmark\{[^}]*url\("\/field\/light\.svg"\)/);
+  assert.match(missing, /prefers-color-scheme:dark[^}]*url\("\/field\/dark\.svg"\)/);
+});
