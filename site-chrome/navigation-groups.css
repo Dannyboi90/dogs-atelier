@@ -58,3 +58,10 @@ html #creations a:is(:hover,:focus-visible){background-color:var(--field-paper,v
 
 /* Keep every visible primary navigation target at least 44 by 44 CSS pixels. */
 html body .cnd-structured-nav>a.cnd-link,html body .cnd-footer-nav>a,html body .cnd-structured-nav>details>summary,html body .cnd-footer-nav>details>summary{min-width:44px;min-height:44px;box-sizing:border-box}
+
+/* Keep the full-width directory on its own row in Atelier’s flex footer. */
+footer:has(> .cnd-subdomain-footer-directory){flex-wrap:wrap}
+/* Primary footer links inherit the established readable footer foreground;
+   nested menus retain their own field paper/ink colors. */
+html body footer:has(> .cnd-subdomain-footer-directory) .cnd-footer-nav>a,html body footer:has(> .cnd-subdomain-footer-directory) .cnd-footer-nav>details.cnd-structured-group{color:inherit}
+html body footer:has(> .cnd-subdomain-footer-directory) .cnd-footer-nav>details.cnd-structured-group>summary::after{color:currentColor}
