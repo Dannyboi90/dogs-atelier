@@ -921,9 +921,10 @@ try {
 
   await check("the page keeps the reader's place when the companions arrive", async () => {
     // The companions' script is held back, so the visitor is already reading or tabbing when it starts.
-    for (const path of ["/", "/dress-your-pet/", "/ur/dress-your-pet/"]) {
+    // A phone as well as a desktop: below 711 pixels the portrait's box is laid out differently.
+    for (const [path, width, height] of ["/", "/dress-your-pet/", "/ur/dress-your-pet/"].flatMap((route) => [[route, 1280, 870], [route, 390, 700]])) {
       for (const task of ["reading", "tabbing"]) {
-        const context = await newContext(browser, { viewport: { width: 1280, height: 870 } });
+        const context = await newContext(browser, { viewport: { width, height } });
         const page = await context.newPage();
         let arrive;
         const held = new Promise((resolve) => { arrive = resolve; });
@@ -952,11 +953,14 @@ try {
         const after = await page.evaluate(() => {
           const box = window.watched.getBoundingClientRect();
           const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-          return { top: box.top, visible: hit === window.watched || window.watched.contains(hit) };
+          // The page scrolls inside the companions' frame. If the window behind it is scrolled too, half the screen is blank.
+          return { top: box.top, visible: hit === window.watched || window.watched.contains(hit), windowScroll: scrollY, sticksOut: document.documentElement.scrollHeight - innerHeight };
         });
+        assert.equal(after.windowScroll, 0, `${path} at ${width}: the window behind the page is still scrolled`);
+        assert.ok(after.sticksOut <= 1, `${path} at ${width}: something sticks out ${after.sticksOut} pixels below the page`);
         // The header above can change height by a line. Losing the place would move the text by 300.
-        if (task === "reading") assert.ok(Math.abs(after.top - before) <= 60, `${path}: the text moved from ${before} to ${after.top}`);
-        else assert.equal(after.visible, true, `${path}: the focused control is covered`);
+        if (task === "reading") assert.ok(Math.abs(after.top - before) <= 60, `${path} at ${width}: the text moved from ${before} to ${after.top}`);
+        else assert.equal(after.visible, true, `${path} at ${width}: the focused control is covered`);
         await context.close();
       }
     }
@@ -1025,6 +1029,12 @@ try {
       await page.locator("#eraseCut").click();
       await page.waitForFunction(() => document.activeElement?.id === "art");
       assert.equal(await page.locator("#cutout-help").isVisible(), true, route);
+      // The ring marks the spot being erased, so it has to sit on the portrait: it starts in the middle.
+      const ringOffset = await page.evaluate(() => {
+        const ring = document.querySelector(".cutout-cursor").getBoundingClientRect(), portrait = document.querySelector("#art").getBoundingClientRect();
+        return Math.hypot(ring.left + ring.width / 2 - portrait.left - portrait.width / 2, ring.top + ring.height / 2 - portrait.top - portrait.height / 2);
+      });
+      assert.ok(ringOffset <= 4, `${route}: the ring is ${Math.round(ringOffset)} pixels away from the spot it marks`);
       await page.keyboard.press("ArrowDown");
       const xLabel = await page.locator("#x").locator("xpath=ancestor::label/span").first().textContent();
       const yLabel = await page.locator("#y").locator("xpath=ancestor::label/span").first().textContent();

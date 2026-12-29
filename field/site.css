@@ -126,6 +126,9 @@ html #paw-stage .actor{will-change:transform}
  }
  html:has(#paw-stage.is-hidden){--paw-space:calc(54px + env(safe-area-inset-bottom,0px))}
  html body:has(#paw-stage){
+  /* The page scrolls inside this box, so everything in it is anchored to it. Without that, a visually hidden
+     status line can stick out below, leave the window behind it scrollable, and blank half the screen. */
+  position:relative;
   height:calc(100vh - var(--paw-space));height:calc(100dvh - var(--paw-space));
   min-height:0!important;max-height:none;overflow:auto;margin-block:0;box-sizing:border-box;
   scroll-padding-block:1rem;overscroll-behavior-y:auto

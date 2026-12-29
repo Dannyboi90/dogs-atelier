@@ -34,3 +34,5 @@ details.sound:not([open]) > :not(summary){display:none}
 .atelier-music .muted{margin:.45rem 0 0;overflow-wrap:anywhere}
 #message{min-block-size:1.6em}
 @media(max-width:700px){#message{min-block-size:3.2em}}
+/* On phones the portrait's box isn't sticky, so it has to anchor the ring that marks the erasing spot itself. */
+@media(max-width:710px){.stage.panel{position:relative;top:auto}}
