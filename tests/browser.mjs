@@ -870,7 +870,7 @@ try {
       page.on("request", (request) => { if (request.url().includes("/majlis/atelier-catalog/") && request.resourceType() === "image") order.push("wardrobe"); });
       page.on("requestfinished", (request) => { if (request.url().includes("/locale/readings-v1.js")) order.push("words"); });
       await page.route("**/locale/readings-v1.js*", async (route) => { await new Promise((resolve) => setTimeout(resolve, 900)); await route.continue(); });
-      await page.goto(`${baseUrl}/?reading=${reading}`, { waitUntil: "commit" });
+      await page.goto(`${baseUrl}/?reading=${reading}`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction(() => Boolean(assets.catalog));
       assert.equal(order[0], "words", `${reading}: ${order.slice(0, 3)}`);
       await page.close();
@@ -878,7 +878,7 @@ try {
     // If the words never come, the wardrobe still does.
     const page = await context.newPage();
     await page.route("**/locale/readings-v1.js*", (route) => route.abort());
-    await page.goto(`${baseUrl}/?reading=ja`, { waitUntil: "commit" });
+    await page.goto(`${baseUrl}/?reading=ja`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(assets.catalog));
     await context.close();
   });
