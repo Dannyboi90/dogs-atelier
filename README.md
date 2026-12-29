@@ -93,6 +93,10 @@ This table maps the repository files and directories to their responsibilities.
 
 The published route matrix is `/`, `/dress-your-pet/` and `/lyrics/` in English, Arabic, Czech, Spanish, French, Hindi, Italian, Brazilian Portuguese, Russian and Urdu. Keep those URLs stable. English metadata uses `en-US`; Arabic and Urdu retain RTL direction.
 
+### Scrolling with the companions
+
+When Daniel and Dog arrive, the page becomes its own scroll area above their strip. The shared rule in `field/site.css` anchors everything on the page to that area. Without it, a visually hidden status line can stick out below, the window behind the page stays scrolled, and half the screen goes blank. `field/site.css` is the same file on all three sites, so change it on all three.
+
 ### Loading order
 
 The wardrobe is several megabytes, so the page loads it in stages:
