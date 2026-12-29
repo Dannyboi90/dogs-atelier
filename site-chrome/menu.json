@@ -1,0 +1,5005 @@
+{
+ "about": "The one menu of catnamed.dog, Dog's Room and the Atelier. Pages and scripts must match it; see docs.",
+ "languages": {
+  "en": {
+   "header": [
+    {
+     "label": "Home",
+     "href": "https://catnamed.dog/"
+    },
+    {
+     "label": "About",
+     "href": "https://catnamed.dog/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Meet Dog",
+     "links": [
+      {
+       "label": "Meet Dog",
+       "href": "https://catnamed.dog/dog/"
+      },
+      {
+       "label": "Family Tree",
+       "href": "https://catnamed.dog/dog/#family"
+      },
+      {
+       "label": "The Anatomy of One Dog",
+       "href": "https://catnamed.dog/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "The Measure of Dog",
+     "href": "https://catnamed.dog/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Inside Dog’s Head",
+     "links": [
+      {
+       "label": "Meet the boss",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/"
+      },
+      {
+       "label": "Everything is numbers",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/"
+      },
+      {
+       "label": "Before the bowl",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/"
+      },
+      {
+       "label": "Inside Dog’s Head",
+       "href": "https://catnamed.dog/inside-dogs-head/"
+      },
+      {
+       "label": "The math of mischief",
+       "href": "https://catnamed.dog/inside-dogs-head/math/"
+      },
+      {
+       "label": "A map of everything",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/"
+      },
+      {
+       "label": "Good cat, bad cat",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/"
+      },
+      {
+       "label": "Dog has a to-do list",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/"
+      },
+      {
+       "label": "Noise, then a cat",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Play",
+     "links": [
+      {
+       "label": "Paint with Dog",
+       "href": "https://catnamed.dog/paint-with-dog/"
+      },
+      {
+       "label": "Build with Dog",
+       "href": "https://catnamed.dog/build-with-dog/"
+      },
+      {
+       "label": "Dog’s Room",
+       "href": "https://room.catnamed.dog/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/"
+      },
+      {
+       "label": "Do Your Hair with Dog.",
+       "href": "https://catnamed.dog/salon/"
+      },
+      {
+       "label": "Dog’s Card Room",
+       "href": "https://dannyboi90.github.io/dogs-card-room/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Learning rooms",
+     "links": [
+      {
+       "label": "The Curious Cat",
+       "href": "https://catnamed.dog/philosophers/"
+      },
+      {
+       "label": "Negotiate Like a Cat",
+       "href": "https://catnamed.dog/negotiation/"
+      },
+      {
+       "label": "The Art of Holding a Room",
+       "href": "https://catnamed.dog/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Home",
+     "href": "https://catnamed.dog/"
+    },
+    {
+     "label": "About",
+     "href": "https://catnamed.dog/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Meet Dog",
+     "links": [
+      {
+       "label": "Meet Dog",
+       "href": "https://catnamed.dog/dog/"
+      },
+      {
+       "label": "Family Tree",
+       "href": "https://catnamed.dog/dog/#family"
+      },
+      {
+       "label": "The Anatomy of One Dog",
+       "href": "https://catnamed.dog/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "The Measure of Dog",
+     "href": "https://catnamed.dog/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Inside Dog’s Head",
+     "links": [
+      {
+       "label": "Meet the boss",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/"
+      },
+      {
+       "label": "Everything is numbers",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/"
+      },
+      {
+       "label": "Before the bowl",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/"
+      },
+      {
+       "label": "Inside Dog’s Head",
+       "href": "https://catnamed.dog/inside-dogs-head/"
+      },
+      {
+       "label": "The math of mischief",
+       "href": "https://catnamed.dog/inside-dogs-head/math/"
+      },
+      {
+       "label": "A map of everything",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/"
+      },
+      {
+       "label": "Good cat, bad cat",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/"
+      },
+      {
+       "label": "Dog has a to-do list",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/"
+      },
+      {
+       "label": "Noise, then a cat",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Play",
+     "links": [
+      {
+       "label": "Paint with Dog",
+       "href": "https://catnamed.dog/paint-with-dog/"
+      },
+      {
+       "label": "Build with Dog",
+       "href": "https://catnamed.dog/build-with-dog/"
+      },
+      {
+       "label": "Dog’s Room",
+       "href": "https://room.catnamed.dog/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/"
+      },
+      {
+       "label": "Do Your Hair with Dog.",
+       "href": "https://catnamed.dog/salon/"
+      },
+      {
+       "label": "Dog’s Card Room",
+       "href": "https://dannyboi90.github.io/dogs-card-room/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Learning rooms",
+     "links": [
+      {
+       "label": "The Curious Cat",
+       "href": "https://catnamed.dog/philosophers/"
+      },
+      {
+       "label": "Negotiate Like a Cat",
+       "href": "https://catnamed.dog/negotiation/"
+      },
+      {
+       "label": "The Art of Holding a Room",
+       "href": "https://catnamed.dog/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Language Lab",
+     "href": "https://catnamed.dog/language-lab/?lang=en&sample=en"
+    }
+   ]
+  },
+  "ar": {
+   "header": [
+    {
+     "label": "الرئيسية",
+     "href": "https://catnamed.dog/ar/"
+    },
+    {
+     "label": "عن هالركن",
+     "href": "https://catnamed.dog/ar/#about"
+    },
+    {
+     "group": "meet",
+     "label": "تعرّفوا على دوغ",
+     "links": [
+      {
+       "label": "تعرّفوا على دوغ",
+       "href": "https://catnamed.dog/ar/dog/"
+      },
+      {
+       "label": "شجرة العايلة",
+       "href": "https://catnamed.dog/ar/dog/#family"
+      },
+      {
+       "label": "ملامح دوغ، صفة صفة",
+       "href": "https://catnamed.dog/ar/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "مقياس دوغ",
+     "href": "https://catnamed.dog/ar/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "وش يدور براس دوغ؟",
+     "links": [
+      {
+       "label": "تعرّفوا على المديرة",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ar/"
+      },
+      {
+       "label": "كل شي أرقام",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ar/"
+      },
+      {
+       "label": "قبل الصحن",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ar/"
+      },
+      {
+       "label": "وش يدور براس دوغ؟",
+       "href": "https://catnamed.dog/inside-dogs-head/ar/"
+      },
+      {
+       "label": "حسبة الشقاوة",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ar/"
+      },
+      {
+       "label": "خريطة لكل شي",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ar/"
+      },
+      {
+       "label": "قطوة شاطرة، قطوة شقية",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ar/"
+      },
+      {
+       "label": "عند دوغ قائمة مهام",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ar/"
+      },
+      {
+       "label": "تشويش، وبعدين قطوة",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ar/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "العب",
+     "links": [
+      {
+       "label": "لوّن مع دوغ",
+       "href": "https://catnamed.dog/ar/paint-with-dog/"
+      },
+      {
+       "label": "ابنِ مع دوغ",
+       "href": "https://catnamed.dog/ar/build-with-dog/"
+      },
+      {
+       "label": "غرفة دوغ",
+       "href": "https://room.catnamed.dog/ar/"
+      },
+      {
+       "label": "أتيليه دوغ",
+       "href": "https://studio.catnamed.dog/ar/"
+      },
+      {
+       "label": "صفّف شعرك مع دوغ.",
+       "href": "https://catnamed.dog/ar/salon/"
+      },
+      {
+       "label": "مجلس دوغ للورق",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ar/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "غرف التعلّم",
+     "links": [
+      {
+       "label": "القطّة الفضولية",
+       "href": "https://catnamed.dog/ar/philosophers/"
+      },
+      {
+       "label": "فاوض مثل القطط",
+       "href": "https://catnamed.dog/ar/negotiation/"
+      },
+      {
+       "label": "فن شدّ انتباه الجمهور",
+       "href": "https://catnamed.dog/ar/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "الرئيسية",
+     "href": "https://catnamed.dog/ar/"
+    },
+    {
+     "label": "عن هالركن",
+     "href": "https://catnamed.dog/ar/#about"
+    },
+    {
+     "group": "meet",
+     "label": "تعرّفوا على دوغ",
+     "links": [
+      {
+       "label": "تعرّفوا على دوغ",
+       "href": "https://catnamed.dog/ar/dog/"
+      },
+      {
+       "label": "شجرة العايلة",
+       "href": "https://catnamed.dog/ar/dog/#family"
+      },
+      {
+       "label": "ملامح دوغ، صفة صفة",
+       "href": "https://catnamed.dog/ar/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "مقياس دوغ",
+     "href": "https://catnamed.dog/ar/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "وش يدور براس دوغ؟",
+     "links": [
+      {
+       "label": "تعرّفوا على المديرة",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ar/"
+      },
+      {
+       "label": "كل شي أرقام",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ar/"
+      },
+      {
+       "label": "قبل الصحن",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ar/"
+      },
+      {
+       "label": "وش يدور براس دوغ؟",
+       "href": "https://catnamed.dog/inside-dogs-head/ar/"
+      },
+      {
+       "label": "حسبة الشقاوة",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ar/"
+      },
+      {
+       "label": "خريطة لكل شي",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ar/"
+      },
+      {
+       "label": "قطوة شاطرة، قطوة شقية",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ar/"
+      },
+      {
+       "label": "عند دوغ قائمة مهام",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ar/"
+      },
+      {
+       "label": "تشويش، وبعدين قطوة",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ar/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "العب",
+     "links": [
+      {
+       "label": "لوّن مع دوغ",
+       "href": "https://catnamed.dog/ar/paint-with-dog/"
+      },
+      {
+       "label": "ابنِ مع دوغ",
+       "href": "https://catnamed.dog/ar/build-with-dog/"
+      },
+      {
+       "label": "غرفة دوغ",
+       "href": "https://room.catnamed.dog/ar/"
+      },
+      {
+       "label": "أتيليه دوغ",
+       "href": "https://studio.catnamed.dog/ar/"
+      },
+      {
+       "label": "صفّف شعرك مع دوغ.",
+       "href": "https://catnamed.dog/ar/salon/"
+      },
+      {
+       "label": "مجلس دوغ للورق",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ar/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "غرف التعلّم",
+     "links": [
+      {
+       "label": "القطّة الفضولية",
+       "href": "https://catnamed.dog/ar/philosophers/"
+      },
+      {
+       "label": "فاوض مثل القطط",
+       "href": "https://catnamed.dog/ar/negotiation/"
+      },
+      {
+       "label": "فن شدّ انتباه الجمهور",
+       "href": "https://catnamed.dog/ar/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "مختبر اللغة",
+     "href": "https://catnamed.dog/language-lab/?lang=ar&sample=ar"
+    }
+   ]
+  },
+  "es": {
+   "header": [
+    {
+     "label": "Inicio",
+     "href": "https://catnamed.dog/es/"
+    },
+    {
+     "label": "Acerca de",
+     "href": "https://catnamed.dog/es/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conoce a Dog",
+     "links": [
+      {
+       "label": "Conoce a Dog",
+       "href": "https://catnamed.dog/es/dog/"
+      },
+      {
+       "label": "Árbol genealógico",
+       "href": "https://catnamed.dog/es/dog/#family"
+      },
+      {
+       "label": "Anatomía de una Dog",
+       "href": "https://catnamed.dog/es/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La medida de Dog",
+     "href": "https://catnamed.dog/es/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dentro de la cabeza de Dog",
+     "links": [
+      {
+       "label": "Conoce a la jefa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/es/"
+      },
+      {
+       "label": "Todo son números",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/es/"
+      },
+      {
+       "label": "Antes del cuenco",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/es/"
+      },
+      {
+       "label": "Dentro de la cabeza de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/es/"
+      },
+      {
+       "label": "La matemática de las travesuras",
+       "href": "https://catnamed.dog/inside-dogs-head/math/es/"
+      },
+      {
+       "label": "Un mapa de todo",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/es/"
+      },
+      {
+       "label": "Gata buena, gata mala",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/es/"
+      },
+      {
+       "label": "Dog tiene una lista de tareas",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/es/"
+      },
+      {
+       "label": "Ruido, y luego una gata",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/es/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Jugar",
+     "links": [
+      {
+       "label": "Pinta con Dog",
+       "href": "https://catnamed.dog/es/paint-with-dog/"
+      },
+      {
+       "label": "Construye con Dog",
+       "href": "https://catnamed.dog/es/build-with-dog/"
+      },
+      {
+       "label": "La habitación de Dog",
+       "href": "https://room.catnamed.dog/es/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/es/"
+      },
+      {
+       "label": "Péinate con Dog.",
+       "href": "https://catnamed.dog/es/salon/"
+      },
+      {
+       "label": "La sala de cartas de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/es/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salas de aprendizaje",
+     "links": [
+      {
+       "label": "La gata curiosa",
+       "href": "https://catnamed.dog/es/philosophers/"
+      },
+      {
+       "label": "Negocia como un gato",
+       "href": "https://catnamed.dog/es/negotiation/"
+      },
+      {
+       "label": "El arte de cautivar al público",
+       "href": "https://catnamed.dog/es/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Inicio",
+     "href": "https://catnamed.dog/es/"
+    },
+    {
+     "label": "Acerca de",
+     "href": "https://catnamed.dog/es/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conoce a Dog",
+     "links": [
+      {
+       "label": "Conoce a Dog",
+       "href": "https://catnamed.dog/es/dog/"
+      },
+      {
+       "label": "Árbol genealógico",
+       "href": "https://catnamed.dog/es/dog/#family"
+      },
+      {
+       "label": "Anatomía de una Dog",
+       "href": "https://catnamed.dog/es/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La medida de Dog",
+     "href": "https://catnamed.dog/es/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dentro de la cabeza de Dog",
+     "links": [
+      {
+       "label": "Conoce a la jefa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/es/"
+      },
+      {
+       "label": "Todo son números",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/es/"
+      },
+      {
+       "label": "Antes del cuenco",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/es/"
+      },
+      {
+       "label": "Dentro de la cabeza de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/es/"
+      },
+      {
+       "label": "La matemática de las travesuras",
+       "href": "https://catnamed.dog/inside-dogs-head/math/es/"
+      },
+      {
+       "label": "Un mapa de todo",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/es/"
+      },
+      {
+       "label": "Gata buena, gata mala",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/es/"
+      },
+      {
+       "label": "Dog tiene una lista de tareas",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/es/"
+      },
+      {
+       "label": "Ruido, y luego una gata",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/es/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Jugar",
+     "links": [
+      {
+       "label": "Pinta con Dog",
+       "href": "https://catnamed.dog/es/paint-with-dog/"
+      },
+      {
+       "label": "Construye con Dog",
+       "href": "https://catnamed.dog/es/build-with-dog/"
+      },
+      {
+       "label": "La habitación de Dog",
+       "href": "https://room.catnamed.dog/es/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/es/"
+      },
+      {
+       "label": "Péinate con Dog.",
+       "href": "https://catnamed.dog/es/salon/"
+      },
+      {
+       "label": "La sala de cartas de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/es/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salas de aprendizaje",
+     "links": [
+      {
+       "label": "La gata curiosa",
+       "href": "https://catnamed.dog/es/philosophers/"
+      },
+      {
+       "label": "Negocia como un gato",
+       "href": "https://catnamed.dog/es/negotiation/"
+      },
+      {
+       "label": "El arte de cautivar al público",
+       "href": "https://catnamed.dog/es/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Laboratorio de idiomas",
+     "href": "https://catnamed.dog/language-lab/?lang=es&sample=es"
+    }
+   ]
+  },
+  "fr": {
+   "header": [
+    {
+     "label": "Accueil",
+     "href": "https://catnamed.dog/fr/"
+    },
+    {
+     "label": "À propos",
+     "href": "https://catnamed.dog/fr/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Voici Dog",
+     "links": [
+      {
+       "label": "Voici Dog",
+       "href": "https://catnamed.dog/fr/dog/"
+      },
+      {
+       "label": "Arbre généalogique",
+       "href": "https://catnamed.dog/fr/dog/#family"
+      },
+      {
+       "label": "Anatomie d’une Dog",
+       "href": "https://catnamed.dog/fr/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La mesure de Dog",
+     "href": "https://catnamed.dog/fr/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dans la tête de Dog",
+     "links": [
+      {
+       "label": "Voici la patronne",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/fr/"
+      },
+      {
+       "label": "Tout est nombre",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/fr/"
+      },
+      {
+       "label": "Avant la gamelle",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/fr/"
+      },
+      {
+       "label": "Dans la tête de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/fr/"
+      },
+      {
+       "label": "Les maths de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/fr/"
+      },
+      {
+       "label": "Une carte de tout",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/fr/"
+      },
+      {
+       "label": "Gentil chat, méchant chat",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/fr/"
+      },
+      {
+       "label": "Dog a une liste de tâches",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/fr/"
+      },
+      {
+       "label": "Du bruit, puis un chat",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/fr/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Jouer",
+     "links": [
+      {
+       "label": "Peins avec Dog",
+       "href": "https://catnamed.dog/fr/paint-with-dog/"
+      },
+      {
+       "label": "Construis avec Dog",
+       "href": "https://catnamed.dog/fr/build-with-dog/"
+      },
+      {
+       "label": "La chambre de Dog",
+       "href": "https://room.catnamed.dog/fr/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/fr/"
+      },
+      {
+       "label": "Coiffez-vous avec Dog.",
+       "href": "https://catnamed.dog/fr/salon/"
+      },
+      {
+       "label": "Le salon de cartes de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/fr/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salles d’apprentissage",
+     "links": [
+      {
+       "label": "La Chatte curieuse",
+       "href": "https://catnamed.dog/fr/philosophers/"
+      },
+      {
+       "label": "Négocier comme un chat",
+       "href": "https://catnamed.dog/fr/negotiation/"
+      },
+      {
+       "label": "L’art de captiver un auditoire",
+       "href": "https://catnamed.dog/fr/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Accueil",
+     "href": "https://catnamed.dog/fr/"
+    },
+    {
+     "label": "À propos",
+     "href": "https://catnamed.dog/fr/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Voici Dog",
+     "links": [
+      {
+       "label": "Voici Dog",
+       "href": "https://catnamed.dog/fr/dog/"
+      },
+      {
+       "label": "Arbre généalogique",
+       "href": "https://catnamed.dog/fr/dog/#family"
+      },
+      {
+       "label": "Anatomie d’une Dog",
+       "href": "https://catnamed.dog/fr/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La mesure de Dog",
+     "href": "https://catnamed.dog/fr/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dans la tête de Dog",
+     "links": [
+      {
+       "label": "Voici la patronne",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/fr/"
+      },
+      {
+       "label": "Tout est nombre",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/fr/"
+      },
+      {
+       "label": "Avant la gamelle",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/fr/"
+      },
+      {
+       "label": "Dans la tête de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/fr/"
+      },
+      {
+       "label": "Les maths de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/fr/"
+      },
+      {
+       "label": "Une carte de tout",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/fr/"
+      },
+      {
+       "label": "Gentil chat, méchant chat",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/fr/"
+      },
+      {
+       "label": "Dog a une liste de tâches",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/fr/"
+      },
+      {
+       "label": "Du bruit, puis un chat",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/fr/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Jouer",
+     "links": [
+      {
+       "label": "Peins avec Dog",
+       "href": "https://catnamed.dog/fr/paint-with-dog/"
+      },
+      {
+       "label": "Construis avec Dog",
+       "href": "https://catnamed.dog/fr/build-with-dog/"
+      },
+      {
+       "label": "La chambre de Dog",
+       "href": "https://room.catnamed.dog/fr/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/fr/"
+      },
+      {
+       "label": "Coiffez-vous avec Dog.",
+       "href": "https://catnamed.dog/fr/salon/"
+      },
+      {
+       "label": "Le salon de cartes de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/fr/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salles d’apprentissage",
+     "links": [
+      {
+       "label": "La Chatte curieuse",
+       "href": "https://catnamed.dog/fr/philosophers/"
+      },
+      {
+       "label": "Négocier comme un chat",
+       "href": "https://catnamed.dog/fr/negotiation/"
+      },
+      {
+       "label": "L’art de captiver un auditoire",
+       "href": "https://catnamed.dog/fr/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Laboratoire de langues",
+     "href": "https://catnamed.dog/language-lab/?lang=fr&sample=fr"
+    }
+   ]
+  },
+  "it": {
+   "header": [
+    {
+     "label": "Inizio",
+     "href": "https://catnamed.dog/it/"
+    },
+    {
+     "label": "Info",
+     "href": "https://catnamed.dog/it/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conosci Dog",
+     "links": [
+      {
+       "label": "Conosci Dog",
+       "href": "https://catnamed.dog/it/dog/"
+      },
+      {
+       "label": "Albero genealogico",
+       "href": "https://catnamed.dog/it/dog/#family"
+      },
+      {
+       "label": "Anatomia di una Dog",
+       "href": "https://catnamed.dog/it/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La misura di Dog",
+     "href": "https://catnamed.dog/it/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Nella testa di Dog",
+     "links": [
+      {
+       "label": "Ecco la capa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/it/"
+      },
+      {
+       "label": "Tutto è numero",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/it/"
+      },
+      {
+       "label": "Prima della ciotola",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/it/"
+      },
+      {
+       "label": "Nella testa di Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/it/"
+      },
+      {
+       "label": "La matematica di Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/it/"
+      },
+      {
+       "label": "Una mappa di tutto",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/it/"
+      },
+      {
+       "label": "Gatta buona, gatta cattiva",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/it/"
+      },
+      {
+       "label": "Dog ha una lista di cose da fare",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/it/"
+      },
+      {
+       "label": "Prima il rumore, poi una gatta",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/it/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Giochi",
+     "links": [
+      {
+       "label": "Dipingi con Dog",
+       "href": "https://catnamed.dog/it/paint-with-dog/"
+      },
+      {
+       "label": "Costruisci con Dog",
+       "href": "https://catnamed.dog/it/build-with-dog/"
+      },
+      {
+       "label": "La stanza di Dog",
+       "href": "https://room.catnamed.dog/it/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/it/"
+      },
+      {
+       "label": "Fatti i capelli con Dog.",
+       "href": "https://catnamed.dog/it/salon/"
+      },
+      {
+       "label": "La sala da gioco di Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/it/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Stanze di apprendimento",
+     "links": [
+      {
+       "label": "La gatta curiosa",
+       "href": "https://catnamed.dog/it/philosophers/"
+      },
+      {
+       "label": "Negozia come un gatto",
+       "href": "https://catnamed.dog/it/negotiation/"
+      },
+      {
+       "label": "L’arte di catturare l’attenzione del pubblico",
+       "href": "https://catnamed.dog/it/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Inizio",
+     "href": "https://catnamed.dog/it/"
+    },
+    {
+     "label": "Info",
+     "href": "https://catnamed.dog/it/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conosci Dog",
+     "links": [
+      {
+       "label": "Conosci Dog",
+       "href": "https://catnamed.dog/it/dog/"
+      },
+      {
+       "label": "Albero genealogico",
+       "href": "https://catnamed.dog/it/dog/#family"
+      },
+      {
+       "label": "Anatomia di una Dog",
+       "href": "https://catnamed.dog/it/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La misura di Dog",
+     "href": "https://catnamed.dog/it/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Nella testa di Dog",
+     "links": [
+      {
+       "label": "Ecco la capa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/it/"
+      },
+      {
+       "label": "Tutto è numero",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/it/"
+      },
+      {
+       "label": "Prima della ciotola",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/it/"
+      },
+      {
+       "label": "Nella testa di Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/it/"
+      },
+      {
+       "label": "La matematica di Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/it/"
+      },
+      {
+       "label": "Una mappa di tutto",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/it/"
+      },
+      {
+       "label": "Gatta buona, gatta cattiva",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/it/"
+      },
+      {
+       "label": "Dog ha una lista di cose da fare",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/it/"
+      },
+      {
+       "label": "Prima il rumore, poi una gatta",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/it/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Giochi",
+     "links": [
+      {
+       "label": "Dipingi con Dog",
+       "href": "https://catnamed.dog/it/paint-with-dog/"
+      },
+      {
+       "label": "Costruisci con Dog",
+       "href": "https://catnamed.dog/it/build-with-dog/"
+      },
+      {
+       "label": "La stanza di Dog",
+       "href": "https://room.catnamed.dog/it/"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/it/"
+      },
+      {
+       "label": "Fatti i capelli con Dog.",
+       "href": "https://catnamed.dog/it/salon/"
+      },
+      {
+       "label": "La sala da gioco di Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/it/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Stanze di apprendimento",
+     "links": [
+      {
+       "label": "La gatta curiosa",
+       "href": "https://catnamed.dog/it/philosophers/"
+      },
+      {
+       "label": "Negozia come un gatto",
+       "href": "https://catnamed.dog/it/negotiation/"
+      },
+      {
+       "label": "L’arte di catturare l’attenzione del pubblico",
+       "href": "https://catnamed.dog/it/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Laboratorio linguistico",
+     "href": "https://catnamed.dog/language-lab/?lang=it&sample=it"
+    }
+   ]
+  },
+  "pt": {
+   "header": [
+    {
+     "label": "Início",
+     "href": "https://catnamed.dog/pt/"
+    },
+    {
+     "label": "Sobre",
+     "href": "https://catnamed.dog/pt/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conheça a Dog",
+     "links": [
+      {
+       "label": "Conheça a Dog",
+       "href": "https://catnamed.dog/pt/dog/"
+      },
+      {
+       "label": "Árvore genealógica",
+       "href": "https://catnamed.dog/pt/dog/#family"
+      },
+      {
+       "label": "A anatomia de uma Dog",
+       "href": "https://catnamed.dog/pt/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "A medida de Dog",
+     "href": "https://catnamed.dog/pt/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dentro da cabeça da Dog",
+     "links": [
+      {
+       "label": "Conheça a chefe",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/pt/"
+      },
+      {
+       "label": "Tudo é número",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/pt/"
+      },
+      {
+       "label": "Antes da tigela",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/pt/"
+      },
+      {
+       "label": "Dentro da cabeça da Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/pt/"
+      },
+      {
+       "label": "A matemática da Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/pt/"
+      },
+      {
+       "label": "Um mapa de tudo",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/pt/"
+      },
+      {
+       "label": "Gata boa, gata má",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/pt/"
+      },
+      {
+       "label": "A Dog tem uma lista de tarefas",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/pt/"
+      },
+      {
+       "label": "Ruído, depois uma gata",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/pt/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Brincar",
+     "links": [
+      {
+       "label": "Pinte com Dog",
+       "href": "https://catnamed.dog/pt/paint-with-dog/"
+      },
+      {
+       "label": "Construa com Dog",
+       "href": "https://catnamed.dog/pt/build-with-dog/"
+      },
+      {
+       "label": "O quarto da Dog",
+       "href": "https://room.catnamed.dog/pt/"
+      },
+      {
+       "label": "Ateliê",
+       "href": "https://studio.catnamed.dog/pt/"
+      },
+      {
+       "label": "Arrume seu cabelo com Dog.",
+       "href": "https://catnamed.dog/pt/salon/"
+      },
+      {
+       "label": "A sala de cartas da Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/pt/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salas de aprendizagem",
+     "links": [
+      {
+       "label": "A gata curiosa",
+       "href": "https://catnamed.dog/pt/philosophers/"
+      },
+      {
+       "label": "Negocie como um gato",
+       "href": "https://catnamed.dog/pt/negotiation/"
+      },
+      {
+       "label": "A arte de prender a atenção do público",
+       "href": "https://catnamed.dog/pt/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Início",
+     "href": "https://catnamed.dog/pt/"
+    },
+    {
+     "label": "Sobre",
+     "href": "https://catnamed.dog/pt/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Conheça a Dog",
+     "links": [
+      {
+       "label": "Conheça a Dog",
+       "href": "https://catnamed.dog/pt/dog/"
+      },
+      {
+       "label": "Árvore genealógica",
+       "href": "https://catnamed.dog/pt/dog/#family"
+      },
+      {
+       "label": "A anatomia de uma Dog",
+       "href": "https://catnamed.dog/pt/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "A medida de Dog",
+     "href": "https://catnamed.dog/pt/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dentro da cabeça da Dog",
+     "links": [
+      {
+       "label": "Conheça a chefe",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/pt/"
+      },
+      {
+       "label": "Tudo é número",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/pt/"
+      },
+      {
+       "label": "Antes da tigela",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/pt/"
+      },
+      {
+       "label": "Dentro da cabeça da Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/pt/"
+      },
+      {
+       "label": "A matemática da Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/math/pt/"
+      },
+      {
+       "label": "Um mapa de tudo",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/pt/"
+      },
+      {
+       "label": "Gata boa, gata má",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/pt/"
+      },
+      {
+       "label": "A Dog tem uma lista de tarefas",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/pt/"
+      },
+      {
+       "label": "Ruído, depois uma gata",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/pt/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Brincar",
+     "links": [
+      {
+       "label": "Pinte com Dog",
+       "href": "https://catnamed.dog/pt/paint-with-dog/"
+      },
+      {
+       "label": "Construa com Dog",
+       "href": "https://catnamed.dog/pt/build-with-dog/"
+      },
+      {
+       "label": "O quarto da Dog",
+       "href": "https://room.catnamed.dog/pt/"
+      },
+      {
+       "label": "Ateliê",
+       "href": "https://studio.catnamed.dog/pt/"
+      },
+      {
+       "label": "Arrume seu cabelo com Dog.",
+       "href": "https://catnamed.dog/pt/salon/"
+      },
+      {
+       "label": "A sala de cartas da Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/pt/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Salas de aprendizagem",
+     "links": [
+      {
+       "label": "A gata curiosa",
+       "href": "https://catnamed.dog/pt/philosophers/"
+      },
+      {
+       "label": "Negocie como um gato",
+       "href": "https://catnamed.dog/pt/negotiation/"
+      },
+      {
+       "label": "A arte de prender a atenção do público",
+       "href": "https://catnamed.dog/pt/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Laboratório de idiomas",
+     "href": "https://catnamed.dog/language-lab/?lang=pt&sample=pt"
+    }
+   ]
+  },
+  "cs": {
+   "header": [
+    {
+     "label": "Domů",
+     "href": "https://catnamed.dog/cs/"
+    },
+    {
+     "label": "O nás",
+     "href": "https://catnamed.dog/cs/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Seznamte se s Dog",
+     "links": [
+      {
+       "label": "Seznamte se s Dog",
+       "href": "https://catnamed.dog/cs/dog/"
+      },
+      {
+       "label": "Rodokmen",
+       "href": "https://catnamed.dog/cs/dog/#family"
+      },
+      {
+       "label": "Anatomie jedné Dog",
+       "href": "https://catnamed.dog/cs/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Míry Dog",
+     "href": "https://catnamed.dog/cs/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "V hlavě kočky Dog",
+     "links": [
+      {
+       "label": "Seznamte se se šéfovou",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/cs/"
+      },
+      {
+       "label": "Všechno jsou čísla",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/cs/"
+      },
+      {
+       "label": "Před miskou",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/cs/"
+      },
+      {
+       "label": "V hlavě kočky Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/cs/"
+      },
+      {
+       "label": "Kočičí matematika",
+       "href": "https://catnamed.dog/inside-dogs-head/math/cs/"
+      },
+      {
+       "label": "Mapa všeho",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/cs/"
+      },
+      {
+       "label": "Hodná kočka, zlá kočka",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/cs/"
+      },
+      {
+       "label": "Dog má seznam úkolů",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/cs/"
+      },
+      {
+       "label": "Nejdřív šum, pak kočka",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/cs/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Hry",
+     "links": [
+      {
+       "label": "Maluj s Dog",
+       "href": "https://catnamed.dog/cs/paint-with-dog/"
+      },
+      {
+       "label": "Stavěj s Dog",
+       "href": "https://catnamed.dog/cs/build-with-dog/"
+      },
+      {
+       "label": "Pokoj pro Dog",
+       "href": "https://room.catnamed.dog/cs/"
+      },
+      {
+       "label": "Ateliér",
+       "href": "https://studio.catnamed.dog/cs/"
+      },
+      {
+       "label": "Uprav si vlasy s Dog.",
+       "href": "https://catnamed.dog/cs/salon/"
+      },
+      {
+       "label": "Karetní pokoj kočky Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/cs/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Místnosti pro učení",
+     "links": [
+      {
+       "label": "Zvídavá kočka",
+       "href": "https://catnamed.dog/cs/philosophers/"
+      },
+      {
+       "label": "Vyjednávej jako kočka",
+       "href": "https://catnamed.dog/cs/negotiation/"
+      },
+      {
+       "label": "Umění zaujmout publikum",
+       "href": "https://catnamed.dog/cs/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Domů",
+     "href": "https://catnamed.dog/cs/"
+    },
+    {
+     "label": "O nás",
+     "href": "https://catnamed.dog/cs/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Seznamte se s Dog",
+     "links": [
+      {
+       "label": "Seznamte se s Dog",
+       "href": "https://catnamed.dog/cs/dog/"
+      },
+      {
+       "label": "Rodokmen",
+       "href": "https://catnamed.dog/cs/dog/#family"
+      },
+      {
+       "label": "Anatomie jedné Dog",
+       "href": "https://catnamed.dog/cs/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Míry Dog",
+     "href": "https://catnamed.dog/cs/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "V hlavě kočky Dog",
+     "links": [
+      {
+       "label": "Seznamte se se šéfovou",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/cs/"
+      },
+      {
+       "label": "Všechno jsou čísla",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/cs/"
+      },
+      {
+       "label": "Před miskou",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/cs/"
+      },
+      {
+       "label": "V hlavě kočky Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/cs/"
+      },
+      {
+       "label": "Kočičí matematika",
+       "href": "https://catnamed.dog/inside-dogs-head/math/cs/"
+      },
+      {
+       "label": "Mapa všeho",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/cs/"
+      },
+      {
+       "label": "Hodná kočka, zlá kočka",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/cs/"
+      },
+      {
+       "label": "Dog má seznam úkolů",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/cs/"
+      },
+      {
+       "label": "Nejdřív šum, pak kočka",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/cs/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Hry",
+     "links": [
+      {
+       "label": "Maluj s Dog",
+       "href": "https://catnamed.dog/cs/paint-with-dog/"
+      },
+      {
+       "label": "Stavěj s Dog",
+       "href": "https://catnamed.dog/cs/build-with-dog/"
+      },
+      {
+       "label": "Pokoj pro Dog",
+       "href": "https://room.catnamed.dog/cs/"
+      },
+      {
+       "label": "Ateliér",
+       "href": "https://studio.catnamed.dog/cs/"
+      },
+      {
+       "label": "Uprav si vlasy s Dog.",
+       "href": "https://catnamed.dog/cs/salon/"
+      },
+      {
+       "label": "Karetní pokoj kočky Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/cs/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Místnosti pro učení",
+     "links": [
+      {
+       "label": "Zvídavá kočka",
+       "href": "https://catnamed.dog/cs/philosophers/"
+      },
+      {
+       "label": "Vyjednávej jako kočka",
+       "href": "https://catnamed.dog/cs/negotiation/"
+      },
+      {
+       "label": "Umění zaujmout publikum",
+       "href": "https://catnamed.dog/cs/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Jazyková laboratoř",
+     "href": "https://catnamed.dog/language-lab/?lang=cs&sample=cs"
+    }
+   ]
+  },
+  "hi": {
+   "header": [
+    {
+     "label": "मुख्य पन्ना",
+     "href": "https://catnamed.dog/hi/"
+    },
+    {
+     "label": "परिचय",
+     "href": "https://catnamed.dog/hi/#about"
+    },
+    {
+     "group": "meet",
+     "label": "डॉग से मिलिए",
+     "links": [
+      {
+       "label": "डॉग से मिलिए",
+       "href": "https://catnamed.dog/hi/dog/"
+      },
+      {
+       "label": "वंशवृक्ष",
+       "href": "https://catnamed.dog/hi/dog/#family"
+      },
+      {
+       "label": "एक डॉग की शारीरिक बनावट",
+       "href": "https://catnamed.dog/hi/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "डॉग का माप",
+     "href": "https://catnamed.dog/hi/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "डॉग के दिमाग़ में",
+     "links": [
+      {
+       "label": "बॉस से मिलिए",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/hi/"
+      },
+      {
+       "label": "सब कुछ संख्याएँ हैं",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/hi/"
+      },
+      {
+       "label": "कटोरी से पहले",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/hi/"
+      },
+      {
+       "label": "डॉग के दिमाग़ में",
+       "href": "https://catnamed.dog/inside-dogs-head/hi/"
+      },
+      {
+       "label": "डॉग का गणित",
+       "href": "https://catnamed.dog/inside-dogs-head/math/hi/"
+      },
+      {
+       "label": "हर चीज़ का नक़्शा",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/hi/"
+      },
+      {
+       "label": "अच्छी बिल्ली, बुरी बिल्ली",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/hi/"
+      },
+      {
+       "label": "डॉग की टू-डू लिस्ट",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/hi/"
+      },
+      {
+       "label": "पहले शोर, फिर बिल्ली",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/hi/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "खेल",
+     "links": [
+      {
+       "label": "डॉग के साथ रंग भरो",
+       "href": "https://catnamed.dog/hi/paint-with-dog/"
+      },
+      {
+       "label": "डॉग के साथ बनाओ",
+       "href": "https://catnamed.dog/hi/build-with-dog/"
+      },
+      {
+       "label": "डॉग का कमरा",
+       "href": "https://room.catnamed.dog/hi/"
+      },
+      {
+       "label": "फ़ैशन स्टूडियो",
+       "href": "https://studio.catnamed.dog/hi/"
+      },
+      {
+       "label": "बाल सँवारें डॉग के साथ।",
+       "href": "https://catnamed.dog/hi/salon/"
+      },
+      {
+       "label": "डॉग का ताशघर",
+       "href": "https://dannyboi90.github.io/dogs-card-room/hi/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "सीखने के कमरे",
+     "links": [
+      {
+       "label": "जिज्ञासु बिल्ली",
+       "href": "https://catnamed.dog/hi/philosophers/"
+      },
+      {
+       "label": "बिल्ली की तरह बातचीत और मोलभाव करें",
+       "href": "https://catnamed.dog/hi/negotiation/"
+      },
+      {
+       "label": "श्रोताओं को बाँधे रखने की कला",
+       "href": "https://catnamed.dog/hi/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "मुख्य पन्ना",
+     "href": "https://catnamed.dog/hi/"
+    },
+    {
+     "label": "परिचय",
+     "href": "https://catnamed.dog/hi/#about"
+    },
+    {
+     "group": "meet",
+     "label": "डॉग से मिलिए",
+     "links": [
+      {
+       "label": "डॉग से मिलिए",
+       "href": "https://catnamed.dog/hi/dog/"
+      },
+      {
+       "label": "वंशवृक्ष",
+       "href": "https://catnamed.dog/hi/dog/#family"
+      },
+      {
+       "label": "एक डॉग की शारीरिक बनावट",
+       "href": "https://catnamed.dog/hi/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "डॉग का माप",
+     "href": "https://catnamed.dog/hi/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "डॉग के दिमाग़ में",
+     "links": [
+      {
+       "label": "बॉस से मिलिए",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/hi/"
+      },
+      {
+       "label": "सब कुछ संख्याएँ हैं",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/hi/"
+      },
+      {
+       "label": "कटोरी से पहले",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/hi/"
+      },
+      {
+       "label": "डॉग के दिमाग़ में",
+       "href": "https://catnamed.dog/inside-dogs-head/hi/"
+      },
+      {
+       "label": "डॉग का गणित",
+       "href": "https://catnamed.dog/inside-dogs-head/math/hi/"
+      },
+      {
+       "label": "हर चीज़ का नक़्शा",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/hi/"
+      },
+      {
+       "label": "अच्छी बिल्ली, बुरी बिल्ली",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/hi/"
+      },
+      {
+       "label": "डॉग की टू-डू लिस्ट",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/hi/"
+      },
+      {
+       "label": "पहले शोर, फिर बिल्ली",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/hi/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "खेल",
+     "links": [
+      {
+       "label": "डॉग के साथ रंग भरो",
+       "href": "https://catnamed.dog/hi/paint-with-dog/"
+      },
+      {
+       "label": "डॉग के साथ बनाओ",
+       "href": "https://catnamed.dog/hi/build-with-dog/"
+      },
+      {
+       "label": "डॉग का कमरा",
+       "href": "https://room.catnamed.dog/hi/"
+      },
+      {
+       "label": "फ़ैशन स्टूडियो",
+       "href": "https://studio.catnamed.dog/hi/"
+      },
+      {
+       "label": "बाल सँवारें डॉग के साथ।",
+       "href": "https://catnamed.dog/hi/salon/"
+      },
+      {
+       "label": "डॉग का ताशघर",
+       "href": "https://dannyboi90.github.io/dogs-card-room/hi/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "सीखने के कमरे",
+     "links": [
+      {
+       "label": "जिज्ञासु बिल्ली",
+       "href": "https://catnamed.dog/hi/philosophers/"
+      },
+      {
+       "label": "बिल्ली की तरह बातचीत और मोलभाव करें",
+       "href": "https://catnamed.dog/hi/negotiation/"
+      },
+      {
+       "label": "श्रोताओं को बाँधे रखने की कला",
+       "href": "https://catnamed.dog/hi/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "भाषा प्रयोगशाला",
+     "href": "https://catnamed.dog/language-lab/?lang=hi&sample=hi"
+    }
+   ]
+  },
+  "ur": {
+   "header": [
+    {
+     "label": "ابتدائی صفحہ",
+     "href": "https://catnamed.dog/ur/"
+    },
+    {
+     "label": "تعارف",
+     "href": "https://catnamed.dog/ur/#about"
+    },
+    {
+     "group": "meet",
+     "label": "ڈاگ سے ملیں",
+     "links": [
+      {
+       "label": "ڈاگ سے ملیں",
+       "href": "https://catnamed.dog/ur/dog/"
+      },
+      {
+       "label": "شجرۂ خاندان",
+       "href": "https://catnamed.dog/ur/dog/#family"
+      },
+      {
+       "label": "ایک عدد ڈاگ کی بناوٹ",
+       "href": "https://catnamed.dog/ur/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "ڈاگ کی پیمائش",
+     "href": "https://catnamed.dog/ur/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "ڈاگ کے ذہن کے اندر",
+     "links": [
+      {
+       "label": "باس سے ملیے",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ur/"
+      },
+      {
+       "label": "سب کچھ اعداد ہیں",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ur/"
+      },
+      {
+       "label": "پیالے سے پہلے",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ur/"
+      },
+      {
+       "label": "ڈاگ کے ذہن کے اندر",
+       "href": "https://catnamed.dog/inside-dogs-head/ur/"
+      },
+      {
+       "label": "ڈاگ کا حساب",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ur/"
+      },
+      {
+       "label": "ہر چیز کا نقشہ",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ur/"
+      },
+      {
+       "label": "اچھی بلی، بُری بلی",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ur/"
+      },
+      {
+       "label": "ڈاگ کی کاموں کی فہرست",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ur/"
+      },
+      {
+       "label": "پہلے شور، پھر بلی",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ur/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "کھیل",
+     "links": [
+      {
+       "label": "ڈاگ کے ساتھ رنگ بھرو",
+       "href": "https://catnamed.dog/ur/paint-with-dog/"
+      },
+      {
+       "label": "ڈاگ کے ساتھ بناؤ",
+       "href": "https://catnamed.dog/ur/build-with-dog/"
+      },
+      {
+       "label": "ڈاگ کا کمرہ",
+       "href": "https://room.catnamed.dog/ur/"
+      },
+      {
+       "label": "فیشن اسٹوڈیو",
+       "href": "https://studio.catnamed.dog/ur/"
+      },
+      {
+       "label": "بال سنواریں ڈاگ کے ساتھ۔",
+       "href": "https://catnamed.dog/ur/salon/"
+      },
+      {
+       "label": "ڈاگ کا تاش گھر",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ur/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "سیکھنے کے کمرے",
+     "links": [
+      {
+       "label": "متجسس بلی",
+       "href": "https://catnamed.dog/ur/philosophers/"
+      },
+      {
+       "label": "بلی کی طرح مذاکرات کریں",
+       "href": "https://catnamed.dog/ur/negotiation/"
+      },
+      {
+       "label": "سامعین کو متوجہ رکھنے کا فن",
+       "href": "https://catnamed.dog/ur/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "ابتدائی صفحہ",
+     "href": "https://catnamed.dog/ur/"
+    },
+    {
+     "label": "تعارف",
+     "href": "https://catnamed.dog/ur/#about"
+    },
+    {
+     "group": "meet",
+     "label": "ڈاگ سے ملیں",
+     "links": [
+      {
+       "label": "ڈاگ سے ملیں",
+       "href": "https://catnamed.dog/ur/dog/"
+      },
+      {
+       "label": "شجرۂ خاندان",
+       "href": "https://catnamed.dog/ur/dog/#family"
+      },
+      {
+       "label": "ایک عدد ڈاگ کی بناوٹ",
+       "href": "https://catnamed.dog/ur/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "ڈاگ کی پیمائش",
+     "href": "https://catnamed.dog/ur/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "ڈاگ کے ذہن کے اندر",
+     "links": [
+      {
+       "label": "باس سے ملیے",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ur/"
+      },
+      {
+       "label": "سب کچھ اعداد ہیں",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ur/"
+      },
+      {
+       "label": "پیالے سے پہلے",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ur/"
+      },
+      {
+       "label": "ڈاگ کے ذہن کے اندر",
+       "href": "https://catnamed.dog/inside-dogs-head/ur/"
+      },
+      {
+       "label": "ڈاگ کا حساب",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ur/"
+      },
+      {
+       "label": "ہر چیز کا نقشہ",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ur/"
+      },
+      {
+       "label": "اچھی بلی، بُری بلی",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ur/"
+      },
+      {
+       "label": "ڈاگ کی کاموں کی فہرست",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ur/"
+      },
+      {
+       "label": "پہلے شور، پھر بلی",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ur/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "کھیل",
+     "links": [
+      {
+       "label": "ڈاگ کے ساتھ رنگ بھرو",
+       "href": "https://catnamed.dog/ur/paint-with-dog/"
+      },
+      {
+       "label": "ڈاگ کے ساتھ بناؤ",
+       "href": "https://catnamed.dog/ur/build-with-dog/"
+      },
+      {
+       "label": "ڈاگ کا کمرہ",
+       "href": "https://room.catnamed.dog/ur/"
+      },
+      {
+       "label": "فیشن اسٹوڈیو",
+       "href": "https://studio.catnamed.dog/ur/"
+      },
+      {
+       "label": "بال سنواریں ڈاگ کے ساتھ۔",
+       "href": "https://catnamed.dog/ur/salon/"
+      },
+      {
+       "label": "ڈاگ کا تاش گھر",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ur/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "سیکھنے کے کمرے",
+     "links": [
+      {
+       "label": "متجسس بلی",
+       "href": "https://catnamed.dog/ur/philosophers/"
+      },
+      {
+       "label": "بلی کی طرح مذاکرات کریں",
+       "href": "https://catnamed.dog/ur/negotiation/"
+      },
+      {
+       "label": "سامعین کو متوجہ رکھنے کا فن",
+       "href": "https://catnamed.dog/ur/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "زبان کی تجربہ گاہ",
+     "href": "https://catnamed.dog/language-lab/?lang=ur&sample=ur"
+    }
+   ]
+  },
+  "ru": {
+   "header": [
+    {
+     "label": "Главная",
+     "href": "https://catnamed.dog/ru/"
+    },
+    {
+     "label": "О сайте",
+     "href": "https://catnamed.dog/ru/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Знакомьтесь: Дог",
+     "links": [
+      {
+       "label": "Знакомьтесь: Дог",
+       "href": "https://catnamed.dog/ru/dog/"
+      },
+      {
+       "label": "Семейное древо",
+       "href": "https://catnamed.dog/ru/dog/#family"
+      },
+      {
+       "label": "Анатомия одной Дог",
+       "href": "https://catnamed.dog/ru/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Меры Дог",
+     "href": "https://catnamed.dog/ru/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "В голове у Дог",
+     "links": [
+      {
+       "label": "Знакомьтесь, начальство",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ru/"
+      },
+      {
+       "label": "Всё — это числа",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ru/"
+      },
+      {
+       "label": "Ещё до миски",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ru/"
+      },
+      {
+       "label": "В голове у Дог",
+       "href": "https://catnamed.dog/inside-dogs-head/ru/"
+      },
+      {
+       "label": "Математика Дог",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ru/"
+      },
+      {
+       "label": "Карта всего на свете",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ru/"
+      },
+      {
+       "label": "Хорошая кошка, плохая кошка",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ru/"
+      },
+      {
+       "label": "У Дог есть список дел",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ru/"
+      },
+      {
+       "label": "Сначала шум, потом кошка",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ru/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Игры",
+     "links": [
+      {
+       "label": "Рисуй с Дог",
+       "href": "https://catnamed.dog/ru/paint-with-dog/"
+      },
+      {
+       "label": "Строй с Дог",
+       "href": "https://catnamed.dog/ru/build-with-dog/"
+      },
+      {
+       "label": "Комната Дог",
+       "href": "https://room.catnamed.dog/ru/"
+      },
+      {
+       "label": "Ателье",
+       "href": "https://studio.catnamed.dog/ru/"
+      },
+      {
+       "label": "Сделай причёску вместе с Дог.",
+       "href": "https://catnamed.dog/ru/salon/"
+      },
+      {
+       "label": "Карточная комната Дог",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ru/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Учебные комнаты",
+     "links": [
+      {
+       "label": "Любопытная кошка",
+       "href": "https://catnamed.dog/ru/philosophers/"
+      },
+      {
+       "label": "Ведите переговоры как кошка",
+       "href": "https://catnamed.dog/ru/negotiation/"
+      },
+      {
+       "label": "Искусство удерживать внимание зала",
+       "href": "https://catnamed.dog/ru/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Главная",
+     "href": "https://catnamed.dog/ru/"
+    },
+    {
+     "label": "О сайте",
+     "href": "https://catnamed.dog/ru/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Знакомьтесь: Дог",
+     "links": [
+      {
+       "label": "Знакомьтесь: Дог",
+       "href": "https://catnamed.dog/ru/dog/"
+      },
+      {
+       "label": "Семейное древо",
+       "href": "https://catnamed.dog/ru/dog/#family"
+      },
+      {
+       "label": "Анатомия одной Дог",
+       "href": "https://catnamed.dog/ru/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Меры Дог",
+     "href": "https://catnamed.dog/ru/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "В голове у Дог",
+     "links": [
+      {
+       "label": "Знакомьтесь, начальство",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ru/"
+      },
+      {
+       "label": "Всё — это числа",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ru/"
+      },
+      {
+       "label": "Ещё до миски",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ru/"
+      },
+      {
+       "label": "В голове у Дог",
+       "href": "https://catnamed.dog/inside-dogs-head/ru/"
+      },
+      {
+       "label": "Математика Дог",
+       "href": "https://catnamed.dog/inside-dogs-head/math/ru/"
+      },
+      {
+       "label": "Карта всего на свете",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ru/"
+      },
+      {
+       "label": "Хорошая кошка, плохая кошка",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ru/"
+      },
+      {
+       "label": "У Дог есть список дел",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ru/"
+      },
+      {
+       "label": "Сначала шум, потом кошка",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ru/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Игры",
+     "links": [
+      {
+       "label": "Рисуй с Дог",
+       "href": "https://catnamed.dog/ru/paint-with-dog/"
+      },
+      {
+       "label": "Строй с Дог",
+       "href": "https://catnamed.dog/ru/build-with-dog/"
+      },
+      {
+       "label": "Комната Дог",
+       "href": "https://room.catnamed.dog/ru/"
+      },
+      {
+       "label": "Ателье",
+       "href": "https://studio.catnamed.dog/ru/"
+      },
+      {
+       "label": "Сделай причёску вместе с Дог.",
+       "href": "https://catnamed.dog/ru/salon/"
+      },
+      {
+       "label": "Карточная комната Дог",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ru/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Учебные комнаты",
+     "links": [
+      {
+       "label": "Любопытная кошка",
+       "href": "https://catnamed.dog/ru/philosophers/"
+      },
+      {
+       "label": "Ведите переговоры как кошка",
+       "href": "https://catnamed.dog/ru/negotiation/"
+      },
+      {
+       "label": "Искусство удерживать внимание зала",
+       "href": "https://catnamed.dog/ru/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Языковая лаборатория",
+     "href": "https://catnamed.dog/language-lab/?lang=ru&sample=ru"
+    }
+   ]
+  },
+  "tr": {
+   "header": [
+    {
+     "label": "Ana sayfa",
+     "href": "https://catnamed.dog/tr/"
+    },
+    {
+     "label": "Hakkımızda",
+     "href": "https://catnamed.dog/tr/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog’la tanış",
+     "links": [
+      {
+       "label": "Dog’la tanış",
+       "href": "https://catnamed.dog/dog/?reading=tr"
+      },
+      {
+       "label": "Soy ağacı",
+       "href": "https://catnamed.dog/dog/?reading=tr#family"
+      },
+      {
+       "label": "Dog’un anatomisi",
+       "href": "https://catnamed.dog/tr/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog'un Ölçüsü",
+     "href": "https://catnamed.dog/tr/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog’un aklından geçenler",
+     "links": [
+      {
+       "label": "Patronla tanış",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/tr/"
+      },
+      {
+       "label": "Her şey sayıdır",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/tr/"
+      },
+      {
+       "label": "Mamadan önce",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/tr/"
+      },
+      {
+       "label": "Dog’un aklından geçenler",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=tr"
+      },
+      {
+       "label": "Yaramazlığın matematiği",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=tr"
+      },
+      {
+       "label": "Her şeyin haritası",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/tr/"
+      },
+      {
+       "label": "İyi kedi, kötü kedi",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/tr/"
+      },
+      {
+       "label": "Dog’un yapılacaklar listesi var",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/tr/"
+      },
+      {
+       "label": "Önce gürültü, sonra kedi",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/tr/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Oyunlar",
+     "links": [
+      {
+       "label": "Dog ile boya",
+       "href": "https://catnamed.dog/tr/paint-with-dog/"
+      },
+      {
+       "label": "Dog ile inşa et",
+       "href": "https://catnamed.dog/tr/build-with-dog/"
+      },
+      {
+       "label": "Dog’un odası",
+       "href": "https://room.catnamed.dog/?reading=tr"
+      },
+      {
+       "label": "Atölye",
+       "href": "https://studio.catnamed.dog/?reading=tr"
+      },
+      {
+       "label": "Saçını şekillendir Dog ile.",
+       "href": "https://catnamed.dog/tr/salon/"
+      },
+      {
+       "label": "Dog’un Kart Odası",
+       "href": "https://dannyboi90.github.io/dogs-card-room/tr/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Öğrenme odaları",
+     "links": [
+      {
+       "label": "Meraklı kedi",
+       "href": "https://catnamed.dog/tr/philosophers/"
+      },
+      {
+       "label": "Kedi gibi müzakere edin",
+       "href": "https://catnamed.dog/tr/negotiation/"
+      },
+      {
+       "label": "Dinleyicinin Dikkatini Canlı Tutma Sanatı",
+       "href": "https://catnamed.dog/tr/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Ana sayfa",
+     "href": "https://catnamed.dog/tr/"
+    },
+    {
+     "label": "Hakkımızda",
+     "href": "https://catnamed.dog/tr/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog’la tanış",
+     "links": [
+      {
+       "label": "Dog’la tanış",
+       "href": "https://catnamed.dog/dog/?reading=tr"
+      },
+      {
+       "label": "Soy ağacı",
+       "href": "https://catnamed.dog/dog/?reading=tr#family"
+      },
+      {
+       "label": "Dog’un anatomisi",
+       "href": "https://catnamed.dog/tr/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog'un Ölçüsü",
+     "href": "https://catnamed.dog/tr/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog’un aklından geçenler",
+     "links": [
+      {
+       "label": "Patronla tanış",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/tr/"
+      },
+      {
+       "label": "Her şey sayıdır",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/tr/"
+      },
+      {
+       "label": "Mamadan önce",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/tr/"
+      },
+      {
+       "label": "Dog’un aklından geçenler",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=tr"
+      },
+      {
+       "label": "Yaramazlığın matematiği",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=tr"
+      },
+      {
+       "label": "Her şeyin haritası",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/tr/"
+      },
+      {
+       "label": "İyi kedi, kötü kedi",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/tr/"
+      },
+      {
+       "label": "Dog’un yapılacaklar listesi var",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/tr/"
+      },
+      {
+       "label": "Önce gürültü, sonra kedi",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/tr/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Oyunlar",
+     "links": [
+      {
+       "label": "Dog ile boya",
+       "href": "https://catnamed.dog/tr/paint-with-dog/"
+      },
+      {
+       "label": "Dog ile inşa et",
+       "href": "https://catnamed.dog/tr/build-with-dog/"
+      },
+      {
+       "label": "Dog’un odası",
+       "href": "https://room.catnamed.dog/?reading=tr"
+      },
+      {
+       "label": "Atölye",
+       "href": "https://studio.catnamed.dog/?reading=tr"
+      },
+      {
+       "label": "Saçını şekillendir Dog ile.",
+       "href": "https://catnamed.dog/tr/salon/"
+      },
+      {
+       "label": "Dog’un Kart Odası",
+       "href": "https://dannyboi90.github.io/dogs-card-room/tr/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Öğrenme odaları",
+     "links": [
+      {
+       "label": "Meraklı kedi",
+       "href": "https://catnamed.dog/tr/philosophers/"
+      },
+      {
+       "label": "Kedi gibi müzakere edin",
+       "href": "https://catnamed.dog/tr/negotiation/"
+      },
+      {
+       "label": "Dinleyicinin Dikkatini Canlı Tutma Sanatı",
+       "href": "https://catnamed.dog/tr/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Dil Laboratuvarı",
+     "href": "https://catnamed.dog/language-lab/?lang=tr&sample=tr"
+    }
+   ]
+  },
+  "de": {
+   "header": [
+    {
+     "label": "Startseite",
+     "href": "https://catnamed.dog/de/"
+    },
+    {
+     "label": "Über uns",
+     "href": "https://catnamed.dog/de/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Das ist Dog",
+     "links": [
+      {
+       "label": "Das ist Dog",
+       "href": "https://catnamed.dog/dog/?reading=de"
+      },
+      {
+       "label": "Stammbaum",
+       "href": "https://catnamed.dog/dog/?reading=de#family"
+      },
+      {
+       "label": "Dogs Anatomie",
+       "href": "https://catnamed.dog/de/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Das Maß von Dog",
+     "href": "https://catnamed.dog/de/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Was in Dogs Kopf vorgeht",
+     "links": [
+      {
+       "label": "Das ist die Chefin",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/de/"
+      },
+      {
+       "label": "Alles sind Zahlen",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/de/"
+      },
+      {
+       "label": "Vor dem Napf",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/de/"
+      },
+      {
+       "label": "Was in Dogs Kopf vorgeht",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=de"
+      },
+      {
+       "label": "Die Mathematik des Unfugs",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=de"
+      },
+      {
+       "label": "Eine Karte von allem",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/de/"
+      },
+      {
+       "label": "Brave Katze, böse Katze",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/de/"
+      },
+      {
+       "label": "Dog hat eine To-do-Liste",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/de/"
+      },
+      {
+       "label": "Erst Rauschen, dann Katze",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/de/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Spielen",
+     "links": [
+      {
+       "label": "Male mit Dog",
+       "href": "https://catnamed.dog/de/paint-with-dog/"
+      },
+      {
+       "label": "Baue mit Dog",
+       "href": "https://catnamed.dog/de/build-with-dog/"
+      },
+      {
+       "label": "Dogs Zimmer",
+       "href": "https://room.catnamed.dog/?reading=de"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/?reading=de"
+      },
+      {
+       "label": "Mach dir die Haare mit Dog.",
+       "href": "https://catnamed.dog/de/salon/"
+      },
+      {
+       "label": "Dogs Kartenzimmer",
+       "href": "https://dannyboi90.github.io/dogs-card-room/de/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Lernräume",
+     "links": [
+      {
+       "label": "Die neugierige Katze",
+       "href": "https://catnamed.dog/de/philosophers/"
+      },
+      {
+       "label": "Verhandle wie eine Katze",
+       "href": "https://catnamed.dog/de/negotiation/"
+      },
+      {
+       "label": "Die Kunst, ein Publikum zu fesseln",
+       "href": "https://catnamed.dog/de/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Startseite",
+     "href": "https://catnamed.dog/de/"
+    },
+    {
+     "label": "Über uns",
+     "href": "https://catnamed.dog/de/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Das ist Dog",
+     "links": [
+      {
+       "label": "Das ist Dog",
+       "href": "https://catnamed.dog/dog/?reading=de"
+      },
+      {
+       "label": "Stammbaum",
+       "href": "https://catnamed.dog/dog/?reading=de#family"
+      },
+      {
+       "label": "Dogs Anatomie",
+       "href": "https://catnamed.dog/de/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Das Maß von Dog",
+     "href": "https://catnamed.dog/de/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Was in Dogs Kopf vorgeht",
+     "links": [
+      {
+       "label": "Das ist die Chefin",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/de/"
+      },
+      {
+       "label": "Alles sind Zahlen",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/de/"
+      },
+      {
+       "label": "Vor dem Napf",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/de/"
+      },
+      {
+       "label": "Was in Dogs Kopf vorgeht",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=de"
+      },
+      {
+       "label": "Die Mathematik des Unfugs",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=de"
+      },
+      {
+       "label": "Eine Karte von allem",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/de/"
+      },
+      {
+       "label": "Brave Katze, böse Katze",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/de/"
+      },
+      {
+       "label": "Dog hat eine To-do-Liste",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/de/"
+      },
+      {
+       "label": "Erst Rauschen, dann Katze",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/de/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Spielen",
+     "links": [
+      {
+       "label": "Male mit Dog",
+       "href": "https://catnamed.dog/de/paint-with-dog/"
+      },
+      {
+       "label": "Baue mit Dog",
+       "href": "https://catnamed.dog/de/build-with-dog/"
+      },
+      {
+       "label": "Dogs Zimmer",
+       "href": "https://room.catnamed.dog/?reading=de"
+      },
+      {
+       "label": "Atelier",
+       "href": "https://studio.catnamed.dog/?reading=de"
+      },
+      {
+       "label": "Mach dir die Haare mit Dog.",
+       "href": "https://catnamed.dog/de/salon/"
+      },
+      {
+       "label": "Dogs Kartenzimmer",
+       "href": "https://dannyboi90.github.io/dogs-card-room/de/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Lernräume",
+     "links": [
+      {
+       "label": "Die neugierige Katze",
+       "href": "https://catnamed.dog/de/philosophers/"
+      },
+      {
+       "label": "Verhandle wie eine Katze",
+       "href": "https://catnamed.dog/de/negotiation/"
+      },
+      {
+       "label": "Die Kunst, ein Publikum zu fesseln",
+       "href": "https://catnamed.dog/de/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Sprachlabor",
+     "href": "https://catnamed.dog/language-lab/?lang=de&sample=de"
+    }
+   ]
+  },
+  "fa": {
+   "header": [
+    {
+     "label": "خانه",
+     "href": "https://catnamed.dog/fa/"
+    },
+    {
+     "label": "دربارهٔ ما",
+     "href": "https://catnamed.dog/fa/#about"
+    },
+    {
+     "group": "meet",
+     "label": "با داگ آشنا شوید",
+     "links": [
+      {
+       "label": "با داگ آشنا شوید",
+       "href": "https://catnamed.dog/dog/?reading=fa"
+      },
+      {
+       "label": "شجره‌نامه",
+       "href": "https://catnamed.dog/dog/?reading=fa#family"
+      },
+      {
+       "label": "کالبدشناسی داگ",
+       "href": "https://catnamed.dog/fa/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "اندازهٔ داگ",
+     "href": "https://catnamed.dog/fa/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "در ذهن داگ",
+     "links": [
+      {
+       "label": "با رئیس آشنا شوید",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/fa/"
+      },
+      {
+       "label": "همه‌چیز عدد است",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/fa/"
+      },
+      {
+       "label": "پیش از کاسه",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/fa/"
+      },
+      {
+       "label": "در ذهن داگ",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=fa"
+      },
+      {
+       "label": "ریاضی شیطنت",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=fa"
+      },
+      {
+       "label": "نقشهٔ همه‌چیز",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/fa/"
+      },
+      {
+       "label": "گربهٔ خوب، گربهٔ بد",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/fa/"
+      },
+      {
+       "label": "داگ یک فهرست کار دارد",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/fa/"
+      },
+      {
+       "label": "اول نویز، بعد گربه",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/fa/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "بازی",
+     "links": [
+      {
+       "label": "با داگ رنگ کن",
+       "href": "https://catnamed.dog/fa/paint-with-dog/"
+      },
+      {
+       "label": "با داگ بساز",
+       "href": "https://catnamed.dog/fa/build-with-dog/"
+      },
+      {
+       "label": "اتاق داگ",
+       "href": "https://room.catnamed.dog/?reading=fa"
+      },
+      {
+       "label": "آتلیه",
+       "href": "https://studio.catnamed.dog/?reading=fa"
+      },
+      {
+       "label": "موهایت را درست کن با داگ.",
+       "href": "https://catnamed.dog/fa/salon/"
+      },
+      {
+       "label": "اتاق کارت‌بازی داگ",
+       "href": "https://dannyboi90.github.io/dogs-card-room/fa/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "اتاق‌های یادگیری",
+     "links": [
+      {
+       "label": "گربهٔ کنجکاو",
+       "href": "https://catnamed.dog/fa/philosophers/"
+      },
+      {
+       "label": "مثل یک گربه مذاکره کنید",
+       "href": "https://catnamed.dog/fa/negotiation/"
+      },
+      {
+       "label": "هنر جلب توجه مخاطب",
+       "href": "https://catnamed.dog/fa/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "خانه",
+     "href": "https://catnamed.dog/fa/"
+    },
+    {
+     "label": "دربارهٔ ما",
+     "href": "https://catnamed.dog/fa/#about"
+    },
+    {
+     "group": "meet",
+     "label": "با داگ آشنا شوید",
+     "links": [
+      {
+       "label": "با داگ آشنا شوید",
+       "href": "https://catnamed.dog/dog/?reading=fa"
+      },
+      {
+       "label": "شجره‌نامه",
+       "href": "https://catnamed.dog/dog/?reading=fa#family"
+      },
+      {
+       "label": "کالبدشناسی داگ",
+       "href": "https://catnamed.dog/fa/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "اندازهٔ داگ",
+     "href": "https://catnamed.dog/fa/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "در ذهن داگ",
+     "links": [
+      {
+       "label": "با رئیس آشنا شوید",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/fa/"
+      },
+      {
+       "label": "همه‌چیز عدد است",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/fa/"
+      },
+      {
+       "label": "پیش از کاسه",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/fa/"
+      },
+      {
+       "label": "در ذهن داگ",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=fa"
+      },
+      {
+       "label": "ریاضی شیطنت",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=fa"
+      },
+      {
+       "label": "نقشهٔ همه‌چیز",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/fa/"
+      },
+      {
+       "label": "گربهٔ خوب، گربهٔ بد",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/fa/"
+      },
+      {
+       "label": "داگ یک فهرست کار دارد",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/fa/"
+      },
+      {
+       "label": "اول نویز، بعد گربه",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/fa/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "بازی",
+     "links": [
+      {
+       "label": "با داگ رنگ کن",
+       "href": "https://catnamed.dog/fa/paint-with-dog/"
+      },
+      {
+       "label": "با داگ بساز",
+       "href": "https://catnamed.dog/fa/build-with-dog/"
+      },
+      {
+       "label": "اتاق داگ",
+       "href": "https://room.catnamed.dog/?reading=fa"
+      },
+      {
+       "label": "آتلیه",
+       "href": "https://studio.catnamed.dog/?reading=fa"
+      },
+      {
+       "label": "موهایت را درست کن با داگ.",
+       "href": "https://catnamed.dog/fa/salon/"
+      },
+      {
+       "label": "اتاق کارت‌بازی داگ",
+       "href": "https://dannyboi90.github.io/dogs-card-room/fa/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "اتاق‌های یادگیری",
+     "links": [
+      {
+       "label": "گربهٔ کنجکاو",
+       "href": "https://catnamed.dog/fa/philosophers/"
+      },
+      {
+       "label": "مثل یک گربه مذاکره کنید",
+       "href": "https://catnamed.dog/fa/negotiation/"
+      },
+      {
+       "label": "هنر جلب توجه مخاطب",
+       "href": "https://catnamed.dog/fa/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "آزمایشگاه زبان",
+     "href": "https://catnamed.dog/language-lab/?lang=fa&sample=fa"
+    }
+   ]
+  },
+  "ko": {
+   "header": [
+    {
+     "label": "홈",
+     "href": "https://catnamed.dog/ko/"
+    },
+    {
+     "label": "소개",
+     "href": "https://catnamed.dog/ko/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog를 소개합니다",
+     "links": [
+      {
+       "label": "Dog를 소개합니다",
+       "href": "https://catnamed.dog/dog/?reading=ko"
+      },
+      {
+       "label": "가계도",
+       "href": "https://catnamed.dog/dog/?reading=ko#family"
+      },
+      {
+       "label": "고양이 Dog를 자세히 들여다보면",
+       "href": "https://catnamed.dog/ko/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog의 측정 노트",
+     "href": "https://catnamed.dog/ko/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog의 머릿속",
+     "links": [
+      {
+       "label": "보스와 인사하기",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ko/"
+      },
+      {
+       "label": "모든 것은 숫자",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ko/"
+      },
+      {
+       "label": "밥그릇 이전",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ko/"
+      },
+      {
+       "label": "Dog의 머릿속",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=ko"
+      },
+      {
+       "label": "장난의 수학",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=ko"
+      },
+      {
+       "label": "모든 것의 지도",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ko/"
+      },
+      {
+       "label": "착한 고양이, 나쁜 고양이",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ko/"
+      },
+      {
+       "label": "Dog의 할 일 목록",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ko/"
+      },
+      {
+       "label": "잡음, 그리고 고양이",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ko/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "놀기",
+     "links": [
+      {
+       "label": "도그와 그림 그리기",
+       "href": "https://catnamed.dog/ko/paint-with-dog/"
+      },
+      {
+       "label": "도그와 세계 만들기",
+       "href": "https://catnamed.dog/ko/build-with-dog/"
+      },
+      {
+       "label": "Dog의 방",
+       "href": "https://room.catnamed.dog/?reading=ko"
+      },
+      {
+       "label": "아틀리에",
+       "href": "https://studio.catnamed.dog/?reading=ko"
+      },
+      {
+       "label": "머리를 꾸며 보세요 Dog와 함께.",
+       "href": "https://catnamed.dog/ko/salon/"
+      },
+      {
+       "label": "도그의 카드 방",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ko/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "학습 공간",
+     "links": [
+      {
+       "label": "호기심 많은 고양이",
+       "href": "https://catnamed.dog/ko/philosophers/"
+      },
+      {
+       "label": "고양이처럼 협상하기",
+       "href": "https://catnamed.dog/ko/negotiation/"
+      },
+      {
+       "label": "청중의 마음을 사로잡는 기술",
+       "href": "https://catnamed.dog/ko/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "홈",
+     "href": "https://catnamed.dog/ko/"
+    },
+    {
+     "label": "소개",
+     "href": "https://catnamed.dog/ko/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog를 소개합니다",
+     "links": [
+      {
+       "label": "Dog를 소개합니다",
+       "href": "https://catnamed.dog/dog/?reading=ko"
+      },
+      {
+       "label": "가계도",
+       "href": "https://catnamed.dog/dog/?reading=ko#family"
+      },
+      {
+       "label": "고양이 Dog를 자세히 들여다보면",
+       "href": "https://catnamed.dog/ko/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog의 측정 노트",
+     "href": "https://catnamed.dog/ko/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog의 머릿속",
+     "links": [
+      {
+       "label": "보스와 인사하기",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ko/"
+      },
+      {
+       "label": "모든 것은 숫자",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ko/"
+      },
+      {
+       "label": "밥그릇 이전",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ko/"
+      },
+      {
+       "label": "Dog의 머릿속",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=ko"
+      },
+      {
+       "label": "장난의 수학",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=ko"
+      },
+      {
+       "label": "모든 것의 지도",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ko/"
+      },
+      {
+       "label": "착한 고양이, 나쁜 고양이",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ko/"
+      },
+      {
+       "label": "Dog의 할 일 목록",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ko/"
+      },
+      {
+       "label": "잡음, 그리고 고양이",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ko/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "놀기",
+     "links": [
+      {
+       "label": "도그와 그림 그리기",
+       "href": "https://catnamed.dog/ko/paint-with-dog/"
+      },
+      {
+       "label": "도그와 세계 만들기",
+       "href": "https://catnamed.dog/ko/build-with-dog/"
+      },
+      {
+       "label": "Dog의 방",
+       "href": "https://room.catnamed.dog/?reading=ko"
+      },
+      {
+       "label": "아틀리에",
+       "href": "https://studio.catnamed.dog/?reading=ko"
+      },
+      {
+       "label": "머리를 꾸며 보세요 Dog와 함께.",
+       "href": "https://catnamed.dog/ko/salon/"
+      },
+      {
+       "label": "도그의 카드 방",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ko/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "학습 공간",
+     "links": [
+      {
+       "label": "호기심 많은 고양이",
+       "href": "https://catnamed.dog/ko/philosophers/"
+      },
+      {
+       "label": "고양이처럼 협상하기",
+       "href": "https://catnamed.dog/ko/negotiation/"
+      },
+      {
+       "label": "청중의 마음을 사로잡는 기술",
+       "href": "https://catnamed.dog/ko/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "언어 실험실",
+     "href": "https://catnamed.dog/language-lab/?lang=ko&sample=ko"
+    }
+   ]
+  },
+  "ja": {
+   "header": [
+    {
+     "label": "ホーム",
+     "href": "https://catnamed.dog/ja/"
+    },
+    {
+     "label": "このサイトについて",
+     "href": "https://catnamed.dog/ja/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog を紹介します",
+     "links": [
+      {
+       "label": "Dog を紹介します",
+       "href": "https://catnamed.dog/dog/?reading=ja"
+      },
+      {
+       "label": "家系図",
+       "href": "https://catnamed.dog/dog/?reading=ja#family"
+      },
+      {
+       "label": "猫の Dog を解剖学の目で見る",
+       "href": "https://catnamed.dog/ja/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog のものさし",
+     "href": "https://catnamed.dog/ja/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog の頭の中",
+     "links": [
+      {
+       "label": "ボスにごあいさつ",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ja/"
+      },
+      {
+       "label": "すべては数字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ja/"
+      },
+      {
+       "label": "ごはんの前に",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ja/"
+      },
+      {
+       "label": "Dog の頭の中",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=ja"
+      },
+      {
+       "label": "いたずらの数学",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=ja"
+      },
+      {
+       "label": "すべての地図",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ja/"
+      },
+      {
+       "label": "いい猫、わるい猫",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ja/"
+      },
+      {
+       "label": "Dog のやることリスト",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ja/"
+      },
+      {
+       "label": "ノイズ、それから猫",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ja/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "遊ぶ",
+     "links": [
+      {
+       "label": "ドッグとお絵かき",
+       "href": "https://catnamed.dog/ja/paint-with-dog/"
+      },
+      {
+       "label": "ドッグと世界づくり",
+       "href": "https://catnamed.dog/ja/build-with-dog/"
+      },
+      {
+       "label": "Dog の部屋",
+       "href": "https://room.catnamed.dog/?reading=ja"
+      },
+      {
+       "label": "アトリエ",
+       "href": "https://studio.catnamed.dog/?reading=ja"
+      },
+      {
+       "label": "髪を整えよう Dogと一緒に。",
+       "href": "https://catnamed.dog/ja/salon/"
+      },
+      {
+       "label": "ドッグのカードルーム",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ja/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "学びの部屋",
+     "links": [
+      {
+       "label": "好奇心いっぱいの猫",
+       "href": "https://catnamed.dog/ja/philosophers/"
+      },
+      {
+       "label": "猫のように交渉する",
+       "href": "https://catnamed.dog/ja/negotiation/"
+      },
+      {
+       "label": "聴衆を引きつける技術",
+       "href": "https://catnamed.dog/ja/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "ホーム",
+     "href": "https://catnamed.dog/ja/"
+    },
+    {
+     "label": "このサイトについて",
+     "href": "https://catnamed.dog/ja/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Dog を紹介します",
+     "links": [
+      {
+       "label": "Dog を紹介します",
+       "href": "https://catnamed.dog/dog/?reading=ja"
+      },
+      {
+       "label": "家系図",
+       "href": "https://catnamed.dog/dog/?reading=ja#family"
+      },
+      {
+       "label": "猫の Dog を解剖学の目で見る",
+       "href": "https://catnamed.dog/ja/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog のものさし",
+     "href": "https://catnamed.dog/ja/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog の頭の中",
+     "links": [
+      {
+       "label": "ボスにごあいさつ",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/ja/"
+      },
+      {
+       "label": "すべては数字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/ja/"
+      },
+      {
+       "label": "ごはんの前に",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/ja/"
+      },
+      {
+       "label": "Dog の頭の中",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=ja"
+      },
+      {
+       "label": "いたずらの数学",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=ja"
+      },
+      {
+       "label": "すべての地図",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/ja/"
+      },
+      {
+       "label": "いい猫、わるい猫",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/ja/"
+      },
+      {
+       "label": "Dog のやることリスト",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/ja/"
+      },
+      {
+       "label": "ノイズ、それから猫",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/ja/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "遊ぶ",
+     "links": [
+      {
+       "label": "ドッグとお絵かき",
+       "href": "https://catnamed.dog/ja/paint-with-dog/"
+      },
+      {
+       "label": "ドッグと世界づくり",
+       "href": "https://catnamed.dog/ja/build-with-dog/"
+      },
+      {
+       "label": "Dog の部屋",
+       "href": "https://room.catnamed.dog/?reading=ja"
+      },
+      {
+       "label": "アトリエ",
+       "href": "https://studio.catnamed.dog/?reading=ja"
+      },
+      {
+       "label": "髪を整えよう Dogと一緒に。",
+       "href": "https://catnamed.dog/ja/salon/"
+      },
+      {
+       "label": "ドッグのカードルーム",
+       "href": "https://dannyboi90.github.io/dogs-card-room/ja/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "学びの部屋",
+     "links": [
+      {
+       "label": "好奇心いっぱいの猫",
+       "href": "https://catnamed.dog/ja/philosophers/"
+      },
+      {
+       "label": "猫のように交渉する",
+       "href": "https://catnamed.dog/ja/negotiation/"
+      },
+      {
+       "label": "聴衆を引きつける技術",
+       "href": "https://catnamed.dog/ja/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "言語ラボ",
+     "href": "https://catnamed.dog/language-lab/?lang=ja&sample=ja"
+    }
+   ]
+  },
+  "zh-hans": {
+   "header": [
+    {
+     "label": "首页",
+     "href": "https://catnamed.dog/zh-hans/"
+    },
+    {
+     "label": "关于",
+     "href": "https://catnamed.dog/zh-hans/#about"
+    },
+    {
+     "group": "meet",
+     "label": "认识 Dog",
+     "links": [
+      {
+       "label": "认识 Dog",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hans"
+      },
+      {
+       "label": "家谱",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hans#family"
+      },
+      {
+       "label": "仔细看看这只叫 Dog 的猫",
+       "href": "https://catnamed.dog/zh-hans/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog 的度量",
+     "href": "https://catnamed.dog/zh-hans/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog 在想什么",
+     "links": [
+      {
+       "label": "认识老板",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/zh-hans/"
+      },
+      {
+       "label": "一切都是数字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"
+      },
+      {
+       "label": "开饭之前",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/zh-hans/"
+      },
+      {
+       "label": "Dog 在想什么",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=zh-Hans"
+      },
+      {
+       "label": "淘气的数学",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=zh-Hans"
+      },
+      {
+       "label": "万物地图",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/zh-hans/"
+      },
+      {
+       "label": "好猫，坏猫",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/zh-hans/"
+      },
+      {
+       "label": "Dog 的待办清单",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/zh-hans/"
+      },
+      {
+       "label": "先是噪点，然后是猫",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/zh-hans/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "玩一玩",
+     "links": [
+      {
+       "label": "和 Dog 一起画画",
+       "href": "https://catnamed.dog/zh-hans/paint-with-dog/"
+      },
+      {
+       "label": "和 Dog 一起搭建",
+       "href": "https://catnamed.dog/zh-hans/build-with-dog/"
+      },
+      {
+       "label": "Dog 的房间",
+       "href": "https://room.catnamed.dog/?reading=zh-Hans"
+      },
+      {
+       "label": "服装工作室",
+       "href": "https://studio.catnamed.dog/?reading=zh-Hans"
+      },
+      {
+       "label": "和 Dog 一起 做发型。",
+       "href": "https://catnamed.dog/zh-hans/salon/"
+      },
+      {
+       "label": "Dog 的纸牌室",
+       "href": "https://dannyboi90.github.io/dogs-card-room/zh-hans/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "学习房间",
+     "links": [
+      {
+       "label": "好奇的猫",
+       "href": "https://catnamed.dog/zh-hans/philosophers/"
+      },
+      {
+       "label": "像猫一样谈判",
+       "href": "https://catnamed.dog/zh-hans/negotiation/"
+      },
+      {
+       "label": "让听众全神贯注的艺术",
+       "href": "https://catnamed.dog/zh-hans/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "首页",
+     "href": "https://catnamed.dog/zh-hans/"
+    },
+    {
+     "label": "关于",
+     "href": "https://catnamed.dog/zh-hans/#about"
+    },
+    {
+     "group": "meet",
+     "label": "认识 Dog",
+     "links": [
+      {
+       "label": "认识 Dog",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hans"
+      },
+      {
+       "label": "家谱",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hans#family"
+      },
+      {
+       "label": "仔细看看这只叫 Dog 的猫",
+       "href": "https://catnamed.dog/zh-hans/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog 的度量",
+     "href": "https://catnamed.dog/zh-hans/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog 在想什么",
+     "links": [
+      {
+       "label": "认识老板",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/zh-hans/"
+      },
+      {
+       "label": "一切都是数字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"
+      },
+      {
+       "label": "开饭之前",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/zh-hans/"
+      },
+      {
+       "label": "Dog 在想什么",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=zh-Hans"
+      },
+      {
+       "label": "淘气的数学",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=zh-Hans"
+      },
+      {
+       "label": "万物地图",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/zh-hans/"
+      },
+      {
+       "label": "好猫，坏猫",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/zh-hans/"
+      },
+      {
+       "label": "Dog 的待办清单",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/zh-hans/"
+      },
+      {
+       "label": "先是噪点，然后是猫",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/zh-hans/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "玩一玩",
+     "links": [
+      {
+       "label": "和 Dog 一起画画",
+       "href": "https://catnamed.dog/zh-hans/paint-with-dog/"
+      },
+      {
+       "label": "和 Dog 一起搭建",
+       "href": "https://catnamed.dog/zh-hans/build-with-dog/"
+      },
+      {
+       "label": "Dog 的房间",
+       "href": "https://room.catnamed.dog/?reading=zh-Hans"
+      },
+      {
+       "label": "服装工作室",
+       "href": "https://studio.catnamed.dog/?reading=zh-Hans"
+      },
+      {
+       "label": "和 Dog 一起 做发型。",
+       "href": "https://catnamed.dog/zh-hans/salon/"
+      },
+      {
+       "label": "Dog 的纸牌室",
+       "href": "https://dannyboi90.github.io/dogs-card-room/zh-hans/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "学习房间",
+     "links": [
+      {
+       "label": "好奇的猫",
+       "href": "https://catnamed.dog/zh-hans/philosophers/"
+      },
+      {
+       "label": "像猫一样谈判",
+       "href": "https://catnamed.dog/zh-hans/negotiation/"
+      },
+      {
+       "label": "让听众全神贯注的艺术",
+       "href": "https://catnamed.dog/zh-hans/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "语言实验室",
+     "href": "https://catnamed.dog/language-lab/?lang=zh-Hans&sample=zh-Hans"
+    }
+   ]
+  },
+  "zh-hant": {
+   "header": [
+    {
+     "label": "首頁",
+     "href": "https://catnamed.dog/zh-hant/"
+    },
+    {
+     "label": "關於",
+     "href": "https://catnamed.dog/zh-hant/#about"
+    },
+    {
+     "group": "meet",
+     "label": "認識 Dog",
+     "links": [
+      {
+       "label": "認識 Dog",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hant"
+      },
+      {
+       "label": "家族樹",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hant#family"
+      },
+      {
+       "label": "仔細看看這隻叫 Dog 的貓",
+       "href": "https://catnamed.dog/zh-hant/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog 的度量",
+     "href": "https://catnamed.dog/zh-hant/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog 在想什麼",
+     "links": [
+      {
+       "label": "來見老闆",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/zh-hant/"
+      },
+      {
+       "label": "一切都是數字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"
+      },
+      {
+       "label": "開飯之前",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/zh-hant/"
+      },
+      {
+       "label": "Dog 在想什麼",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=zh-Hant"
+      },
+      {
+       "label": "淘氣的數學",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=zh-Hant"
+      },
+      {
+       "label": "萬物地圖",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"
+      },
+      {
+       "label": "好貓，壞貓",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/zh-hant/"
+      },
+      {
+       "label": "Dog 有張待辦清單",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/zh-hant/"
+      },
+      {
+       "label": "先有雜訊，才有貓",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "玩一玩",
+     "links": [
+      {
+       "label": "和 Dog 一起畫畫",
+       "href": "https://catnamed.dog/zh-hant/paint-with-dog/"
+      },
+      {
+       "label": "和 Dog 一起搭建",
+       "href": "https://catnamed.dog/zh-hant/build-with-dog/"
+      },
+      {
+       "label": "Dog 的房間",
+       "href": "https://room.catnamed.dog/?reading=zh-Hant"
+      },
+      {
+       "label": "服裝工作室",
+       "href": "https://studio.catnamed.dog/?reading=zh-Hant"
+      },
+      {
+       "label": "和 Dog 一起 做髮型。",
+       "href": "https://catnamed.dog/zh-hant/salon/"
+      },
+      {
+       "label": "Dog 的紙牌室",
+       "href": "https://dannyboi90.github.io/dogs-card-room/zh-hant/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "學習房間",
+     "links": [
+      {
+       "label": "好奇的貓",
+       "href": "https://catnamed.dog/zh-hant/philosophers/"
+      },
+      {
+       "label": "像貓一樣談判",
+       "href": "https://catnamed.dog/zh-hant/negotiation/"
+      },
+      {
+       "label": "讓聽眾全神貫注的藝術",
+       "href": "https://catnamed.dog/zh-hant/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "首頁",
+     "href": "https://catnamed.dog/zh-hant/"
+    },
+    {
+     "label": "關於",
+     "href": "https://catnamed.dog/zh-hant/#about"
+    },
+    {
+     "group": "meet",
+     "label": "認識 Dog",
+     "links": [
+      {
+       "label": "認識 Dog",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hant"
+      },
+      {
+       "label": "家族樹",
+       "href": "https://catnamed.dog/dog/?reading=zh-Hant#family"
+      },
+      {
+       "label": "仔細看看這隻叫 Dog 的貓",
+       "href": "https://catnamed.dog/zh-hant/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Dog 的度量",
+     "href": "https://catnamed.dog/zh-hant/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Dog 在想什麼",
+     "links": [
+      {
+       "label": "來見老闆",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/zh-hant/"
+      },
+      {
+       "label": "一切都是數字",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"
+      },
+      {
+       "label": "開飯之前",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/zh-hant/"
+      },
+      {
+       "label": "Dog 在想什麼",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=zh-Hant"
+      },
+      {
+       "label": "淘氣的數學",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=zh-Hant"
+      },
+      {
+       "label": "萬物地圖",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"
+      },
+      {
+       "label": "好貓，壞貓",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/zh-hant/"
+      },
+      {
+       "label": "Dog 有張待辦清單",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/zh-hant/"
+      },
+      {
+       "label": "先有雜訊，才有貓",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "玩一玩",
+     "links": [
+      {
+       "label": "和 Dog 一起畫畫",
+       "href": "https://catnamed.dog/zh-hant/paint-with-dog/"
+      },
+      {
+       "label": "和 Dog 一起搭建",
+       "href": "https://catnamed.dog/zh-hant/build-with-dog/"
+      },
+      {
+       "label": "Dog 的房間",
+       "href": "https://room.catnamed.dog/?reading=zh-Hant"
+      },
+      {
+       "label": "服裝工作室",
+       "href": "https://studio.catnamed.dog/?reading=zh-Hant"
+      },
+      {
+       "label": "和 Dog 一起 做髮型。",
+       "href": "https://catnamed.dog/zh-hant/salon/"
+      },
+      {
+       "label": "Dog 的紙牌室",
+       "href": "https://dannyboi90.github.io/dogs-card-room/zh-hant/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "學習房間",
+     "links": [
+      {
+       "label": "好奇的貓",
+       "href": "https://catnamed.dog/zh-hant/philosophers/"
+      },
+      {
+       "label": "像貓一樣談判",
+       "href": "https://catnamed.dog/zh-hant/negotiation/"
+      },
+      {
+       "label": "讓聽眾全神貫注的藝術",
+       "href": "https://catnamed.dog/zh-hant/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "語言實驗室",
+     "href": "https://catnamed.dog/language-lab/?lang=zh-Hant&sample=zh-Hant"
+    }
+   ]
+  },
+  "eo": {
+   "header": [
+    {
+     "label": "Ĉefpaĝo",
+     "href": "https://catnamed.dog/eo/"
+    },
+    {
+     "label": "Pri ni",
+     "href": "https://catnamed.dog/eo/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Konatiĝu kun Dog",
+     "links": [
+      {
+       "label": "Konatiĝu kun Dog",
+       "href": "https://catnamed.dog/dog/?reading=eo"
+      },
+      {
+       "label": "Genealogia arbo",
+       "href": "https://catnamed.dog/dog/?reading=eo#family"
+      },
+      {
+       "label": "La anatomio de Dog",
+       "href": "https://catnamed.dog/eo/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La mezuro de Dog",
+     "href": "https://catnamed.dog/eo/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "En la kapo de Dog",
+     "links": [
+      {
+       "label": "Konatiĝu kun la estro",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/eo/"
+      },
+      {
+       "label": "Ĉio estas nombroj",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/eo/"
+      },
+      {
+       "label": "Antaŭ la bovlo",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/eo/"
+      },
+      {
+       "label": "En la kapo de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=eo"
+      },
+      {
+       "label": "La matematiko de petolaĵoj",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=eo"
+      },
+      {
+       "label": "Mapo de ĉio",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/eo/"
+      },
+      {
+       "label": "Bona kato, malbona kato",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/eo/"
+      },
+      {
+       "label": "Dog havas farendaĵliston",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/eo/"
+      },
+      {
+       "label": "Bruo, poste kato",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/eo/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Ludoj",
+     "links": [
+      {
+       "label": "Pentru kun Dog",
+       "href": "https://catnamed.dog/eo/paint-with-dog/"
+      },
+      {
+       "label": "Konstruu kun Dog",
+       "href": "https://catnamed.dog/eo/build-with-dog/"
+      },
+      {
+       "label": "La ĉambro de Dog",
+       "href": "https://room.catnamed.dog/?reading=eo"
+      },
+      {
+       "label": "Ateliero",
+       "href": "https://studio.catnamed.dog/?reading=eo"
+      },
+      {
+       "label": "Aranĝu viajn harojn kun Dog.",
+       "href": "https://catnamed.dog/eo/salon/"
+      },
+      {
+       "label": "La Kartĉambro de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/eo/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Lernĉambroj",
+     "links": [
+      {
+       "label": "La scivolema kato",
+       "href": "https://catnamed.dog/eo/philosophers/"
+      },
+      {
+       "label": "Intertraktu kiel kato",
+       "href": "https://catnamed.dog/eo/negotiation/"
+      },
+      {
+       "label": "La arto kapti la atenton de publiko",
+       "href": "https://catnamed.dog/eo/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Ĉefpaĝo",
+     "href": "https://catnamed.dog/eo/"
+    },
+    {
+     "label": "Pri ni",
+     "href": "https://catnamed.dog/eo/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Konatiĝu kun Dog",
+     "links": [
+      {
+       "label": "Konatiĝu kun Dog",
+       "href": "https://catnamed.dog/dog/?reading=eo"
+      },
+      {
+       "label": "Genealogia arbo",
+       "href": "https://catnamed.dog/dog/?reading=eo#family"
+      },
+      {
+       "label": "La anatomio de Dog",
+       "href": "https://catnamed.dog/eo/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "La mezuro de Dog",
+     "href": "https://catnamed.dog/eo/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "En la kapo de Dog",
+     "links": [
+      {
+       "label": "Konatiĝu kun la estro",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/eo/"
+      },
+      {
+       "label": "Ĉio estas nombroj",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/eo/"
+      },
+      {
+       "label": "Antaŭ la bovlo",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/eo/"
+      },
+      {
+       "label": "En la kapo de Dog",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=eo"
+      },
+      {
+       "label": "La matematiko de petolaĵoj",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=eo"
+      },
+      {
+       "label": "Mapo de ĉio",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/eo/"
+      },
+      {
+       "label": "Bona kato, malbona kato",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/eo/"
+      },
+      {
+       "label": "Dog havas farendaĵliston",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/eo/"
+      },
+      {
+       "label": "Bruo, poste kato",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/eo/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Ludoj",
+     "links": [
+      {
+       "label": "Pentru kun Dog",
+       "href": "https://catnamed.dog/eo/paint-with-dog/"
+      },
+      {
+       "label": "Konstruu kun Dog",
+       "href": "https://catnamed.dog/eo/build-with-dog/"
+      },
+      {
+       "label": "La ĉambro de Dog",
+       "href": "https://room.catnamed.dog/?reading=eo"
+      },
+      {
+       "label": "Ateliero",
+       "href": "https://studio.catnamed.dog/?reading=eo"
+      },
+      {
+       "label": "Aranĝu viajn harojn kun Dog.",
+       "href": "https://catnamed.dog/eo/salon/"
+      },
+      {
+       "label": "La Kartĉambro de Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/eo/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Lernĉambroj",
+     "links": [
+      {
+       "label": "La scivolema kato",
+       "href": "https://catnamed.dog/eo/philosophers/"
+      },
+      {
+       "label": "Intertraktu kiel kato",
+       "href": "https://catnamed.dog/eo/negotiation/"
+      },
+      {
+       "label": "La arto kapti la atenton de publiko",
+       "href": "https://catnamed.dog/eo/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Lingva laboratorio",
+     "href": "https://catnamed.dog/language-lab/?lang=eo&sample=eo"
+    }
+   ]
+  },
+  "la": {
+   "header": [
+    {
+     "label": "Initium",
+     "href": "https://catnamed.dog/la/"
+    },
+    {
+     "label": "De nobis",
+     "href": "https://catnamed.dog/la/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Cognosce Dog",
+     "links": [
+      {
+       "label": "Cognosce Dog",
+       "href": "https://catnamed.dog/dog/?reading=la"
+      },
+      {
+       "label": "Stemma",
+       "href": "https://catnamed.dog/dog/?reading=la#family"
+      },
+      {
+       "label": "Anatomia unius felis Dog",
+       "href": "https://catnamed.dog/la/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Mensura Dog",
+     "href": "https://catnamed.dog/la/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Quid cogitat Dog?",
+     "links": [
+      {
+       "label": "Dominam cognosce",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/la/"
+      },
+      {
+       "label": "Omnia numeri sunt",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/la/"
+      },
+      {
+       "label": "Ante catinum",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/la/"
+      },
+      {
+       "label": "Quid cogitat Dog?",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=la"
+      },
+      {
+       "label": "Mathematica iocorum",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=la"
+      },
+      {
+       "label": "Tabula omnium rerum",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/la/"
+      },
+      {
+       "label": "Bona feles, mala feles",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/la/"
+      },
+      {
+       "label": "Dog indicem agendorum habet",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/la/"
+      },
+      {
+       "label": "Primum strepitus, deinde feles",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/la/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Ludi",
+     "links": [
+      {
+       "label": "Pinge cum fele Dog",
+       "href": "https://catnamed.dog/la/paint-with-dog/"
+      },
+      {
+       "label": "Aedifica cum fele Dog",
+       "href": "https://catnamed.dog/la/build-with-dog/"
+      },
+      {
+       "label": "Cubiculum felis Dog",
+       "href": "https://room.catnamed.dog/?reading=la"
+      },
+      {
+       "label": "Officina",
+       "href": "https://studio.catnamed.dog/?reading=la"
+      },
+      {
+       "label": "Capillos compone cum Dog.",
+       "href": "https://catnamed.dog/la/salon/"
+      },
+      {
+       "label": "Conclave Chartarum Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/la/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Cubicula discendi",
+     "links": [
+      {
+       "label": "Feles curiosa",
+       "href": "https://catnamed.dog/la/philosophers/"
+      },
+      {
+       "label": "Sicut felis negotiare",
+       "href": "https://catnamed.dog/la/negotiation/"
+      },
+      {
+       "label": "Ars auditores retinendi",
+       "href": "https://catnamed.dog/la/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "Initium",
+     "href": "https://catnamed.dog/la/"
+    },
+    {
+     "label": "De nobis",
+     "href": "https://catnamed.dog/la/#about"
+    },
+    {
+     "group": "meet",
+     "label": "Cognosce Dog",
+     "links": [
+      {
+       "label": "Cognosce Dog",
+       "href": "https://catnamed.dog/dog/?reading=la"
+      },
+      {
+       "label": "Stemma",
+       "href": "https://catnamed.dog/dog/?reading=la#family"
+      },
+      {
+       "label": "Anatomia unius felis Dog",
+       "href": "https://catnamed.dog/la/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "Mensura Dog",
+     "href": "https://catnamed.dog/la/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "Quid cogitat Dog?",
+     "links": [
+      {
+       "label": "Dominam cognosce",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/la/"
+      },
+      {
+       "label": "Omnia numeri sunt",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/la/"
+      },
+      {
+       "label": "Ante catinum",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/la/"
+      },
+      {
+       "label": "Quid cogitat Dog?",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=la"
+      },
+      {
+       "label": "Mathematica iocorum",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=la"
+      },
+      {
+       "label": "Tabula omnium rerum",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/la/"
+      },
+      {
+       "label": "Bona feles, mala feles",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/la/"
+      },
+      {
+       "label": "Dog indicem agendorum habet",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/la/"
+      },
+      {
+       "label": "Primum strepitus, deinde feles",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/la/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "Ludi",
+     "links": [
+      {
+       "label": "Pinge cum fele Dog",
+       "href": "https://catnamed.dog/la/paint-with-dog/"
+      },
+      {
+       "label": "Aedifica cum fele Dog",
+       "href": "https://catnamed.dog/la/build-with-dog/"
+      },
+      {
+       "label": "Cubiculum felis Dog",
+       "href": "https://room.catnamed.dog/?reading=la"
+      },
+      {
+       "label": "Officina",
+       "href": "https://studio.catnamed.dog/?reading=la"
+      },
+      {
+       "label": "Capillos compone cum Dog.",
+       "href": "https://catnamed.dog/la/salon/"
+      },
+      {
+       "label": "Conclave Chartarum Dog",
+       "href": "https://dannyboi90.github.io/dogs-card-room/la/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "Cubicula discendi",
+     "links": [
+      {
+       "label": "Feles curiosa",
+       "href": "https://catnamed.dog/la/philosophers/"
+      },
+      {
+       "label": "Sicut felis negotiare",
+       "href": "https://catnamed.dog/la/negotiation/"
+      },
+      {
+       "label": "Ars auditores retinendi",
+       "href": "https://catnamed.dog/la/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "Laboratorium linguarum",
+     "href": "https://catnamed.dog/language-lab/?lang=la&sample=la"
+    }
+   ]
+  },
+  "tok": {
+   "header": [
+    {
+     "label": "lipu open",
+     "href": "https://catnamed.dog/tok/"
+    },
+    {
+     "label": "mi mute",
+     "href": "https://catnamed.dog/tok/#about"
+    },
+    {
+     "group": "meet",
+     "label": "o kama sona e soweli To",
+     "links": [
+      {
+       "label": "o kama sona e soweli To",
+       "href": "https://catnamed.dog/dog/?reading=tok"
+      },
+      {
+       "label": "kulupu mama",
+       "href": "https://catnamed.dog/dog/?reading=tok#family"
+      },
+      {
+       "label": "sijelo pi soweli To wan",
+       "href": "https://catnamed.dog/tok/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "suli pi soweli Dog",
+     "href": "https://catnamed.dog/tok/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "pilin pi soweli To",
+     "links": [
+      {
+       "label": "o kama sona e jan lawa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/tok/"
+      },
+      {
+       "label": "ijo ale li nanpa",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/tok/"
+      },
+      {
+       "label": "tenpo pi poki ala",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/tok/"
+      },
+      {
+       "label": "pilin pi soweli To",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=tok"
+      },
+      {
+       "label": "nanpa musi",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=tok"
+      },
+      {
+       "label": "sitelen ma pi ijo ale",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/tok/"
+      },
+      {
+       "label": "soweli pona, soweli ike",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/tok/"
+      },
+      {
+       "label": "soweli To li jo e lipu pali",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/tok/"
+      },
+      {
+       "label": "kule nasa li kama soweli",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/tok/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "musi",
+     "links": [
+      {
+       "label": "o kule lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/paint-with-dog/"
+      },
+      {
+       "label": "o pali lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/build-with-dog/"
+      },
+      {
+       "label": "tomo pi soweli To",
+       "href": "https://room.catnamed.dog/?reading=tok"
+      },
+      {
+       "label": "tomo len",
+       "href": "https://studio.catnamed.dog/?reading=tok"
+      },
+      {
+       "label": "o pona e linja lawa lon poka soweli Dog.",
+       "href": "https://catnamed.dog/tok/salon/"
+      },
+      {
+       "label": "tomo lipu pi soweli To",
+       "href": "https://dannyboi90.github.io/dogs-card-room/tok/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "tomo pi kama sona",
+     "links": [
+      {
+       "label": "soweli li wile sona",
+       "href": "https://catnamed.dog/tok/philosophers/"
+      },
+      {
+       "label": "o toki e wile sina sama soweli suwi",
+       "href": "https://catnamed.dog/tok/negotiation/"
+      },
+      {
+       "label": "nasin pona pi awen kute",
+       "href": "https://catnamed.dog/tok/public-speaking/"
+      }
+     ]
+    }
+   ],
+   "footer": [
+    {
+     "label": "lipu open",
+     "href": "https://catnamed.dog/tok/"
+    },
+    {
+     "label": "mi mute",
+     "href": "https://catnamed.dog/tok/#about"
+    },
+    {
+     "group": "meet",
+     "label": "o kama sona e soweli To",
+     "links": [
+      {
+       "label": "o kama sona e soweli To",
+       "href": "https://catnamed.dog/dog/?reading=tok"
+      },
+      {
+       "label": "kulupu mama",
+       "href": "https://catnamed.dog/dog/?reading=tok#family"
+      },
+      {
+       "label": "sijelo pi soweli To wan",
+       "href": "https://catnamed.dog/tok/dog/anatomy/"
+      }
+     ]
+    },
+    {
+     "label": "suli pi soweli Dog",
+     "href": "https://catnamed.dog/tok/dog/vitruvian/measure/"
+    },
+    {
+     "group": "notes",
+     "label": "pilin pi soweli To",
+     "links": [
+      {
+       "label": "o kama sona e jan lawa",
+       "href": "https://catnamed.dog/inside-dogs-head/hello/tok/"
+      },
+      {
+       "label": "ijo ale li nanpa",
+       "href": "https://catnamed.dog/inside-dogs-head/numbers/tok/"
+      },
+      {
+       "label": "tenpo pi poki ala",
+       "href": "https://catnamed.dog/inside-dogs-head/basics/tok/"
+      },
+      {
+       "label": "pilin pi soweli To",
+       "href": "https://catnamed.dog/inside-dogs-head/?reading=tok"
+      },
+      {
+       "label": "nanpa musi",
+       "href": "https://catnamed.dog/inside-dogs-head/math/?reading=tok"
+      },
+      {
+       "label": "sitelen ma pi ijo ale",
+       "href": "https://catnamed.dog/inside-dogs-head/meaning/tok/"
+      },
+      {
+       "label": "soweli pona, soweli ike",
+       "href": "https://catnamed.dog/inside-dogs-head/manners/tok/"
+      },
+      {
+       "label": "soweli To li jo e lipu pali",
+       "href": "https://catnamed.dog/inside-dogs-head/agents/tok/"
+      },
+      {
+       "label": "kule nasa li kama soweli",
+       "href": "https://catnamed.dog/inside-dogs-head/pictures/tok/"
+      }
+     ]
+    },
+    {
+     "group": "play",
+     "label": "musi",
+     "links": [
+      {
+       "label": "o kule lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/paint-with-dog/"
+      },
+      {
+       "label": "o pali lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/build-with-dog/"
+      },
+      {
+       "label": "tomo pi soweli To",
+       "href": "https://room.catnamed.dog/?reading=tok"
+      },
+      {
+       "label": "tomo len",
+       "href": "https://studio.catnamed.dog/?reading=tok"
+      },
+      {
+       "label": "o pona e linja lawa lon poka soweli Dog.",
+       "href": "https://catnamed.dog/tok/salon/"
+      },
+      {
+       "label": "tomo lipu pi soweli To",
+       "href": "https://dannyboi90.github.io/dogs-card-room/tok/"
+      }
+     ]
+    },
+    {
+     "group": "learn",
+     "label": "tomo pi kama sona",
+     "links": [
+      {
+       "label": "soweli li wile sona",
+       "href": "https://catnamed.dog/tok/philosophers/"
+      },
+      {
+       "label": "o toki e wile sina sama soweli suwi",
+       "href": "https://catnamed.dog/tok/negotiation/"
+      },
+      {
+       "label": "nasin pona pi awen kute",
+       "href": "https://catnamed.dog/tok/public-speaking/"
+      }
+     ]
+    },
+    {
+     "label": "tomo sona toki",
+     "href": "https://catnamed.dog/language-lab/?lang=tok&sample=tok"
+    }
+   ]
+  }
+ }
+}
