@@ -106,3 +106,4 @@ Object.assign(localeStrings, {
   "Iris violet petals": "Pétalas · Violeta íris",
   "Moonlit petals": "Pétalas · Luar"
 });
+Object.assign(localeStrings,{"Unpacking the wardrobe. Dog doesn’t travel light.":"Desfazendo as malas do guarda-roupa. A Dog não sabe viajar com pouca bagagem."});

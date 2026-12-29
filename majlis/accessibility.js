@@ -176,6 +176,8 @@ function monitorFile(input,ready){
 function readyPet(){return $('autoCut').disabled?null:$('autoCut')}
 function readySelf(){return $('download').disabled?null:$('download')}
 for(const [id,ready] of [['petfile',readyPet],['selffile',readySelf]])$(id).addEventListener('change',()=>monitorFile($(id),ready));
+// A photo picked while the page was still starting had no listener yet. Hand it over now.
+for(const id of ['petfile','selffile'])if($(id).files.length)$(id).dispatchEvent(new Event('change',{bubbles:true}));
 $('openCamera').addEventListener('click',()=>{
  const check=()=>{
   if(!$('takeCamera').hidden){$('takeCamera').focus();announce(strings().camera);return}

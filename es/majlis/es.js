@@ -106,3 +106,4 @@ Object.assign(spanishStrings, {
   "Iris violet petals": "Pétalos · Violeta iris",
   "Moonlit petals": "Pétalos · Luz de luna"
 });
+Object.assign(spanishStrings,{"Unpacking the wardrobe. Dog doesn’t travel light.":"Deshaciendo las maletas del vestuario. Dog no viaja ligera de equipaje."});

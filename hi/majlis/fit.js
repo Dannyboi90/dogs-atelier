@@ -409,8 +409,16 @@ $('selffile').onchange=async e=>{const file=e.target.files[0];if(!file)return;co
 $('sampleSelf').onclick=()=>{selfMode++;self=selfieSample();refresh()};for(const k of ['name','petName'])$(k).oninput=refresh;
 $('download').onclick=()=>{if($('download').disabled)return;art.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='midnight-majlis-signed-by-dog.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);$('message').textContent=t('Signed by Dog. She was very particular about the ink.','توقيع دوغ. حتى الحبر نقّته بنفسها.');},'image/jpeg',.94)};
 const names=Object.keys(sheets);
-const basicLoad=Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]}));
-const artLoad=Promise.all([basicLoad,load('atelier-catalog/salon.png'),...['couture','profile25','pendants'].map(n=>load('atelier-catalog/'+n+'.png'))]).then(([all,sheet,front,profile,chains])=>{
+// The portraits come first, so Dog is on the page before her much heavier wardrobe.
+const portrait=(key,file)=>load(file).then(im=>{assets[key]=im;refresh();return im});
+const portraits=Promise.all([portrait('dog','dog-portrait.webp'),portrait('spaniel','spaniel.webp')]);
+const loadingLine=document.createTextNode(t('Unpacking the wardrobe. Dog doesn’t travel light.','لحظة، نفكّ شنط الأزياء. دوغ ما تعرف تسافر خفيف.'));
+$('message').replaceChildren(loadingLine);
+for(const f of [fitDog,fitGuest])for(const k of types)fitOne(f,k);
+// A piece the visitor moved, or one restored after a language change, keeps its place when the wardrobe arrives.
+function moved(f,k){const kept=f.fit[k];fitOne(f,k);const untouched=String(f.fit[k])===String(kept);f.fit[k]=kept;return !untouched}
+const basicLoad=portraits.then(()=>Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]})));
+const artLoad=portraits.then(()=>Promise.all([basicLoad,...['salon','couture','profile25','pendants'].map(n=>load('atelier-catalog/'+n+'.webp'))])).then(([all,sheet,front,profile,chains])=>{
  const atlas=Object.fromEntries(all);
  for(const [name,offset,side] of [['cloth',0,false],['front',6,false],['profile',0,true],['side',6,true]]){
    atlas[name]=atlas[name].map((im,i)=>tailor(im,i+offset,side));
@@ -424,7 +432,8 @@ const artLoad=Promise.all([basicLoad,load('atelier-catalog/salon.png'),...['cout
  atlas.pigment=Array.from({length:25},(_,i)=>eyeAccent(i));
  return Object.entries(atlas);
 });
-Promise.all([load('dog.webp'),load('spaniel.webp'),load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad]).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
- Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const k of types){fitOne(fitDog,k);fitOne(fitGuest,k)}controls();refresh();$('message').textContent=t('140 pieces ready. Choose a portrait angle, then try an item.','١٤٠ قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
+portraits.then(([dog,spaniel])=>Promise.all([dog,spaniel,load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad])).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
+ const settled=[fitDog,fitGuest].flatMap(f=>types.filter(k=>!moved(f,k)).map(k=>[f,k]));
+ Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const [f,k] of settled)fitOne(f,k);controls();refresh();if(loadingLine.isConnected)$('message').textContent=t('140 pieces ready. Choose a portrait angle, then try an item.','١٤٠ قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
 }).catch(e=>{$('message').textContent=t('The wardrobe assets did not load. Reload to try again.','ما تحمّلت قطع الأزياء. جرّب تحدّث الصفحة.');console.error(e)});
 controls();refresh();

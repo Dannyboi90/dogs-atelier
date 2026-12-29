@@ -811,6 +811,81 @@ try {
     }
   });
 
+  await check("Dog appears before her wardrobe, with a status line in the page's language", async () => {
+    const LOADING = "Unpacking the wardrobe. Dog doesn’t travel light.";
+    const readings = ["zh-Hans", "zh-Hant", "ja", "ko", "de", "tr", "fa", "eo", "la", "tok"];
+    const seen = new Set();
+    for (const path of [...atelierRoutes, ...atelierRoutes.map((route) => route + "dress-your-pet/"), ...readings.map((id) => `/?reading=${id}`)]) {
+      const context = await newContext(browser, { viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      const release = [];
+      let wardrobeOpen = false;
+      await page.route(/\/majlis\/atelier-catalog\/[^/]+\.(webp|png)$/, async (route) => {
+        if (!wardrobeOpen) await new Promise((resolve) => release.push(resolve));
+        await route.continue();
+      });
+      await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => Boolean(assets.dog && assets.spaniel));
+      const reading = new URL(path, baseUrl).searchParams.get("reading");
+      if (reading) await page.waitForFunction((english) => document.querySelector("#message").textContent !== english, LOADING);
+      const early = await page.evaluate(() => {
+        const canvas = document.querySelector("#art");
+        const { data } = canvas.getContext("2d").getImageData(400, 300, 400, 600);
+        const colors = new Set();
+        for (let i = 0; i < data.length; i += 400) colors.add(`${data[i] >> 3},${data[i + 1] >> 3},${data[i + 2] >> 3}`);
+        return { colors: colors.size, wardrobe: Boolean(assets.catalog), message: document.querySelector("#message").textContent, download: document.querySelector("#download").disabled };
+      });
+      assert.equal(early.wardrobe, false, path);
+      assert.ok(early.colors > 100, `${path}: the portrait is blank (${early.colors} colors)`);
+      assert.ok(early.message.trim(), path);
+      if (path !== "/" && path !== "/dress-your-pet/") assert.notEqual(early.message, LOADING, path);
+      assert.equal(early.download, true, path);
+      seen.add(early.message);
+      wardrobeOpen = true;
+      release.forEach((go) => go());
+      await page.waitForFunction((line) => assets.catalog && document.querySelector("#message").textContent !== line, early.message);
+      await page.waitForFunction(() => !document.querySelector("#download").disabled);
+      await context.close();
+    }
+    assert.equal(seen.size, 20, "one distinct line in each edition");
+  });
+
+  await check("a placement survives a language change on a slow connection", async () => {
+    const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await requireAtelierReady(page);
+    const placed = await page.evaluate(() => {
+      const set = (id, value, type) => { const field = document.getElementById(id); field.value = value; field.dispatchEvent(new Event(type, { bubbles: true })); };
+      set("pick", "pearls", "change"); set("x", "30", "input"); set("y", "70", "input");
+      return JSON.stringify(fitDog.fit);
+    });
+    await page.route(/\/majlis\/atelier-catalog\/[^/]+\.webp$/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1_500));
+      await route.continue();
+    });
+    await page.evaluate(() => [...document.querySelectorAll(".cnd-language-picker a[href]")].find((link) => new URL(link.href).pathname === "/es/").click());
+    await page.waitForURL(/\/es\/$/);
+    await page.waitForFunction(() => Boolean(assets.catalog));
+    assert.equal(await page.evaluate(() => JSON.stringify(fitDog.fit)), placed);
+    await context.close();
+  });
+
+  await check("a photo chosen while the page is still starting is not lost", async () => {
+    const fixture = JSON.parse(await readFile(new URL("./photo-fixtures.json", import.meta.url), "utf8"));
+    const context = await newContext(browser, { viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    let start;
+    const chosen = new Promise((resolve) => { start = resolve; });
+    await page.route("**/majlis/fit.js", async (route) => { await chosen; await route.continue(); });
+    await page.goto(baseUrl + "/dress-your-pet/", { waitUntil: "commit" });
+    await page.locator("#petfile").setInputFiles({ name: "pet.png", mimeType: "image/png", buffer: Buffer.from(fixture.PNG, "base64") });
+    start();
+    await page.waitForFunction(() => document.querySelector("#eraseCut")?.disabled === false);
+    assert.equal(await page.locator("#petfile").inputValue(), "");
+    await context.close();
+  });
+
   await check("invalid photos are rejected without opening external requests", async () => {
     for (const route of atelierRoutes) {
       const page = await routeContext.newPage();

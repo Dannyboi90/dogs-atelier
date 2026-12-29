@@ -78,7 +78,10 @@ This table maps the repository files and directories to their responsibilities.
 | `tests/browser.mjs` | Full Chromium/Firefox/WebKit route, accessibility and interaction gates |
 | `tests/companion.test.js` | Companion privacy, animation scheduling and accessibility source contracts |
 | `majlis/accessibility.js`, `majlis/accessibility.css` | Shared canvas description, keyboard cutout, focus/error handling and locale-state restoration |
+| `majlis/fit.js` and locale copies | Wardrobe pieces, fitting, and the loading order described below |
 | `majlis/unified.js` and locale copies | Wardrobe/booth behavior and serializable creation snapshots |
+| `majlis/dog-portrait.webp`, `majlis/atelier-catalog/*.webp` | The pictures the page loads. `majlis/dog.webp` and the four `.png` sheets are the full-quality masters; keep them. |
+| `locale/readings-v1.js` | Wording for the ten newer languages. Keep it identical to the copy in Dog's Room. |
 | `paw/play.js`, `paw/play.css` | Shared localized companion, reduced-motion controls and collision-safe dock |
 | `images/atelier/` | Dog's portrait and the 16 styling layers (WebP, 1024 by 1536) |
 | `assets/disco/` | The song, its lyrics and the mirror ball |
@@ -89,6 +92,19 @@ This table maps the repository files and directories to their responsibilities.
 | `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are |
 
 The published route matrix is `/`, `/dress-your-pet/` and `/lyrics/` in English, Arabic, Czech, Spanish, French, Hindi, Italian, Brazilian Portuguese, Russian and Urdu. Keep those URLs stable. English metadata uses `en-US`; Arabic and Urdu retain RTL direction.
+
+### Loading order
+
+The wardrobe is several megabytes, so the page loads it in stages:
+
+1. Dog's portrait and the sample guest load first and are drawn as soon as each arrives.
+2. Until everything else is in, the status line under the portrait says the wardrobe is being unpacked, in the page's own language. The download button stays off.
+3. When the wardrobe is ready, every untouched piece takes its fitted position. A piece the visitor already moved, or one restored after a language change, keeps its place.
+4. A photo chosen while the page is still starting is handed over once the page is ready.
+
+When you change `majlis/fit.js`, make the same change in its eight locale copies. When you add a status message, add its wording for all twenty editions; `npm test` names any that are missing.
+
+If you replace a master picture, make the matching WebP again (quality 92 for the portrait, 95 with lossless transparency for the sheets) and compare the finished portraits, not only the files.
 
 ### Privacy and state boundaries
 
