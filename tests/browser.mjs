@@ -828,6 +828,16 @@ try {
       await page.waitForFunction(() => Boolean(assets.dog && assets.spaniel));
       const reading = new URL(path, baseUrl).searchParams.get("reading");
       if (reading) await page.waitForFunction((english) => document.querySelector("#message").textContent !== english, LOADING);
+      const places = () => page.evaluate(() => ["message", "surprise", "angle", "download"].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY)));
+      // The header above can still settle while the site's fonts arrive. That isn't the wardrobe, so wait until
+      // the page has held still for a second. From then on, only the wardrobe can move anything.
+      let before = await places();
+      for (let still = 0; still < 5;) {
+        await page.waitForTimeout(200);
+        const now = await places();
+        still = String(now) === String(before) ? still + 1 : 0;
+        before = now;
+      }
       const early = await page.evaluate(() => {
         const canvas = document.querySelector("#art");
         const { data } = canvas.getContext("2d").getImageData(400, 300, 400, 600);
@@ -845,6 +855,8 @@ try {
       release.forEach((go) => go());
       await page.waitForFunction((line) => assets.catalog && document.querySelector("#message").textContent !== line, early.message);
       await page.waitForFunction(() => !document.querySelector("#download").disabled);
+      const after = await places();
+      assert.ok(before.every((top, index) => Math.abs(top - after[index]) <= 2), `${path}: controls moved from ${before} to ${after}`);
       await context.close();
     }
     assert.equal(seen.size, 20, "one distinct line in each edition");

@@ -367,6 +367,8 @@ function fitOne(f,k){const kind=f===fitDog?'cat':guestKind,p=presetFor(f,kind), 
  v[0]=limit(v[0],0,100);v[1]=limit(v[1],0,100);v[2]=limit(v[2],4,120);
  f.fit[k]=v;
 }
+// Holds a preview's place until its picture is ready, so the controls below it don't move.
+const EMPTY_PREVIEW='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function renderChoices(){const root=$('swatches'),f=current();for(const k of types){
  let block=root.querySelector('[data-row="'+k+'"]');if(!block){block=document.createElement('label');block.className='swatch';block.dataset.row=k;const title=document.createElement('span'),im=document.createElement('img'),select=document.createElement('select');im.alt='';im.width=140;im.height=42;select.id='choice-'+k;select.onchange=()=>{fittingChoice(k,+select.value)};block.append(title,im,select);root.append(block)}
  block.querySelector('span').textContent=t(cats[k][0],cats[k][1]);
@@ -374,7 +376,7 @@ function renderChoices(){const root=$('swatches'),f=current();for(const k of typ
  const sl=block.querySelector('select');const value=f.selected[k];sl.replaceChildren(...catalog[k].map((piece,i)=>new Option(t(piece[0],piece[1]),String(i),i===value,i===value)));
  const option=Array.from($('pick').options).find(o=>o.value===k);
  if(option){option.removeAttribute('data-i');option.textContent=sl.selectedOptions[0].textContent}
- const im=block.querySelector('img');if(assets.catalog){const p=piece(k,f),w=Math.min(220,p.width),h=Math.max(1,Math.round(p.height*w/p.width)),c=blank(w,h);c.getContext('2d').drawImage(p,0,0,w,h);im.src=c.toDataURL('image/webp',.72);im.hidden=false}else im.hidden=true;
+ const im=block.querySelector('img');if(assets.catalog){const p=piece(k,f),w=Math.min(220,p.width),h=Math.max(1,Math.round(p.height*w/p.width)),c=blank(w,h);c.getContext('2d').drawImage(p,0,0,w,h);im.src=c.toDataURL('image/webp',.72)}else im.src=EMPTY_PREVIEW;
  }}
 function fittingChoice(k,ix){$('pick').value=k;const f=current();f.selected[k]=ix;f.on[k]=true;fitOne(f,k);controls();refresh()}
 function refresh(){

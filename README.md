@@ -99,8 +99,9 @@ The wardrobe is several megabytes, so the page loads it in stages:
 
 1. Dog's portrait and the sample guest load first and are drawn as soon as each arrives.
 2. Until everything else is in, the status line under the portrait says the wardrobe is being unpacked, in the page's own language. The download button stays off.
-3. When the wardrobe is ready, every untouched piece takes its fitted position. A piece the visitor already moved, or one restored after a language change, keeps its place.
-4. A photo chosen while the page is still starting is handed over once the page is ready.
+3. Previews, the status line, and the drag tip hold their place from the start, so no control moves when the wardrobe arrives.
+4. When the wardrobe is ready, every untouched piece takes its fitted position. A piece the visitor already moved, or one restored after a language change, keeps its place.
+5. A photo chosen while the page is still starting is handed over once the page is ready.
 
 When you change `majlis/fit.js`, make the same change in its eight locale copies. When you add a status message, add its wording for all twenty editions; `npm test` names any that are missing.
 

@@ -343,7 +343,8 @@ function sync(){
  button.textContent=words()[touchMode?1:0];
  const code=lang(),tag=code==='zh-hans'?'zh-Hans':code==='zh-hant'?'zh-Hant':code;
  for(const el of [button,help]){el.lang=tag;el.dir=['ar','ur','fa'].includes(code)?'rtl':'ltr'}
- help.hidden=!enabled||button.hidden;help.textContent=words()[touchMode?3:2];
+ // While the wardrobe is loading the tip is already shown, so nothing jumps when it arrives.
+ help.hidden=(!enabled&&!!assets.catalog)||button.hidden;help.textContent=words()[touchMode?3:2];
  art.dataset.directAvailable=String(enabled);
  art.dataset.directDrag=String(enabled&&touchMode);
 }
