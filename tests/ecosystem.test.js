@@ -306,8 +306,9 @@ test("Dog's portrait loads before the wardrobe, from the lighter pictures", asyn
     const path = locale ? `${locale}/majlis/fit.js` : "majlis/fit.js";
     const source = await readFile(new URL(path, root), "utf8");
     assert.match(source, /portrait\('dog','dog-portrait\.webp'\)/, path);
-    assert.match(source, /const basicLoad=portraits\.then\(/, path);
-    assert.match(source, /const artLoad=portraits\.then\(/, path);
+    assert.match(source, /const wardrobeTurn=Promise\.all\(\[portraits,wordsReady\]\)/, path);
+    assert.match(source, /const basicLoad=wardrobeTurn\.then\(/, path);
+    assert.match(source, /const artLoad=wardrobeTurn\.then\(/, path);
     assert.doesNotMatch(source, /load\('dog\.webp'\)|\.png'\)/, path);
   }
   const { size: portrait } = await stat(new URL("majlis/dog-portrait.webp", root));

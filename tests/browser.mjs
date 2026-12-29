@@ -862,6 +862,27 @@ try {
     assert.equal(seen.size, 20, "one distinct line in each edition");
   });
 
+  await check("the ten newer languages get their words before the wardrobe", async () => {
+    const context = await newContext(browser, { viewport: { width: 390, height: 844 } });
+    for (const reading of ["ja", "de", "tok"]) {
+      const page = await context.newPage();
+      const order = [];
+      page.on("request", (request) => { if (request.url().includes("/majlis/atelier-catalog/") && request.resourceType() === "image") order.push("wardrobe"); });
+      page.on("requestfinished", (request) => { if (request.url().includes("/locale/readings-v1.js")) order.push("words"); });
+      await page.route("**/locale/readings-v1.js*", async (route) => { await new Promise((resolve) => setTimeout(resolve, 900)); await route.continue(); });
+      await page.goto(`${baseUrl}/?reading=${reading}`, { waitUntil: "commit" });
+      await page.waitForFunction(() => Boolean(assets.catalog));
+      assert.equal(order[0], "words", `${reading}: ${order.slice(0, 3)}`);
+      await page.close();
+    }
+    // If the words never come, the wardrobe still does.
+    const page = await context.newPage();
+    await page.route("**/locale/readings-v1.js*", (route) => route.abort());
+    await page.goto(`${baseUrl}/?reading=ja`, { waitUntil: "commit" });
+    await page.waitForFunction(() => Boolean(assets.catalog));
+    await context.close();
+  });
+
   await check("a placement survives a language change on a slow connection", async () => {
     const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
