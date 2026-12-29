@@ -419,8 +419,12 @@ $('message').replaceChildren(loadingLine);
 for(const f of [fitDog,fitGuest])for(const k of types)fitOne(f,k);
 // A piece the visitor moved, or one restored after a language change, keeps its place when the wardrobe arrives.
 function moved(f,k){const kept=f.fit[k];fitOne(f,k);const untouched=String(f.fit[k])===String(kept);f.fit[k]=kept;return !untouched}
-const basicLoad=portraits.then(()=>Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]})));
-const artLoad=portraits.then(()=>Promise.all([basicLoad,...['salon','couture','profile25','pendants'].map(n=>load('atelier-catalog/'+n+'.webp'))])).then(([all,sheet,front,profile,chains])=>{
+// Ten languages arrive as a word table after the page opens. Let the words in before the wardrobe, for six seconds at most.
+const awaitingWords=/^(zh-hans|zh-hant|ja|ko|de|tr|fa|eo|la|tok)$/i.test(new URLSearchParams(location.search).get('reading')||'');
+const wordsReady=awaitingWords?new Promise(done=>{const began=performance.now();(function look(){if(window.cndReadingData||performance.now()-began>6000)done();else setTimeout(look,60)})()}):Promise.resolve();
+const wardrobeTurn=Promise.all([portraits,wordsReady]);
+const basicLoad=wardrobeTurn.then(()=>Promise.all(names.map(async n=>{const im=await load('atelier-catalog/'+n+'.webp'),[cols,rows]=sheets[n];return [n,Array.from({length:cols*rows},(_,i)=>isolate(im,i%cols,Math.floor(i/cols),cols,rows,n))]})));
+const artLoad=wardrobeTurn.then(()=>Promise.all([basicLoad,...['salon','couture','profile25','pendants'].map(n=>load('atelier-catalog/'+n+'.webp'))])).then(([all,sheet,front,profile,chains])=>{
  const atlas=Object.fromEntries(all);
  for(const [name,offset,side] of [['cloth',0,false],['front',6,false],['profile',0,true],['side',6,true]]){
    atlas[name]=atlas[name].map((im,i)=>tailor(im,i+offset,side));
@@ -434,7 +438,7 @@ const artLoad=portraits.then(()=>Promise.all([basicLoad,...['salon','couture','p
  atlas.pigment=Array.from({length:25},(_,i)=>eyeAccent(i));
  return Object.entries(atlas);
 });
-portraits.then(([dog,spaniel])=>Promise.all([dog,spaniel,load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad])).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
+wardrobeTurn.then(([[dog,spaniel]])=>Promise.all([dog,spaniel,load('dog-cut.webp'),load('spaniel-cut.webp').catch(()=>null),load('atelier-catalog/dog-side.webp').catch(()=>null),load('atelier-catalog/spaniel-front.webp').catch(()=>null),artLoad])).then(([dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,all])=>{
  const settled=[fitDog,fitGuest].flatMap(f=>types.filter(k=>!moved(f,k)).map(k=>[f,k]));
  Object.assign(assets,{dog,spaniel,dogCut,spanielCut,dogSide,spanielFront,spanielRight:horizontalFlip(spaniel),spanielCutRight:horizontalFlip(spanielCut),dogRight:horizontalFlip(dogSide),catalog:Object.fromEntries(all)});for(const [f,k] of settled)fitOne(f,k);controls();refresh();if(loadingLine.isConnected)$('message').textContent=t('140 pieces ready. Choose a portrait angle, then try an item.','١٤٠ قطعة جاهزة. اختَر زاوية الصورة وجرّب القطع.');
 }).catch(e=>{$('message').textContent=t('The wardrobe assets did not load. Reload to try again.','ما تحمّلت قطع الأزياء. جرّب تحدّث الصفحة.');console.error(e)});
