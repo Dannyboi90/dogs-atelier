@@ -16,6 +16,14 @@ test('rejects non-image, truncated, and oversized inputs before decoding',async(
  assert.equal(await PhotoSafety.check(file('PNG').slice(0,19)),false);
  assert.equal(await PhotoSafety.check({size:32*1024*1024+1,slice(){throw Error('should not read');}}),false);
 });
+test('rejects a photo that was cut short, and allows extra data after a whole one',async()=>{
+ for(const type of ['JPEG','PNG','WEBP']){
+  const data=Buffer.from(fixtures[type],'base64');
+  assert.equal(await PhotoSafety.check(new Blob([data,'extra data some phones add'])),true,`${type} with extra data`);
+  for(const missing of [3,Math.ceil(data.length/10)])
+   assert.equal(await PhotoSafety.check(new Blob([data.subarray(0,data.length-missing)])),false,`${type} without its last ${missing} bytes`);
+ }
+});
 test('rejects dimensions outside the photo import budget',async()=>{
  const data=Buffer.from(fixtures.PNG,'base64');
  data.writeUInt32BE(11900,16);data.writeUInt32BE(12000,20);

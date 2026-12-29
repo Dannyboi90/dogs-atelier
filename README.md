@@ -97,6 +97,10 @@ The published route matrix is `/`, `/dress-your-pet/` and `/lyrics/` in English,
 
 When Daniel and Dog arrive, the page becomes its own scroll area above their strip. The shared rule in `field/site.css` anchors everything on the page to that area. Without it, a visually hidden status line can stick out below, the window behind the page stays scrolled, and half the screen goes blank. `field/site.css` is the same file on all three sites, so change it on all three.
 
+### Dark mode
+
+The pages paint buttons, menus, and fields white, and dark mode turns the text light. `majlis/accessibility.css` gives those controls a dark surface in dark mode. If you add a control with its own background, check it in both modes. The browser checks scan every page in both.
+
 ### Loading order
 
 The wardrobe is several megabytes, so the page loads it in stages:
