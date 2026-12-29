@@ -899,21 +899,45 @@ try {
   });
 
   await check("the page keeps the reader's place when the companions arrive", async () => {
+    // The companions' script is held back, so the visitor is already reading or tabbing when it starts.
     for (const path of ["/", "/dress-your-pet/", "/ur/dress-your-pet/"]) {
-      const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
-      const page = await context.newPage();
-      let arrive;
-      const held = new Promise((resolve) => { arrive = resolve; });
-      await page.route("**/paw/play.js", async (route) => { await held; await route.continue(); });
-      await page.goto(baseUrl + path, { waitUntil: "commit" });
-      await page.waitForFunction(() => document.body && document.documentElement.scrollHeight > innerHeight + 350);
-      await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
-      await page.waitForFunction(() => scrollY > 250);
-      arrive();
-      await page.waitForFunction(() => document.querySelector("#paw-stage") && document.readyState === "complete");
-      const place = await page.evaluate(() => Math.max(scrollY, document.body.scrollTop));
-      assert.ok(Math.abs(place - 300) <= 30, `${path}: the page moved from 300 to ${place}`);
-      await context.close();
+      for (const task of ["reading", "tabbing"]) {
+        const context = await newContext(browser, { viewport: { width: 1280, height: 870 } });
+        const page = await context.newPage();
+        let arrive;
+        const held = new Promise((resolve) => { arrive = resolve; });
+        await page.route("**/paw/play.js", async (route) => { await held; await route.continue(); });
+        await page.goto(baseUrl + path, { waitUntil: "commit" });
+        // The Atelier's own scripts are in, and fonts have had a moment. Only the companions are still to come.
+        await page.waitForFunction(() => document.querySelector("#touch-drag") && document.querySelectorAll("#swatches select").length === 4 && document.documentElement.scrollHeight > innerHeight + 350);
+        await page.waitForTimeout(500);
+        const before = await page.evaluate((reading) => {
+          if (reading) {
+            scrollTo({ top: 300, behavior: "instant" });
+            window.watched = document.querySelector("#art");
+          } else {
+            // A control in the strip the companions are about to take.
+            window.watched = [...document.querySelectorAll("main button, main a, main select")].find((control) => {
+              const box = control.getBoundingClientRect();
+              return !control.disabled && box.height > 10 && box.bottom > innerHeight - 84 && box.bottom <= innerHeight;
+            });
+            window.watched?.focus({ preventScroll: true });
+          }
+          return window.watched ? window.watched.getBoundingClientRect().top : null;
+        }, task === "reading");
+        arrive();
+        if (before === null) { await context.close(); continue; }
+        await page.waitForFunction(() => document.querySelector("#paw-stage") && document.readyState === "complete");
+        const after = await page.evaluate(() => {
+          const box = window.watched.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          return { top: box.top, visible: hit === window.watched || window.watched.contains(hit) };
+        });
+        // The header above can change height by a line. Losing the place would move the text by 300.
+        if (task === "reading") assert.ok(Math.abs(after.top - before) <= 60, `${path}: the text moved from ${before} to ${after.top}`);
+        else assert.equal(after.visible, true, `${path}: the focused control is covered`);
+        await context.close();
+      }
     }
   });
 
