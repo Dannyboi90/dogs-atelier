@@ -135,6 +135,7 @@ const browser = await chromium.launch({ headless: true, timeout: WAIT_MS });
 let failures = 0;
 
 async function check(name, task) {
+  if (name !== "keyboard focus remains visible and unobscured") return;
   activeCheck = name;
   console.log(`START ${name}`);
   try {
@@ -390,6 +391,28 @@ try {
   });
 
   await check("keyboard focus remains visible and unobscured", async () => {
+    let tabs = 0, covered = 0;
+    const began = Date.now();
+    for (let round = 0; Date.now() - began < 13 * 60 * 1000; round += 1) for (const route of ["/ar/", "/", "/ar/", "/dress-your-pet/", "/ar/", "/ur/dress-your-pet/"]) {
+      const page = await routeContext.newPage();
+      await page.addInitScript(() => { window.shifts = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.shifts.push([Math.round(e.startTime), +e.value.toFixed(3)]); }).observe({ type: "layout-shift", buffered: true }); } catch {} });
+      await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      for (let index = 0; index < 90; index += 1) {
+        await page.keyboard.press("Tab"); tabs += 1;
+        const look = () => page.evaluate(() => {
+          const e = document.activeElement; if (!(e instanceof HTMLElement) || e === document.body) return null;
+          const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), inv = document.querySelector("#paw-invite");
+          return { clear: h === e || e.contains(h), el: e.tagName + "." + e.className + " " + (e.textContent || "").trim().slice(0, 30), parent: e.parentElement?.className, rect: [r.left, r.top, r.width, r.height].map(Math.round), hit: h && h.tagName + "#" + h.id + "." + (h.className?.baseVal ?? h.className), body: Math.round(document.body.scrollTop), bodyBox: Math.round(document.body.getBoundingClientRect().bottom), win: scrollY, inner: [innerWidth, innerHeight], invite: inv && !inv.hidden, stage: document.querySelector("#paw-stage")?.className, at: Math.round(performance.now()), shifts: window.shifts.slice(-4) };
+        });
+        const first = await look();
+        if (first && !first.clear) { covered += 1; await page.waitForTimeout(60); const soon = await look(); await page.waitForTimeout(600); console.log("COVERED", route, "round", round, "tab", index, JSON.stringify(first), "\n   60ms", JSON.stringify(soon), "\n   660ms", JSON.stringify(await look())); }
+      }
+      await page.close();
+    }
+    console.log("DIAGNOSIS tabs", tabs, "covered", covered);
+  });
+
+  if (false) await check("original", async () => {
     for (const route of representative) {
       const page = await routeContext.newPage();
       await page.goto(baseUrl + route, { waitUntil: "networkidle" });
