@@ -424,12 +424,20 @@ try {
             visible: rect.width > 0 && rect.height > 0,
             unobscured: hit === element || element.contains(hit),
             companionOverlap,
+            // This check has failed once without a trace. If it does again, the message says what was in the way.
+            scene: JSON.stringify({
+              tab: `${element.tagName}.${element.className} ${(element.textContent || "").trim().slice(0, 24)}`,
+              at: [rect.left, rect.top, rect.width, rect.height].map(Math.round),
+              under: hit && `${hit.tagName}#${hit.id}`,
+              page: Math.round(document.body.scrollTop), window: Math.round(scrollY),
+              invitation: document.querySelector("#paw-invite")?.hidden === false, ms: Math.round(performance.now()),
+            }),
           };
         });
         if (focus) {
-          assert.equal(focus.visible, true, `${route}: #${focus.id}`);
-          assert.equal(focus.unobscured, true, `${route}: #${focus.id}`);
-          assert.equal(focus.companionOverlap, false, `${route}: #${focus.id}`);
+          assert.equal(focus.visible, true, `${route}: #${focus.id} ${focus.scene}`);
+          assert.equal(focus.unobscured, true, `${route}: #${focus.id} ${focus.scene}`);
+          assert.equal(focus.companionOverlap, false, `${route}: #${focus.id} ${focus.scene}`);
         }
       }
       await page.close();
