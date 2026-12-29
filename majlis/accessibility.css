@@ -11,6 +11,7 @@
 /* Only the portrait needs an opaque backdrop. */
 #paw-stage canvas,#paw-error canvas{background:transparent}
 #pick{min-width:0;max-width:100%;text-overflow:ellipsis}
+.framebar label>#rack{margin-inline-start:.45rem;max-width:100%}
 /* Closed details can still report child rectangles during layout in Chromium.
    Keep collapsed links out of the companion's collision calculations. */
 details.sound:not([open]) > :not(summary){display:none}
@@ -36,3 +37,9 @@ details.sound:not([open]) > :not(summary){display:none}
 @media(max-width:700px){#message{min-block-size:3.2em}}
 /* On phones the portrait's box isn't sticky, so it has to anchor the ring that marks the erasing spot itself. */
 @media(max-width:710px){.stage.panel{position:relative;top:auto}}
+/* In dark mode the text turns light, so buttons, menus and fields need a dark surface under it. */
+@media(prefers-color-scheme:dark){
+ html body main :is(button,select,input[type=text],input[type=search]):not(.primary,[aria-pressed=true]){background:var(--field-wash);color:var(--field-ink);border-color:#b79b6a}
+ html body main select option{background:var(--field-surface);color:var(--field-ink)}
+ html body main .label{color:var(--field-dot)}
+}

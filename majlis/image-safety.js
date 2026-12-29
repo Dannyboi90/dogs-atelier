@@ -33,11 +33,32 @@ const PhotoSafety=(()=>{
   }
   return null;
  }
+ // Browsers open a photo that was cut short and leave the rest blank. Its own structure says whether the end is there.
+ // Extra data after the picture is fine: many phones add some.
+ function whole(b){
+  const view=new DataView(b.buffer,b.byteOffset,b.byteLength),n=b.length;
+  if(b[0]===137){
+   for(let i=8;i+12<=n;){const last=view.getUint32(i+4)===0x49454e44;i+=12+view.getUint32(i);if(last)return i<=n;}
+   return false;
+  }
+  if(b[0]===82)return view.getUint32(4,true)+8<=n+1;
+  for(let i=2;i+1<n;){
+   if(b[i]!==255){i++;continue;}
+   const tag=b[i+1];
+   if(tag===217)return true;
+   if(tag===255){i++;continue;}
+   if(tag<2||(tag>=208&&tag<=216)){i+=2;continue;}
+   if(i+3>=n)return false;
+   i+=2+view.getUint16(i+2);
+  }
+  return false;
+ }
  async function check(file){
   if(!file||file.size<=0||file.size>maxBytes)return false;
   try {
    const d=dimensions(await file.slice(0,maxHeader).arrayBuffer());
-   return !!d&&d.every(n=>Number.isInteger(n)&&n>0&&n<=maxSide)&&d[0]*d[1]<=maxPixels;
+   if(!d||!d.every(n=>Number.isInteger(n)&&n>0&&n<=maxSide)||d[0]*d[1]>maxPixels)return false;
+   return whole(new Uint8Array(await file.arrayBuffer()));
   } catch {return false;}
  }
  return Object.freeze({check});

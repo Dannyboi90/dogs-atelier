@@ -778,6 +778,15 @@ function dismissHint(){
  if(restore)dan.focus({preventScroll:true});
  hintAt=performance.now()+42000+Math.random()*23000;
 }
+// On a narrow screen the invitation floats over the page. It gives way when a keyboard visitor moves on,
+// so it never sits on the control they land on.
+function yieldToKeyboard(){
+ const control=document.activeElement;
+ if(invite.hidden||!control||control===document.body||stage.contains(control)||!control.matches(':focus-visible'))return;
+ if(invite.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top)dismissHint();
+}
+document.addEventListener('focusin',yieldToKeyboard);
+document.addEventListener('scroll',yieldToKeyboard,{capture:true,passive:true});
 function hints(now){
  if(!invite.hidden){
   if(now>expires&&!invite.matches(':focus,:hover'))dismissHint();

@@ -41,6 +41,7 @@ body.lab-paper{margin:0;font:1rem/1.6 var(--cnd-font);background:var(--cnd-page)
 .study-sheet output[lang=en]{max-height:15rem;overflow:auto}
 .study-actions{display:flex;gap:.7rem 1.3rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}
 .study-actions a{color:var(--cnd-blue-dark);min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+html body:has(#cnd-extra-nav) .study-actions a.study-go{color:var(--cnd-page)}
 .study-actions .study-go{border-radius:2rem;background:var(--cnd-ink);color:var(--cnd-page);padding:.5rem 1rem}
 .study-actions a[hidden]{display:none}
 @media(max-width:740px){#cnd-lab-page{grid-template-columns:100%;margin-top:1.4rem}.study-intro img{display:none}.study-intro p{margin-bottom:0}}

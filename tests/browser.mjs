@@ -264,9 +264,12 @@ try {
 
   await check("all published routes pass WCAG 2.2 AA automated checks", async () => {
     const violations = [];
-    for (const route of routes) {
+    // Both color modes, with folded sections open: a scan of the light page alone missed unreadable dark-mode buttons.
+    for (const [colorScheme, route] of ["light", "dark"].flatMap((scheme) => routes.map((route) => [scheme, route]))) {
       const page = await routeContext.newPage();
+      await page.emulateMedia({ colorScheme });
       await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+      await page.evaluate(() => { for (const section of document.querySelectorAll("main details")) section.open = true; });
       const result = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -274,6 +277,7 @@ try {
       if (blocking.length) {
         violations.push({
           route,
+          colorScheme,
           rules: blocking.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })),
         });
       }
@@ -420,15 +424,45 @@ try {
             visible: rect.width > 0 && rect.height > 0,
             unobscured: hit === element || element.contains(hit),
             companionOverlap,
+            // This check has failed once without a trace. If it does again, the message says what was in the way.
+            scene: JSON.stringify({
+              tab: `${element.tagName}.${element.className} ${(element.textContent || "").trim().slice(0, 24)}`,
+              at: [rect.left, rect.top, rect.width, rect.height].map(Math.round),
+              under: hit && `${hit.tagName}#${hit.id}`,
+              page: Math.round(document.body.scrollTop), window: Math.round(scrollY),
+              invitation: document.querySelector("#paw-invite")?.hidden === false, ms: Math.round(performance.now()),
+            }),
           };
         });
         if (focus) {
-          assert.equal(focus.visible, true, `${route}: #${focus.id}`);
-          assert.equal(focus.unobscured, true, `${route}: #${focus.id}`);
-          assert.equal(focus.companionOverlap, false, `${route}: #${focus.id}`);
+          assert.equal(focus.visible, true, `${route}: #${focus.id} ${focus.scene}`);
+          assert.equal(focus.unobscured, true, `${route}: #${focus.id} ${focus.scene}`);
+          assert.equal(focus.companionOverlap, false, `${route}: #${focus.id} ${focus.scene}`);
         }
       }
       await page.close();
+    }
+  });
+
+  await check("the invitation gives way to a keyboard visitor on a narrow screen", async () => {
+    // Where the invitation goes depends on where Daniel stands and how long its wording is.
+    // Extra width stands in for a long wording, so it always has to float here.
+    const context = await newContext(browser, { viewport: { width: 390, height: 700 } });
+    try {
+      for (const route of ["/lyrics/"]) {
+        const page = await context.newPage();
+        await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+        await page.evaluate(() => { document.querySelector("#paw-invite").style.minWidth = "300px"; });
+        await page.locator("#paw-invite").waitFor({ state: "visible" });
+        const floating = await page.evaluate(() => document.querySelector("#paw-invite").getBoundingClientRect().bottom <= document.querySelector("#paw-stage").getBoundingClientRect().top);
+        assert.equal(floating, true, `${route}: the invitation should float above the strip at this width`);
+        await page.keyboard.press("Tab");
+        const after = await page.evaluate(() => ({ focused: document.activeElement !== document.body, hidden: document.querySelector("#paw-invite").hidden }));
+        assert.deepEqual(after, { focused: true, hidden: true }, route);
+        await page.close();
+      }
+    } finally {
+      await bounded(context.close(), "close invitation context");
     }
   });
 
