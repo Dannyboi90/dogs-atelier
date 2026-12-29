@@ -898,6 +898,25 @@ try {
     await context.close();
   });
 
+  await check("the page keeps the reader's place when the companions arrive", async () => {
+    for (const path of ["/", "/dress-your-pet/", "/ur/dress-your-pet/"]) {
+      const context = await newContext(browser, { viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      let arrive;
+      const held = new Promise((resolve) => { arrive = resolve; });
+      await page.route("**/paw/play.js", async (route) => { await held; await route.continue(); });
+      await page.goto(baseUrl + path, { waitUntil: "commit" });
+      await page.waitForFunction(() => document.body && document.documentElement.scrollHeight > innerHeight + 350);
+      await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
+      await page.waitForFunction(() => scrollY > 250);
+      arrive();
+      await page.waitForFunction(() => document.querySelector("#paw-stage") && document.readyState === "complete");
+      const place = await page.evaluate(() => Math.max(scrollY, document.body.scrollTop));
+      assert.ok(Math.abs(place - 300) <= 30, `${path}: the page moved from 300 to ${place}`);
+      await context.close();
+    }
+  });
+
   await check("invalid photos are rejected without opening external requests", async () => {
     for (const route of atelierRoutes) {
       const page = await routeContext.newPage();
