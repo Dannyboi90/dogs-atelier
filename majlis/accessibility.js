@@ -176,6 +176,8 @@ function monitorFile(input,ready){
 function readyPet(){return $('autoCut').disabled?null:$('autoCut')}
 function readySelf(){return $('download').disabled?null:$('download')}
 for(const [id,ready] of [['petfile',readyPet],['selffile',readySelf]])$(id).addEventListener('change',()=>monitorFile($(id),ready));
+// A photo picked while the page was still starting had no listener yet. Hand it over now.
+for(const id of ['petfile','selffile'])if($(id).files.length)$(id).dispatchEvent(new Event('change',{bubbles:true}));
 $('openCamera').addEventListener('click',()=>{
  const check=()=>{
   if(!$('takeCamera').hidden){$('takeCamera').focus();announce(strings().camera);return}
@@ -341,7 +343,8 @@ function sync(){
  button.textContent=words()[touchMode?1:0];
  const code=lang(),tag=code==='zh-hans'?'zh-Hans':code==='zh-hant'?'zh-Hant':code;
  for(const el of [button,help]){el.lang=tag;el.dir=['ar','ur','fa'].includes(code)?'rtl':'ltr'}
- help.hidden=!enabled||button.hidden;help.textContent=words()[touchMode?3:2];
+ // While the wardrobe is loading the tip is already shown, so nothing jumps when it arrives.
+ help.hidden=(!enabled&&!!assets.catalog)||button.hidden;help.textContent=words()[touchMode?3:2];
  art.dataset.directAvailable=String(enabled);
  art.dataset.directDrag=String(enabled&&touchMode);
 }

@@ -106,3 +106,4 @@ Object.assign(localeStrings, {
   "Iris violet petals": "Okvětní lístky · Kosatcová fialová",
   "Moonlit petals": "Okvětní lístky · Měsíční svit"
 });
+Object.assign(localeStrings,{"Unpacking the wardrobe. Dog doesn’t travel light.":"Vybalujeme šatník. Dog nikdy necestuje nalehko."});

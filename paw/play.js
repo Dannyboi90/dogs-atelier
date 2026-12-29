@@ -330,7 +330,13 @@ stage.innerHTML='<canvas class="prop" width="50" height="45"></canvas><button cl
 dialog.innerHTML='<canvas aria-hidden="true"></canvas><section hidden class="screen"><strong dir="ltr">:3</strong><p id="paw-why"></p><p></p><small dir="ltr">DOG_OS · TOO_MANY_PETS</small><button></button></section>';
 dialog.setAttribute('aria-labelledby','paw-why');
 dialog.tabIndex=-1;
+// Once the companions have their strip, the page scrolls inside <body> instead of the window.
+// Carry the reader's place across, or a page that was already scrolled jumps back to the top.
+// A focused control the visitor could see must also stay in view when the strip takes the bottom edge.
+const readingPlace=window.scrollY, focused=document.activeElement, focusedBox=focused&&focused!==document.body?focused.getBoundingClientRect():null;
 document.body.append(stage,dialog);
+if(readingPlace>0)document.body.scrollTo({top:readingPlace,behavior:'instant'});
+if(focusedBox&&focusedBox.bottom>0&&focusedBox.top<innerHeight)focused.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 if(!document.body.hasAttribute('tabindex'))document.body.tabIndex=-1;
 const $=s=>stage.querySelector(s), dan=$('#paw-dan'), dog=$('#paw-dog'), talk=$('.talk'), live=$('.paw-live'), prop=$('.prop'), tools=$('.tools'), gear=$('.gear'), toggle=$('#paw-menu'), pause=$('#paw-pause'), mute=$('#paw-sound'), hide=$('#paw-hide'), screen=dialog.querySelector('section'), ok=dialog.querySelector('button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

@@ -269,3 +269,52 @@ test("Arabic visible wordmark text is included in its accessible name", async ()
     assert.doesNotMatch(html, /aria-label="رئيسية كات نيمد دوغ"/);
   }
 });
+
+test("every status message is worded in all twenty editions", async () => {
+  const messages = new Set();
+  for (const path of ["majlis/fit.js", "majlis/unified.js"]) {
+    const source = await readFile(new URL(path, root), "utf8");
+    for (const [, , english, arabic] of source.matchAll(/(tell\(|\$\('message'\)\.textContent=t\(|createTextNode\(t\()'([^']+)','([^']+)'/g)) {
+      assert.match(arabic, /[\u0600-\u06ff]/, `${path}: Arabic for ${english}`);
+      messages.add(english);
+    }
+  }
+  assert.ok(messages.size >= 13, `found only ${messages.size} messages`);
+  const missing = [];
+  for (const locale of ["es", "cs", "fr", "hi", "it", "pt", "ru", "ur"]) {
+    const [path, name] = locale === "es" ? ["es/majlis/es.js", "spanishStrings"] : [`${locale}/majlis/strings.js`, "localeStrings"];
+    const table = runInNewContext(`${await readFile(new URL(path, root), "utf8")}\n;${name}`, {});
+    for (const english of messages) if (!table[english]?.trim() || table[english] === english) missing.push(`${locale}: ${english}`);
+  }
+  const page = { window: {} };
+  runInNewContext(await readFile(new URL("locale/readings-v1.js", root), "utf8"), page);
+  const { src, dict } = page.window.cndReadingData;
+  assert.equal(Object.keys(dict).length, 10);
+  const editions = await readFile(new URL("locale/editions.js", root), "utf8");
+  for (const [reading, words] of Object.entries(dict)) {
+    assert.equal(words.length, src.length, reading);
+    for (const english of messages) {
+      const index = src.indexOf(english);
+      if (index < 0 ? !editions.includes(JSON.stringify(english)) : !words[index].trim() || words[index] === english) missing.push(`${reading}: ${english}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("Dog's portrait loads before the wardrobe, from the lighter pictures", async () => {
+  for (const locale of locales.filter((value) => value !== "ar")) {
+    const path = locale ? `${locale}/majlis/fit.js` : "majlis/fit.js";
+    const source = await readFile(new URL(path, root), "utf8");
+    assert.match(source, /portrait\('dog','dog-portrait\.webp'\)/, path);
+    assert.match(source, /const basicLoad=portraits\.then\(/, path);
+    assert.match(source, /const artLoad=portraits\.then\(/, path);
+    assert.doesNotMatch(source, /load\('dog\.webp'\)|\.png'\)/, path);
+  }
+  const { size: portrait } = await stat(new URL("majlis/dog-portrait.webp", root));
+  assert.ok(portrait < 400_000, `Dog's portrait is ${portrait} bytes`);
+  for (const sheet of ["couture", "pendants", "profile25", "salon"]) {
+    const light = await stat(new URL(`majlis/atelier-catalog/${sheet}.webp`, root));
+    const master = await stat(new URL(`majlis/atelier-catalog/${sheet}.png`, root));
+    assert.ok(light.size < master.size / 2, sheet);
+  }
+});
