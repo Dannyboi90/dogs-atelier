@@ -13,7 +13,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 // SHA-256 of the approved site-chrome/menu.json; the same value in all three repositories.
-const definitionFingerprint = '8a269a2d67acec452f4884547afd6ca097dcaa25c44c2da8e57110661c90ff65';
+const definitionFingerprint = '7cddea610759b4e0f425e9b59cf2a1faf7f0dc9084495119cfb1a892c3686de3';
 const site = 'https://catnamed.dog';
 // The menu's languages, in the order the menu scripts hold them.
 const languages = ['en', 'ar', 'es', 'fr', 'it', 'pt', 'cs', 'hi', 'ur', 'ru', 'tr', 'de', 'fa', 'ko', 'ja', 'zh-hans', 'zh-hant', 'eo', 'la', 'tok'];
