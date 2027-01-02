@@ -84,7 +84,7 @@
        "href": "https://catnamed.dog/paint-with-dog/"
       },
       {
-       "label": "Build with Dog",
+       "label": "The World as Dog Sees It",
        "href": "https://catnamed.dog/build-with-dog/"
       },
       {
@@ -120,6 +120,10 @@
       {
        "label": "The Art of Holding a Room",
        "href": "https://catnamed.dog/public-speaking/"
+      },
+      {
+       "label": "Building with Dog",
+       "href": "https://catnamed.dog/building-with-dog/"
       }
      ]
     }
@@ -206,7 +210,7 @@
        "href": "https://catnamed.dog/paint-with-dog/"
       },
       {
-       "label": "Build with Dog",
+       "label": "The World as Dog Sees It",
        "href": "https://catnamed.dog/build-with-dog/"
       },
       {
@@ -242,6 +246,10 @@
       {
        "label": "The Art of Holding a Room",
        "href": "https://catnamed.dog/public-speaking/"
+      },
+      {
+       "label": "Building with Dog",
+       "href": "https://catnamed.dog/building-with-dog/"
       }
      ]
     },
@@ -334,7 +342,7 @@
        "href": "https://catnamed.dog/ar/paint-with-dog/"
       },
       {
-       "label": "ابنِ مع دوغ",
+       "label": "الدنيا بعيون دوغ",
        "href": "https://catnamed.dog/ar/build-with-dog/"
       },
       {
@@ -370,6 +378,10 @@
       {
        "label": "فن شدّ انتباه الجمهور",
        "href": "https://catnamed.dog/ar/public-speaking/"
+      },
+      {
+       "label": "نبني مع دوغ",
+       "href": "https://catnamed.dog/ar/building-with-dog/"
       }
      ]
     }
@@ -456,7 +468,7 @@
        "href": "https://catnamed.dog/ar/paint-with-dog/"
       },
       {
-       "label": "ابنِ مع دوغ",
+       "label": "الدنيا بعيون دوغ",
        "href": "https://catnamed.dog/ar/build-with-dog/"
       },
       {
@@ -492,6 +504,10 @@
       {
        "label": "فن شدّ انتباه الجمهور",
        "href": "https://catnamed.dog/ar/public-speaking/"
+      },
+      {
+       "label": "نبني مع دوغ",
+       "href": "https://catnamed.dog/ar/building-with-dog/"
       }
      ]
     },
@@ -584,7 +600,7 @@
        "href": "https://catnamed.dog/es/paint-with-dog/"
       },
       {
-       "label": "Construye con Dog",
+       "label": "El mundo según Dog",
        "href": "https://catnamed.dog/es/build-with-dog/"
       },
       {
@@ -620,6 +636,10 @@
       {
        "label": "El arte de cautivar al público",
        "href": "https://catnamed.dog/es/public-speaking/"
+      },
+      {
+       "label": "Construye con Dog",
+       "href": "https://catnamed.dog/es/building-with-dog/"
       }
      ]
     }
@@ -706,7 +726,7 @@
        "href": "https://catnamed.dog/es/paint-with-dog/"
       },
       {
-       "label": "Construye con Dog",
+       "label": "El mundo según Dog",
        "href": "https://catnamed.dog/es/build-with-dog/"
       },
       {
@@ -742,6 +762,10 @@
       {
        "label": "El arte de cautivar al público",
        "href": "https://catnamed.dog/es/public-speaking/"
+      },
+      {
+       "label": "Construye con Dog",
+       "href": "https://catnamed.dog/es/building-with-dog/"
       }
      ]
     },
@@ -834,7 +858,7 @@
        "href": "https://catnamed.dog/fr/paint-with-dog/"
       },
       {
-       "label": "Construis avec Dog",
+       "label": "Le monde vu par Dog",
        "href": "https://catnamed.dog/fr/build-with-dog/"
       },
       {
@@ -870,6 +894,10 @@
       {
        "label": "L’art de captiver un auditoire",
        "href": "https://catnamed.dog/fr/public-speaking/"
+      },
+      {
+       "label": "Construire avec Dog",
+       "href": "https://catnamed.dog/fr/building-with-dog/"
       }
      ]
     }
@@ -956,7 +984,7 @@
        "href": "https://catnamed.dog/fr/paint-with-dog/"
       },
       {
-       "label": "Construis avec Dog",
+       "label": "Le monde vu par Dog",
        "href": "https://catnamed.dog/fr/build-with-dog/"
       },
       {
@@ -992,6 +1020,10 @@
       {
        "label": "L’art de captiver un auditoire",
        "href": "https://catnamed.dog/fr/public-speaking/"
+      },
+      {
+       "label": "Construire avec Dog",
+       "href": "https://catnamed.dog/fr/building-with-dog/"
       }
      ]
     },
@@ -1084,7 +1116,7 @@
        "href": "https://catnamed.dog/it/paint-with-dog/"
       },
       {
-       "label": "Costruisci con Dog",
+       "label": "Il mondo visto da Dog",
        "href": "https://catnamed.dog/it/build-with-dog/"
       },
       {
@@ -1120,6 +1152,10 @@
       {
        "label": "L’arte di catturare l’attenzione del pubblico",
        "href": "https://catnamed.dog/it/public-speaking/"
+      },
+      {
+       "label": "Costruire con Dog",
+       "href": "https://catnamed.dog/it/building-with-dog/"
       }
      ]
     }
@@ -1206,7 +1242,7 @@
        "href": "https://catnamed.dog/it/paint-with-dog/"
       },
       {
-       "label": "Costruisci con Dog",
+       "label": "Il mondo visto da Dog",
        "href": "https://catnamed.dog/it/build-with-dog/"
       },
       {
@@ -1242,6 +1278,10 @@
       {
        "label": "L’arte di catturare l’attenzione del pubblico",
        "href": "https://catnamed.dog/it/public-speaking/"
+      },
+      {
+       "label": "Costruire con Dog",
+       "href": "https://catnamed.dog/it/building-with-dog/"
       }
      ]
     },
@@ -1334,7 +1374,7 @@
        "href": "https://catnamed.dog/pt/paint-with-dog/"
       },
       {
-       "label": "Construa com Dog",
+       "label": "O mundo pelos olhos de Dog",
        "href": "https://catnamed.dog/pt/build-with-dog/"
       },
       {
@@ -1370,6 +1410,10 @@
       {
        "label": "A arte de prender a atenção do público",
        "href": "https://catnamed.dog/pt/public-speaking/"
+      },
+      {
+       "label": "Construindo com Dog",
+       "href": "https://catnamed.dog/pt/building-with-dog/"
       }
      ]
     }
@@ -1456,7 +1500,7 @@
        "href": "https://catnamed.dog/pt/paint-with-dog/"
       },
       {
-       "label": "Construa com Dog",
+       "label": "O mundo pelos olhos de Dog",
        "href": "https://catnamed.dog/pt/build-with-dog/"
       },
       {
@@ -1492,6 +1536,10 @@
       {
        "label": "A arte de prender a atenção do público",
        "href": "https://catnamed.dog/pt/public-speaking/"
+      },
+      {
+       "label": "Construindo com Dog",
+       "href": "https://catnamed.dog/pt/building-with-dog/"
       }
      ]
     },
@@ -1584,7 +1632,7 @@
        "href": "https://catnamed.dog/cs/paint-with-dog/"
       },
       {
-       "label": "Stavěj s Dog",
+       "label": "Svět očima kočky Dog",
        "href": "https://catnamed.dog/cs/build-with-dog/"
       },
       {
@@ -1620,6 +1668,10 @@
       {
        "label": "Umění zaujmout publikum",
        "href": "https://catnamed.dog/cs/public-speaking/"
+      },
+      {
+       "label": "Stavíme s Dog",
+       "href": "https://catnamed.dog/cs/building-with-dog/"
       }
      ]
     }
@@ -1706,7 +1758,7 @@
        "href": "https://catnamed.dog/cs/paint-with-dog/"
       },
       {
-       "label": "Stavěj s Dog",
+       "label": "Svět očima kočky Dog",
        "href": "https://catnamed.dog/cs/build-with-dog/"
       },
       {
@@ -1742,6 +1794,10 @@
       {
        "label": "Umění zaujmout publikum",
        "href": "https://catnamed.dog/cs/public-speaking/"
+      },
+      {
+       "label": "Stavíme s Dog",
+       "href": "https://catnamed.dog/cs/building-with-dog/"
       }
      ]
     },
@@ -1834,7 +1890,7 @@
        "href": "https://catnamed.dog/hi/paint-with-dog/"
       },
       {
-       "label": "डॉग के साथ बनाओ",
+       "label": "डॉग की नज़र से दुनिया",
        "href": "https://catnamed.dog/hi/build-with-dog/"
       },
       {
@@ -1870,6 +1926,10 @@
       {
        "label": "श्रोताओं को बाँधे रखने की कला",
        "href": "https://catnamed.dog/hi/public-speaking/"
+      },
+      {
+       "label": "डॉग के साथ बनाएँ",
+       "href": "https://catnamed.dog/hi/building-with-dog/"
       }
      ]
     }
@@ -1956,7 +2016,7 @@
        "href": "https://catnamed.dog/hi/paint-with-dog/"
       },
       {
-       "label": "डॉग के साथ बनाओ",
+       "label": "डॉग की नज़र से दुनिया",
        "href": "https://catnamed.dog/hi/build-with-dog/"
       },
       {
@@ -1992,6 +2052,10 @@
       {
        "label": "श्रोताओं को बाँधे रखने की कला",
        "href": "https://catnamed.dog/hi/public-speaking/"
+      },
+      {
+       "label": "डॉग के साथ बनाएँ",
+       "href": "https://catnamed.dog/hi/building-with-dog/"
       }
      ]
     },
@@ -2084,7 +2148,7 @@
        "href": "https://catnamed.dog/ur/paint-with-dog/"
       },
       {
-       "label": "ڈاگ کے ساتھ بناؤ",
+       "label": "ڈاگ کی نظر سے دنیا",
        "href": "https://catnamed.dog/ur/build-with-dog/"
       },
       {
@@ -2120,6 +2184,10 @@
       {
        "label": "سامعین کو متوجہ رکھنے کا فن",
        "href": "https://catnamed.dog/ur/public-speaking/"
+      },
+      {
+       "label": "ڈاگ کے ساتھ بنائیں",
+       "href": "https://catnamed.dog/ur/building-with-dog/"
       }
      ]
     }
@@ -2206,7 +2274,7 @@
        "href": "https://catnamed.dog/ur/paint-with-dog/"
       },
       {
-       "label": "ڈاگ کے ساتھ بناؤ",
+       "label": "ڈاگ کی نظر سے دنیا",
        "href": "https://catnamed.dog/ur/build-with-dog/"
       },
       {
@@ -2242,6 +2310,10 @@
       {
        "label": "سامعین کو متوجہ رکھنے کا فن",
        "href": "https://catnamed.dog/ur/public-speaking/"
+      },
+      {
+       "label": "ڈاگ کے ساتھ بنائیں",
+       "href": "https://catnamed.dog/ur/building-with-dog/"
       }
      ]
     },
@@ -2334,7 +2406,7 @@
        "href": "https://catnamed.dog/ru/paint-with-dog/"
       },
       {
-       "label": "Строй с Дог",
+       "label": "Мир глазами Дог",
        "href": "https://catnamed.dog/ru/build-with-dog/"
       },
       {
@@ -2370,6 +2442,10 @@
       {
        "label": "Искусство удерживать внимание зала",
        "href": "https://catnamed.dog/ru/public-speaking/"
+      },
+      {
+       "label": "Мастерская Дог",
+       "href": "https://catnamed.dog/ru/building-with-dog/"
       }
      ]
     }
@@ -2456,7 +2532,7 @@
        "href": "https://catnamed.dog/ru/paint-with-dog/"
       },
       {
-       "label": "Строй с Дог",
+       "label": "Мир глазами Дог",
        "href": "https://catnamed.dog/ru/build-with-dog/"
       },
       {
@@ -2492,6 +2568,10 @@
       {
        "label": "Искусство удерживать внимание зала",
        "href": "https://catnamed.dog/ru/public-speaking/"
+      },
+      {
+       "label": "Мастерская Дог",
+       "href": "https://catnamed.dog/ru/building-with-dog/"
       }
      ]
     },
@@ -2584,7 +2664,7 @@
        "href": "https://catnamed.dog/tr/paint-with-dog/"
       },
       {
-       "label": "Dog ile inşa et",
+       "label": "Dog’un Gözünden Dünya",
        "href": "https://catnamed.dog/tr/build-with-dog/"
       },
       {
@@ -2620,6 +2700,10 @@
       {
        "label": "Dinleyicinin Dikkatini Canlı Tutma Sanatı",
        "href": "https://catnamed.dog/tr/public-speaking/"
+      },
+      {
+       "label": "Dog ile Birlikte Yapıyoruz",
+       "href": "https://catnamed.dog/tr/building-with-dog/"
       }
      ]
     }
@@ -2706,7 +2790,7 @@
        "href": "https://catnamed.dog/tr/paint-with-dog/"
       },
       {
-       "label": "Dog ile inşa et",
+       "label": "Dog’un Gözünden Dünya",
        "href": "https://catnamed.dog/tr/build-with-dog/"
       },
       {
@@ -2742,6 +2826,10 @@
       {
        "label": "Dinleyicinin Dikkatini Canlı Tutma Sanatı",
        "href": "https://catnamed.dog/tr/public-speaking/"
+      },
+      {
+       "label": "Dog ile Birlikte Yapıyoruz",
+       "href": "https://catnamed.dog/tr/building-with-dog/"
       }
      ]
     },
@@ -2834,7 +2922,7 @@
        "href": "https://catnamed.dog/de/paint-with-dog/"
       },
       {
-       "label": "Baue mit Dog",
+       "label": "Die Welt aus Dogs Sicht",
        "href": "https://catnamed.dog/de/build-with-dog/"
       },
       {
@@ -2870,6 +2958,10 @@
       {
        "label": "Die Kunst, ein Publikum zu fesseln",
        "href": "https://catnamed.dog/de/public-speaking/"
+      },
+      {
+       "label": "Bauen mit Dog",
+       "href": "https://catnamed.dog/de/building-with-dog/"
       }
      ]
     }
@@ -2956,7 +3048,7 @@
        "href": "https://catnamed.dog/de/paint-with-dog/"
       },
       {
-       "label": "Baue mit Dog",
+       "label": "Die Welt aus Dogs Sicht",
        "href": "https://catnamed.dog/de/build-with-dog/"
       },
       {
@@ -2992,6 +3084,10 @@
       {
        "label": "Die Kunst, ein Publikum zu fesseln",
        "href": "https://catnamed.dog/de/public-speaking/"
+      },
+      {
+       "label": "Bauen mit Dog",
+       "href": "https://catnamed.dog/de/building-with-dog/"
       }
      ]
     },
@@ -3084,7 +3180,7 @@
        "href": "https://catnamed.dog/fa/paint-with-dog/"
       },
       {
-       "label": "با داگ بساز",
+       "label": "دنیا از نگاه داگ",
        "href": "https://catnamed.dog/fa/build-with-dog/"
       },
       {
@@ -3120,6 +3216,10 @@
       {
        "label": "هنر جلب توجه مخاطب",
        "href": "https://catnamed.dog/fa/public-speaking/"
+      },
+      {
+       "label": "ساختن با داگ",
+       "href": "https://catnamed.dog/fa/building-with-dog/"
       }
      ]
     }
@@ -3206,7 +3306,7 @@
        "href": "https://catnamed.dog/fa/paint-with-dog/"
       },
       {
-       "label": "با داگ بساز",
+       "label": "دنیا از نگاه داگ",
        "href": "https://catnamed.dog/fa/build-with-dog/"
       },
       {
@@ -3242,6 +3342,10 @@
       {
        "label": "هنر جلب توجه مخاطب",
        "href": "https://catnamed.dog/fa/public-speaking/"
+      },
+      {
+       "label": "ساختن با داگ",
+       "href": "https://catnamed.dog/fa/building-with-dog/"
       }
      ]
     },
@@ -3334,7 +3438,7 @@
        "href": "https://catnamed.dog/ko/paint-with-dog/"
       },
       {
-       "label": "도그와 세계 만들기",
+       "label": "도그의 눈으로 본 세상",
        "href": "https://catnamed.dog/ko/build-with-dog/"
       },
       {
@@ -3370,6 +3474,10 @@
       {
        "label": "청중의 마음을 사로잡는 기술",
        "href": "https://catnamed.dog/ko/public-speaking/"
+      },
+      {
+       "label": "도그와 함께 만들기",
+       "href": "https://catnamed.dog/ko/building-with-dog/"
       }
      ]
     }
@@ -3456,7 +3564,7 @@
        "href": "https://catnamed.dog/ko/paint-with-dog/"
       },
       {
-       "label": "도그와 세계 만들기",
+       "label": "도그의 눈으로 본 세상",
        "href": "https://catnamed.dog/ko/build-with-dog/"
       },
       {
@@ -3492,6 +3600,10 @@
       {
        "label": "청중의 마음을 사로잡는 기술",
        "href": "https://catnamed.dog/ko/public-speaking/"
+      },
+      {
+       "label": "도그와 함께 만들기",
+       "href": "https://catnamed.dog/ko/building-with-dog/"
       }
      ]
     },
@@ -3584,7 +3696,7 @@
        "href": "https://catnamed.dog/ja/paint-with-dog/"
       },
       {
-       "label": "ドッグと世界づくり",
+       "label": "ドッグの目に映る世界",
        "href": "https://catnamed.dog/ja/build-with-dog/"
       },
       {
@@ -3620,6 +3732,10 @@
       {
        "label": "聴衆を引きつける技術",
        "href": "https://catnamed.dog/ja/public-speaking/"
+      },
+      {
+       "label": "ドッグとつくろう",
+       "href": "https://catnamed.dog/ja/building-with-dog/"
       }
      ]
     }
@@ -3706,7 +3822,7 @@
        "href": "https://catnamed.dog/ja/paint-with-dog/"
       },
       {
-       "label": "ドッグと世界づくり",
+       "label": "ドッグの目に映る世界",
        "href": "https://catnamed.dog/ja/build-with-dog/"
       },
       {
@@ -3742,6 +3858,10 @@
       {
        "label": "聴衆を引きつける技術",
        "href": "https://catnamed.dog/ja/public-speaking/"
+      },
+      {
+       "label": "ドッグとつくろう",
+       "href": "https://catnamed.dog/ja/building-with-dog/"
       }
      ]
     },
@@ -3834,7 +3954,7 @@
        "href": "https://catnamed.dog/zh-hans/paint-with-dog/"
       },
       {
-       "label": "和 Dog 一起搭建",
+       "label": "Dog眼中的世界",
        "href": "https://catnamed.dog/zh-hans/build-with-dog/"
       },
       {
@@ -3870,6 +3990,10 @@
       {
        "label": "让听众全神贯注的艺术",
        "href": "https://catnamed.dog/zh-hans/public-speaking/"
+      },
+      {
+       "label": "跟 Dog 一起动手编程",
+       "href": "https://catnamed.dog/zh-hans/building-with-dog/"
       }
      ]
     }
@@ -3956,7 +4080,7 @@
        "href": "https://catnamed.dog/zh-hans/paint-with-dog/"
       },
       {
-       "label": "和 Dog 一起搭建",
+       "label": "Dog眼中的世界",
        "href": "https://catnamed.dog/zh-hans/build-with-dog/"
       },
       {
@@ -3992,6 +4116,10 @@
       {
        "label": "让听众全神贯注的艺术",
        "href": "https://catnamed.dog/zh-hans/public-speaking/"
+      },
+      {
+       "label": "跟 Dog 一起动手编程",
+       "href": "https://catnamed.dog/zh-hans/building-with-dog/"
       }
      ]
     },
@@ -4084,7 +4212,7 @@
        "href": "https://catnamed.dog/zh-hant/paint-with-dog/"
       },
       {
-       "label": "和 Dog 一起搭建",
+       "label": "Dog眼中的世界",
        "href": "https://catnamed.dog/zh-hant/build-with-dog/"
       },
       {
@@ -4120,6 +4248,10 @@
       {
        "label": "讓聽眾全神貫注的藝術",
        "href": "https://catnamed.dog/zh-hant/public-speaking/"
+      },
+      {
+       "label": "跟 Dog 一起寫程式",
+       "href": "https://catnamed.dog/zh-hant/building-with-dog/"
       }
      ]
     }
@@ -4206,7 +4338,7 @@
        "href": "https://catnamed.dog/zh-hant/paint-with-dog/"
       },
       {
-       "label": "和 Dog 一起搭建",
+       "label": "Dog眼中的世界",
        "href": "https://catnamed.dog/zh-hant/build-with-dog/"
       },
       {
@@ -4242,6 +4374,10 @@
       {
        "label": "讓聽眾全神貫注的藝術",
        "href": "https://catnamed.dog/zh-hant/public-speaking/"
+      },
+      {
+       "label": "跟 Dog 一起寫程式",
+       "href": "https://catnamed.dog/zh-hant/building-with-dog/"
       }
      ]
     },
@@ -4334,7 +4470,7 @@
        "href": "https://catnamed.dog/eo/paint-with-dog/"
       },
       {
-       "label": "Konstruu kun Dog",
+       "label": "La mondo laŭ Dog",
        "href": "https://catnamed.dog/eo/build-with-dog/"
       },
       {
@@ -4370,6 +4506,10 @@
       {
        "label": "La arto kapti la atenton de publiko",
        "href": "https://catnamed.dog/eo/public-speaking/"
+      },
+      {
+       "label": "Ni konstruu kun Dog",
+       "href": "https://catnamed.dog/eo/building-with-dog/"
       }
      ]
     }
@@ -4456,7 +4596,7 @@
        "href": "https://catnamed.dog/eo/paint-with-dog/"
       },
       {
-       "label": "Konstruu kun Dog",
+       "label": "La mondo laŭ Dog",
        "href": "https://catnamed.dog/eo/build-with-dog/"
       },
       {
@@ -4492,6 +4632,10 @@
       {
        "label": "La arto kapti la atenton de publiko",
        "href": "https://catnamed.dog/eo/public-speaking/"
+      },
+      {
+       "label": "Ni konstruu kun Dog",
+       "href": "https://catnamed.dog/eo/building-with-dog/"
       }
      ]
     },
@@ -4584,7 +4728,7 @@
        "href": "https://catnamed.dog/la/paint-with-dog/"
       },
       {
-       "label": "Aedifica cum fele Dog",
+       "label": "Mundus oculis felis Dog",
        "href": "https://catnamed.dog/la/build-with-dog/"
       },
       {
@@ -4620,6 +4764,10 @@
       {
        "label": "Ars auditores retinendi",
        "href": "https://catnamed.dog/la/public-speaking/"
+      },
+      {
+       "label": "Cum fele Dog aedificemus",
+       "href": "https://catnamed.dog/la/building-with-dog/"
       }
      ]
     }
@@ -4706,7 +4854,7 @@
        "href": "https://catnamed.dog/la/paint-with-dog/"
       },
       {
-       "label": "Aedifica cum fele Dog",
+       "label": "Mundus oculis felis Dog",
        "href": "https://catnamed.dog/la/build-with-dog/"
       },
       {
@@ -4742,6 +4890,10 @@
       {
        "label": "Ars auditores retinendi",
        "href": "https://catnamed.dog/la/public-speaking/"
+      },
+      {
+       "label": "Cum fele Dog aedificemus",
+       "href": "https://catnamed.dog/la/building-with-dog/"
       }
      ]
     },
@@ -4834,7 +4986,7 @@
        "href": "https://catnamed.dog/tok/paint-with-dog/"
       },
       {
-       "label": "o pali lon poka pi soweli To",
+       "label": "ma lon lukin pi soweli To",
        "href": "https://catnamed.dog/tok/build-with-dog/"
       },
       {
@@ -4870,6 +5022,10 @@
       {
        "label": "nasin pona pi awen kute",
        "href": "https://catnamed.dog/tok/public-speaking/"
+      },
+      {
+       "label": "o pali lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/building-with-dog/"
       }
      ]
     }
@@ -4956,7 +5112,7 @@
        "href": "https://catnamed.dog/tok/paint-with-dog/"
       },
       {
-       "label": "o pali lon poka pi soweli To",
+       "label": "ma lon lukin pi soweli To",
        "href": "https://catnamed.dog/tok/build-with-dog/"
       },
       {
@@ -4992,6 +5148,10 @@
       {
        "label": "nasin pona pi awen kute",
        "href": "https://catnamed.dog/tok/public-speaking/"
+      },
+      {
+       "label": "o pali lon poka pi soweli To",
+       "href": "https://catnamed.dog/tok/building-with-dog/"
       }
      ]
     },
